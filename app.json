@@ -22,8 +22,8 @@
     "web": {
       "name": "Treino Família",
       "shortName": "Treino Fam",
-      "themeColor": "#101713",
-      "backgroundColor": "#101713",
+      "themeColor": "#0B0B0B",
+      "backgroundColor": "#0B0B0B",
       "favicon": "./assets/favicon.png"
     },
     "plugins": [

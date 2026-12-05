@@ -1,10 +1,10 @@
 /** Identidade Essencial. A cor escolhida pela pessoa permanece independente. */
 export const cores = {
-  fundo: "#101713", superficie: "#1A241E", superficieElevada: "#202D24",
-  campo: "#111B15", borda: "#34463B", bordaCampo: "#63776A",
-  texto: "#F1F5F2", secundario: "#BBC8BF", discreto: "#A8B8AD",
+  fundo: "#0B0B0B", superficie: "#181818", superficieElevada: "#222222",
+  campo: "#101010", borda: "#383838", bordaCampo: "#707070",
+  texto: "#F5F5F5", secundario: "#BFBFBF", discreto: "#ADADAD",
   perigo: "#FFB4AB", fundoPerigo: "#38211F", aviso: "#F1D699", fundoAviso: "#342C1D",
-  sobreposicao: "#050C08CC",
+  sobreposicao: "#000000CC",
 } as const;
 export const espacos = { minimo: 4, pequeno: 8, medio: 12, interno: 16, secao: 24, amplo: 32 } as const;
 export const tipografia = { legenda: 13, corpo: 15, campo: 16, subtitulo: 18, titulo: 28 } as const;

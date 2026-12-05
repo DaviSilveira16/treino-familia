@@ -7,8 +7,8 @@
   "scope": "/",
   "display": "fullscreen",
   "orientation": "portrait",
-  "theme_color": "#101713",
-  "background_color": "#101713",
+  "theme_color": "#0B0B0B",
+  "background_color": "#0B0B0B",
   "icons": [
     {
       "src": "/treino-familia-icon-192-v2.png",
