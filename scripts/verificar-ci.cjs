@@ -18,6 +18,8 @@ const etapas = [
   ["Melhorias no WebKit", "test:ui", { SMOKE_BROWSER: "webkit", SMOKE_MELHORIAS_ONLY: "1" }],
   ["Avanço de exercícios", "test:ui", { SMOKE_AVANCO_ONLY: "1" }],
   ["Avanço no WebKit", "test:ui", { SMOKE_BROWSER: "webkit", SMOKE_AVANCO_ONLY: "1" }],
+  ["Gráficos de evolução", "test:ui", { SMOKE_EVOLUCAO_ONLY: "1" }],
+  ["Gráficos no WebKit", "test:ui", { SMOKE_BROWSER: "webkit", SMOKE_EVOLUCAO_ONLY: "1" }],
   ["Abertura e atualização offline", "test:offline"],
   ["Offline no WebKit", "test:offline", { SMOKE_BROWSER: "webkit" }],
 ];

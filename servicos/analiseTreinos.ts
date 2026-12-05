@@ -21,6 +21,7 @@ export type PontoEvolucao = {
   repsNaMaiorCarga: number;
   volume: number;
   quantidadeSeries: number;
+  series?: { numero: number; repeticoes: number; pesoKg: number }[];
 };
 export type Recorde = {
   chave: string;
@@ -117,6 +118,11 @@ export function analisarHistorico(
       repsNaMaiorCarga: reps,
       volume,
       quantidadeSeries: grupo.series.length,
+      series: grupo.series.slice().sort((a, b) => a.set_number - b.set_number).map((serie) => ({
+        numero: serie.set_number,
+        repeticoes: Number(serie.reps),
+        pesoKg: Number(serie.weight_kg),
+      })),
     };
     if (!porExercicio[grupo.chave])
       porExercicio[grupo.chave] = { nome: grupo.nome, pontos: [] };

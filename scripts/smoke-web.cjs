@@ -161,6 +161,19 @@ const tables = {
     body_fat_percentage: 15 + indice, notes: null,
   })),
 };
+if (process.env.SMOKE_EVOLUCAO_ONLY) {
+  const sessoes = Array.from({ length: 15 }, (_, i) => ({ ...oldSession, id: `evolucao-${String(i).padStart(2, "0")}`,
+    started_at: new Date(Date.UTC(2026, 10, i + 1, 12)).toISOString() }));
+  tables.workout_sessions = [active, ...sessoes];
+  tables.workout_sets = sessoes.flatMap((s, i) => [1,2].map(numero => ({
+    id: `${s.id}-serie-${numero}`, user_id: uid, session_id: s.id, exercise_id: eid,
+    exercise_name: "Agachamento teste", set_number: numero, reps: numero === 1 ? 8 : 12, weight_kg: 21 + i - (numero === 1 ? 0 : 5),
+  })));
+  tables.workout_sets.push({ id: "serie-em-andamento", user_id: uid, session_id: active.id, exercise_id: eid,
+    exercise_name: "Agachamento teste", set_number: 1, reps: 1, weight_kg: 999 });
+  tables.workout_sets.push({ id: "remada-evolucao", user_id: uid, session_id: sessoes[0].id, exercise_id: "outro-exercicio",
+    exercise_name: "Remada teste", set_number: 1, reps: 10, weight_kg: 5 });
+}
 if (process.env.SMOKE_AVANCO_ONLY) {
   for (const [indice, name] of ["Remada avanço", "Elevação avanço"].entries()) {
     const id = `33333333-3333-4333-8333-33333333333${indice + 4}`;
@@ -773,6 +786,12 @@ function filtered(table, search) {
       .getByText("Olá, Conta de!", { exact: true })
       .waitFor({ timeout: 15000 });
     if (process.env.SMOKE_MELHORIAS_ONLY) { await require("./cenarios-melhorias.cjs").executar({page,context,uid,draftKey,output}); assert.deepEqual(errors, []); return; }
+    if (process.env.SMOKE_EVOLUCAO_ONLY) {
+      await require("./cenarios-evolucao.cjs").executar({ page, output });
+      assert.deepEqual(errors, []);
+      await context.close();
+      return;
+    }
     if (process.env.SMOKE_AVANCO_ONLY) {
       await require("./cenarios-avanco-exercicios.cjs").executar({ page, tables, uid, sid, draftKey, output });
       assert.deepEqual(errors, []);

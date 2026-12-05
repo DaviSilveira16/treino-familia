@@ -20,6 +20,7 @@ import {
 } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { supabase } from "../supabase";
+import { GraficoEvolucaoExercicio } from "../componentes/GraficoEvolucaoExercicio";
 import { obterRevisaoDeDados } from "../servicos/revisaoDados";
 import { carregarTodasPorId, criarControleConsultas } from "../servicos/paginacaoHistorico";
 import {
@@ -28,6 +29,7 @@ import {
   extrairEsforco,
   type AnaliseHistorico,
   type Recorde,
+  type PontoEvolucao,
 } from "../servicos/analiseTreinos";
 
 type Props = { onVoltar: () => void; corTema?: string };
@@ -46,15 +48,7 @@ type Serie = {
   reps: number;
   weight_kg: number;
 };
-type Ponto = {
-  id: string;
-  nome: string;
-  data: string;
-  cargaMaxima: number;
-  repsNaMaiorCarga: number;
-  volume: number;
-  quantidadeSeries: number;
-};
+type Ponto = PontoEvolucao;
 
 function normalizar(valor: string) {
   return valor
@@ -289,19 +283,15 @@ export default function EvolucaoTreinos({
     [pontosPorExercicio, selecaoVisivel],
   );
   // Os gráficos não precisam recalcular máximos e sugestões a cada letra digitada na busca.
-  const { sugestoes, maiorCarga, maiorVolume, maiorRepeticoes } =
+  const { sugestoes, maiorVolume } =
     useMemo(() => {
       const ultimaSessao = pontos[pontos.length - 1];
       const esforcoRecente = ultimaSessao
         ? extrairEsforco(notasPorSessao[ultimaSessao.id])
         : undefined;
-      let carga = 1;
       let volume = 1;
-      let repeticoes = 1;
       for (const ponto of pontos) {
-        carga = Math.max(carga, ponto.cargaMaxima);
         volume = Math.max(volume, ponto.volume);
-        repeticoes = Math.max(repeticoes, ponto.repsNaMaiorCarga);
       }
       return {
         sugestoes: gerarSugestoes(
@@ -309,9 +299,7 @@ export default function EvolucaoTreinos({
           pontos,
           esforcoRecente,
         ),
-        maiorCarga: carga,
         maiorVolume: volume,
-        maiorRepeticoes: repeticoes,
       };
     }, [pontos, pontosPorExercicio, selecaoVisivel, notasPorSessao]);
   const recordesExercicio = useMemo(
@@ -557,7 +545,7 @@ export default function EvolucaoTreinos({
                 exercício.
               </Text>
             </View>
-            <View>
+            <View style={estilos.blocosExercicio} testID="blocos-evolucao">
               <View style={estilos.gradeIndicadores}>
                 <View style={estilos.indicador}>
                   <Text style={estilos.rotulo}>MAIOR CARGA</Text>
@@ -587,38 +575,7 @@ export default function EvolucaoTreinos({
                   </Text>
                 </View>
               </View>
-              <View style={estilos.cartao}>
-                <Text style={estilos.tituloCartao}>
-                  Carga máxima por sessão
-                </Text>
-                {pontos.map((ponto) => (
-                  <View key={`c-${ponto.id}`} style={estilos.linhaGrafico}>
-                    <View style={estilos.linhaData}>
-                      <Text style={estilos.textoData}>
-                        {formatarData(ponto.data)}
-                      </Text>
-                      <Text style={estilos.textoValor}>
-                        {formatarNumero(ponto.cargaMaxima)} kg
-                      </Text>
-                    </View>
-                    <View style={estilos.fundoBarra}>
-                      <View
-                        style={[
-                          estilos.barra,
-                          {
-                            width: `${Math.max(2, (ponto.cargaMaxima / maiorCarga) * 100)}%`,
-                            backgroundColor: corTema,
-                          },
-                        ]}
-                      />
-                    </View>
-                    <Text style={estilos.legenda}>
-                      {ponto.repsNaMaiorCarga} reps na maior carga ·{" "}
-                      {ponto.quantidadeSeries} séries
-                    </Text>
-                  </View>
-                ))}
-              </View>
+              <GraficoEvolucaoExercicio key={selecaoVisivel} pontos={pontos} cor={corTema} />
               <View style={estilos.cartao}>
                 <Text style={estilos.tituloCartao}>
                   Volume de carga por sessão
@@ -643,38 +600,6 @@ export default function EvolucaoTreinos({
                           estilos.barra,
                           {
                             width: `${Math.max(2, (ponto.volume / maiorVolume) * 100)}%`,
-                            backgroundColor: corTema,
-                          },
-                        ]}
-                      />
-                    </View>
-                  </View>
-                ))}
-              </View>
-              <View style={estilos.cartao}>
-                <Text style={estilos.tituloCartao}>
-                  Repetições na maior carga
-                </Text>
-                <Text style={estilos.secundario}>
-                  Compare quantas repetições foram realizadas na maior carga de
-                  cada sessão.
-                </Text>
-                {pontos.map((ponto) => (
-                  <View key={`r-${ponto.id}`} style={estilos.linhaGrafico}>
-                    <View style={estilos.linhaData}>
-                      <Text style={estilos.textoData}>
-                        {formatarData(ponto.data)}
-                      </Text>
-                      <Text style={estilos.textoValor}>
-                        {ponto.repsNaMaiorCarga} reps
-                      </Text>
-                    </View>
-                    <View style={estilos.fundoBarra}>
-                      <View
-                        style={[
-                          estilos.barra,
-                          {
-                            width: `${Math.max(2, (ponto.repsNaMaiorCarga / maiorRepeticoes) * 100)}%`,
                             backgroundColor: corTema,
                           },
                         ]}
@@ -773,7 +698,7 @@ const estilos = StyleSheet.create({
     padding: 20,
     paddingTop: Platform.OS === "web" ? 8 : 20,
     paddingBottom: 40,
-    gap: 14,
+    gap: 20,
     maxWidth: 900,
     width: "100%",
     alignSelf: "center",
@@ -803,9 +728,10 @@ const estilos = StyleSheet.create({
     borderColor: "#2B332E",
     borderWidth: 1,
     borderRadius: 14,
-    padding: 15,
-    gap: 12,
+    padding: 18,
+    gap: 16,
   },
+  blocosExercicio: { gap: 24 },
   tituloCartao: { color: "#F0F4F1", fontWeight: "800", fontSize: 17 },
   caixaSugestao: {
     borderRadius: 10,
@@ -891,7 +817,7 @@ const estilos = StyleSheet.create({
   },
   dicaDeslize: { color: "#94A098", fontSize: 11, marginBottom: 8 },
   listaSeletor: { width: "100%", flexGrow: 0, maxHeight: 52 },
-  seletor: { gap: 8, paddingVertical: 4, paddingRight: 16 },
+  seletor: { gap: 12, paddingVertical: 4, paddingRight: 16 },
   botaoExercicio: {
     borderWidth: 1,
     borderColor: "#354038",
@@ -900,7 +826,7 @@ const estilos = StyleSheet.create({
     borderRadius: 10,
   },
   textoExercicio: { color: "#E5EBE7", fontWeight: "700" },
-  gradeIndicadores: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
+  gradeIndicadores: { flexDirection: "row", flexWrap: "wrap", gap: 14 },
   indicador: {
     flex: 1,
     minWidth: 105,

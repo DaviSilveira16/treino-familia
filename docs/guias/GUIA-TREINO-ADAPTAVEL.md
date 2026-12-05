@@ -58,6 +58,23 @@ Mantenha o app aberto quando recuperar a conexão. Não desinstale nem limpe os 
 
 O registro manual também é guardado antes do envio. Se já existir outro treino ou rascunho pendente, conclua/sincronize-o primeiro. Se outro aparelho registrar um treino na mesma data, o app informa o conflito e preserva o rascunho.
 
+## Gráficos por exercício
+
+Em **Evolução dos treinos**, os cartões do exercício têm 24px de separação.
+O gráfico **Por sessão** usa a data no eixo X e a maior carga da sessão no Y.
+Em **Repetições × peso**, cada ponto representa uma série real: repetições
+no eixo X e peso em kg no Y. Toque em uma data para destacar a sessão e
+consultar cada série no formato `40 kg × 10 reps`.
+
+O gráfico mostra até 12 sessões por página. Use **Anteriores** e **Recentes**
+para percorrer o histórico, sem descartar registros antigos. Os exercícios
+continuam separados pelo cadastro, mesmo quando têm o mesmo nome. As sessões
+em andamento não entram na comparação e nenhum registro é alterado.
+
+O cenário `SMOKE_EVOLUCAO_ONLY=1` verifica os gráficos, a paginação, a busca e
+as larguras de 320, 390 e 430px em Chromium e WebKit. Ele também foi incluído
+na bateria de `npm run check:ci`.
+
 ## Publicação e testes
 
 Esta atualização é do site: chega após publicar a versão web e recarregar/reabrir no APK existente e no Safari. **Não precisa gerar outro APK.** A atualização automática das cargas exige aplicar a migração SQL indicada acima no projeto Supabase.
