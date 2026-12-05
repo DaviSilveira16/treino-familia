@@ -1,3 +1,6 @@
+import { TextoAcao } from "../componentes/ui/TextoAcao";
+import { Botao, Campo } from "../componentes/ui/Controles";
+import { textoSobreCor, cores, tipografia } from "../servicos/tema";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useIsFocused } from "@react-navigation/native";
 import { useVoltarDoModal } from "../servicos/voltarModal";
@@ -134,6 +137,8 @@ export default function MeusTreinos({
     null,
   );
   const [nomeNovoTreino, setNomeNovoTreino] = useState("");
+  const [mostrarCadastro, setMostrarCadastro] = useState(false);
+  const [buscaTreino, setBuscaTreino] = useState("");
   const [treinoRenomeando, setTreinoRenomeando] = useState<Treino | null>(null);
   const [novoNome, setNovoNome] = useState("");
   const renomeandoRef = useRef(false);
@@ -1339,12 +1344,18 @@ export default function MeusTreinos({
         {!treinoSelecionado ? botaoAtualizarTreinos : null}
 
         {!!erroAluno && <Text accessibilityRole="alert" style={estilos.textoSecundario}>{erroAluno}</Text>}
+        <View style={{ gap: 16, marginVertical: 16 }}>
+          <Botao titulo={mostrarCadastro ? "Fechar cadastro de treino" : "Novo treino"} primario cor={corTema} onPress={() => setMostrarCadastro(v => !v)} />
+          <Campo rotulo="Pesquisar treinos" value={buscaTreino} onChangeText={setBuscaTreino} placeholder="Nome do treino" autoCapitalize="none" />
+        </View>
+        {mostrarCadastro || treinos.length === 0 ? <>
         <View style={estilos.formulario}>
           <Text style={estilos.rotulo}>Nome do novo treino</Text>
           <TextInput
             style={estilos.input}
             placeholder="Ex.: Peito e tríceps, Treino E..."
-            placeholderTextColor="#828A85"
+            accessibilityLabel="Nome do novo treino"
+            placeholderTextColor={cores.discreto}
             value={nomeNovoTreino}
             onChangeText={setNomeNovoTreino}
             editable={!salvando}
@@ -1359,12 +1370,14 @@ export default function MeusTreinos({
             disabled={salvando}
           >
             {salvando ? (
-              <ActivityIndicator color="#101312" />
+              <ActivityIndicator color={cores.fundo} />
             ) : (
               <Text style={estilos.textoBotaoAdicionar}>+ Criar treino</Text>
             )}
           </TouchableOpacity>
         </View>
+
+        </> : null}
 
         <Text style={estilos.tituloSecao}>Seus treinos ({treinos.length})</Text>
         {treinos.length === 0 ? (
@@ -1379,7 +1392,7 @@ export default function MeusTreinos({
           </View>
         ) : (
           <View style={estilos.listaTreinos}>
-            {treinos.map((treino, indice) => {
+            {treinos.filter(treino => treino.name.toLocaleLowerCase("pt-BR").includes(buscaTreino.trim().toLocaleLowerCase("pt-BR"))).map((treino, indice) => {
               const selecionado = treinoSelecionado?.id === treino.id;
               return (
                 <View
@@ -1407,7 +1420,7 @@ export default function MeusTreinos({
                         selecionado && estilos.letraTreinoSelecionada,
                       ]}
                     >
-                      <Text style={estilos.letraTreinoTexto}>{indice + 1}</Text>
+                      <Text style={[estilos.letraTreinoTexto, selecionado && { color: textoSobreCor(corTema) }]}>{indice + 1}</Text>
                     </View>
                     <View style={estilos.infoTreino}>
                       <Text style={estilos.nomeTreino}>{treino.name}</Text>
@@ -1449,6 +1462,7 @@ export default function MeusTreinos({
           </View>
         )}
 
+        {buscaTreino && !treinos.some(t => t.name.toLocaleLowerCase("pt-BR").includes(buscaTreino.trim().toLocaleLowerCase("pt-BR"))) ? <Text style={estilos.textoSecundario}>Nenhum treino encontrado. Tente outro nome.</Text> : null}
         {treinoSelecionado && (
           <>
             <View
@@ -1478,15 +1492,15 @@ export default function MeusTreinos({
                     onPress={() => onIniciarTreino?.(treinoSelecionado)}
                     activeOpacity={0.85}
                   >
-                    <Text
+                    <TextoAcao
                       style={{
-                        color: "#101312",
-                        fontSize: 15,
-                        fontWeight: "800",
+                        color: cores.fundo,
+                        fontSize: tipografia.campo,
+                        fontWeight: "700",
                       }}
                     >
                       ▶ Iniciar treino com cronômetro
-                    </Text>
+                    </TextoAcao>
                   </TouchableOpacity>
                 )}
                 {!mostrarFormularioExercicio && !exercicioEditando && !exercicioParaCarga ? botaoAtualizarTreinos : null}
@@ -1515,7 +1529,7 @@ export default function MeusTreinos({
                   <TextInput
                     style={estilos.input}
                     placeholder="Ex.: Supino reto"
-                    placeholderTextColor="#828A85"
+                    placeholderTextColor={cores.discreto}
                     value={nomeExercicio}
                     onChangeText={setNomeExercicio}
                     editable={!salvando}
@@ -1529,7 +1543,7 @@ export default function MeusTreinos({
                         onChangeText={setQuantidadeSeries}
                         keyboardType="number-pad"
                         placeholder="3"
-                        placeholderTextColor="#828A85"
+                        placeholderTextColor={cores.discreto}
                         editable={!salvando}
                       />
                     </View>
@@ -1540,7 +1554,7 @@ export default function MeusTreinos({
                         value={repeticoes}
                         onChangeText={setRepeticoes}
                         placeholder="8-12"
-                        placeholderTextColor="#828A85"
+                        placeholderTextColor={cores.discreto}
                         editable={!salvando}
                       />
                     </View>
@@ -1554,7 +1568,7 @@ export default function MeusTreinos({
                     disabled={salvando}
                   >
                     {salvando ? (
-                      <ActivityIndicator color="#101312" />
+                      <ActivityIndicator color={cores.fundo} />
                     ) : (
                       <Text style={estilos.textoBotaoAdicionar}>
                         + Adicionar exercício
@@ -1724,7 +1738,7 @@ export default function MeusTreinos({
                             accessibilityLabel="Editar nome do exercício"
                             onChangeText={setNomeEdicao}
                             placeholder="Nome do exercício"
-                            placeholderTextColor="#828A85"
+                            placeholderTextColor={cores.discreto}
                           />
                           <View style={estilos.linhaCampos}>
                             <View style={estilos.campoPequeno}>
@@ -1851,7 +1865,7 @@ export default function MeusTreinos({
                                   }
                                   keyboardType="number-pad"
                                   placeholder={exercicio.reps_goal}
-                                  placeholderTextColor="#828A85"
+                                  placeholderTextColor={cores.discreto}
                                 />
                               </View>
                               <View style={estilos.campoGrande}>
@@ -1869,7 +1883,7 @@ export default function MeusTreinos({
                                   }
                                   keyboardType="decimal-pad"
                                   placeholder="Ex.: 20"
-                                  placeholderTextColor="#828A85"
+                                  placeholderTextColor={cores.discreto}
                                 />
                               </View>
                             </View>

@@ -1,3 +1,4 @@
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -280,7 +281,7 @@ export default function FormularioRegistroTreino({
             }
             style={s.botao}
           >
-            <Text style={{ color: cor }}>
+            <Text style={{ color: corDeTexto(cor) }}>
               Marcar todas as séries do plano como realizadas
             </Text>
           </TouchableOpacity>
@@ -396,15 +397,15 @@ export default function FormularioRegistroTreino({
 }
 const s = StyleSheet.create({
   grupo: { gap: 16, marginTop: 12 },
-  ajuda: { color: "#A4ADA7", fontSize: 12, lineHeight: 20 },
+  ajuda: { color: cores.secundario, fontSize: tipografia.legenda, lineHeight: 20 },
   erro: { color: "#FCA5A5" },
   botao: {
     minHeight: 44,
     padding: 12,
     borderRadius: 10,
-    borderColor: "#45544A",
+    borderColor: cores.borda,
     borderWidth: 1,
     justifyContent: "center",
   },
-  escuro: { color: "#101312", fontWeight: "800", textAlign: "center" },
+  escuro: { color: cores.fundo, fontWeight: "700", textAlign: "center" },
 });

@@ -1,3 +1,4 @@
+import { cores } from "../servicos/tema";
 import React, { useRef, useState } from "react";
 import { Platform, Text, View } from "react-native";
 import { supabase } from "../supabase";
@@ -37,7 +38,7 @@ export default function RestaurarBackup({ usuarioId }: { usuarioId: string }) {
   }
   if (Platform.OS !== "web") return <CartaoFerramenta titulo="Restaurar backup"><Text style={ui.texto}>Abra o Perfil na versão web para selecionar e restaurar seu arquivo JSON.</Text></CartaoFerramenta>;
   return <CartaoFerramenta titulo="Restaurar backup"><Text style={ui.texto}>Confira a prévia antes de confirmar. Registros existentes não serão substituídos. Fotos e alterações locais pendentes não são restauradas automaticamente.</Text>
-    <label style={{ color: '#D2DAD5', display: 'block' }}>Selecionar backup JSON<input aria-label="Selecionar backup JSON" type="file" accept=".json,application/json" disabled={ocupado} style={{ display: 'block', width: '100%', minHeight: 44, marginTop: 8, boxSizing: 'border-box', color: '#D2DAD5' }} onChange={e => escolher(e.currentTarget.files?.[0])} /></label>
+    <label style={{ color: cores.secundario, display: 'block' }}>Selecionar backup JSON<input aria-label="Selecionar backup JSON" type="file" accept=".json,application/json" disabled={ocupado} style={{ display: 'block', width: '100%', minHeight: 44, marginTop: 8, boxSizing: 'border-box', color: cores.secundario }} onChange={e => escolher(e.currentTarget.files?.[0])} /></label>
     {previa ? <View style={{ gap: 8 }}>{previa.reutilizado ? <Text style={ui.texto}>Este arquivo já foi restaurado nesta conta. O resultado abaixo pertence à operação anterior; nenhum registro foi duplicado.</Text> : null}<Text style={ui.titulo}>{previa.concluido ? "Resultado" : "Prévia da restauração"}</Text>{previa.tabelas.map(t => <Text key={t.tabela} style={ui.texto}>{nomes[t.tabela] ?? t.tabela}: {t.novos} {previa.concluido ? "inseridos" : "novos"}, {t.preservados} existentes preservados. {t.recusados > 0 ? `${t.recusados} registros em andamento foram ignorados.` : ""}</Text>)}{!previa.concluido && backup ? <BotaoAcao titulo={ocupado ? "Restaurando…" : "Confirmar restauração nesta conta"} disabled={ocupado} onPress={() => void processar(backup, true)} /> : null}</View> : backup ? <BotaoAcao titulo="Tentar consultar a prévia" disabled={ocupado} onPress={() => void processar(backup, false)} /> : null}
     {aviso ? <Text accessibilityLiveRegion="polite" style={ui.texto}>{aviso}</Text> : null}
   </CartaoFerramenta>;

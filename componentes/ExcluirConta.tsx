@@ -1,3 +1,4 @@
+import { cores } from "../servicos/tema";
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -84,7 +85,7 @@ export default function ExcluirConta({ usuarioId, email, exportar }: {
 }
 
 const s = StyleSheet.create({
-  cartao: { gap: 12, borderWidth: 1, borderColor: "#87534E", borderRadius: 16, backgroundColor: "#191E1B", padding: 14 },
-  botao: { minHeight: 44, borderWidth: 1, borderColor: "#87534E", borderRadius: 9, padding: 10, justifyContent: "center", color: "#F0F3F1" },
+  cartao: { gap: 16, borderWidth: 1, borderColor: "#87534E", borderRadius: 16, backgroundColor: cores.superficie, padding: 18 },
+  botao: { minHeight: 44, borderWidth: 1, borderColor: "#87534E", borderRadius: 9, padding: 10, justifyContent: "center", color: cores.texto },
   texto: { color: "#FFD3CB", fontSize: 14, lineHeight: 21 },
 });

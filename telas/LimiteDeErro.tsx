@@ -1,3 +1,4 @@
+import { cores } from "../servicos/tema";
 import React from "react";
 import {
   Platform,
@@ -64,7 +65,7 @@ const estilos = StyleSheet.create({
   tela: {
     flex: 1,
     minHeight: 0,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
     justifyContent: "center",
     alignItems: "center",
     padding: 26,
@@ -74,11 +75,11 @@ const estilos = StyleSheet.create({
   titulo: {
     color: "#F1F5F2",
     fontSize: 22,
-    fontWeight: "800",
+    fontWeight: "700",
     textAlign: "center",
   },
   texto: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     fontSize: 14,
     lineHeight: 22,
     textAlign: "center",
@@ -93,7 +94,7 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  textoBotao: { color: "#0C151E", fontWeight: "800" },
+  textoBotao: { color: "#0C151E", fontWeight: "700" },
   botaoSecundario: { padding: 12, minHeight: 44, justifyContent: "center" },
   textoSecundario: { color: "#B0CBE1", fontWeight: "700" },
 });

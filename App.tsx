@@ -1,4 +1,10 @@
-import React, { Suspense, useEffect, useRef, useState } from "react";
+import { Icone } from "./componentes/ui/Icone";
+import { TextoAcao } from "./componentes/ui/TextoAcao";
+import { COR_PADRAO, obterCorTema , cores, corDeTexto, tipografia } from "./servicos/tema";
+import { ProvedorTema } from "./componentes/ui/Tema";
+import Notificacoes from "./componentes/ui/Notificacoes";
+import { SafeAreaProvider, SafeAreaView, initialWindowMetrics } from "react-native-safe-area-context";
+import React, { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   BackHandler,
@@ -73,35 +79,14 @@ function modoTelaInicialSafari() {
 }
 const referenciaNavegacao = createNavigationContainerRef<Rotas>();
 
-const COR_PADRAO = "#35D07F";
-
-const CORES_TEMA = [
-  "#35D07F",
-  "#0878D1",
-  "#FF5CA8",
-  "#A78BFA",
-  "#F05252",
-  "#FB923C",
-  "#22D3EE",
-  "#FACC15",
-];
-
 const URL_APLICATIVO = "https://treino-familia-zeta.vercel.app/";
-
-function obterCorTema(valor: unknown): string {
-  if (typeof valor === "string" && CORES_TEMA.includes(valor)) {
-    return valor;
-  }
-
-  return COR_PADRAO;
-}
 
 function TelaCarregando({ cor }: { cor: string }) {
   return (
     <View
       style={{
         flex: 1,
-        backgroundColor: "#101312",
+        backgroundColor: cores.fundo,
         alignItems: "center",
         justifyContent: "center",
       }}
@@ -111,7 +96,7 @@ function TelaCarregando({ cor }: { cor: string }) {
   );
 }
 
-function AppConteudo() {
+function AppConteudo({ corTema, setCorTema }: { corTema: string; setCorTema: (cor: string) => void }) {
   const toqueInicialWeb = useRef<{ x: number; y: number } | null>(null);
 
   const [sessao, setSessao] = useState<Session | null>(null);
@@ -121,7 +106,6 @@ function AppConteudo() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [enviando, setEnviando] = useState(false);
-  const [corTema, setCorTema] = useState(COR_PADRAO);
   const [rotaAtual, setRotaAtual] = useState<keyof Rotas>("Inicio");
   const [semInternet, setSemInternet] = useState(false);
   const [redefinirSenha, setRedefinirSenha] = useState(false);
@@ -155,10 +139,10 @@ function AppConteudo() {
     referenciaNavegacao.goBack();
   }
 
-  function atualizarSessao(novaSessao: Session | null) {
+  const atualizarSessao = useCallback((novaSessao: Session | null) => {
     setSessao(novaSessao);
     setCorTema(obterCorTema(novaSessao?.user.user_metadata?.tema_cor));
-  }
+  }, [setCorTema]);
 
   useEffect(() => {
     const usuarioId = sessao?.user.id;
@@ -381,7 +365,7 @@ function AppConteudo() {
       componenteAtivo = false;
       subscription.unsubscribe();
     };
-  }, []);
+  }, [atualizarSessao]);
 
   useEffect(() => {
     if (
@@ -500,7 +484,7 @@ function AppConteudo() {
             accessibilityLabel="Nova senha"
             style={estilos.input}
             placeholder="Ao menos 8 caracteres"
-            placeholderTextColor="#828A85"
+            placeholderTextColor={cores.discreto}
             secureTextEntry
             autoCapitalize="none"
             value={novaSenha}
@@ -510,7 +494,7 @@ function AppConteudo() {
             accessibilityLabel="Confirme a nova senha"
             style={[estilos.input, { marginTop: 12 }]}
             placeholder="Repita a nova senha"
-            placeholderTextColor="#828A85"
+            placeholderTextColor={cores.discreto}
             secureTextEntry
             autoCapitalize="none"
             value={confirmarSenha}
@@ -525,9 +509,9 @@ function AppConteudo() {
             disabled={enviando}
             onPress={() => void salvarNovaSenha()}
           >
-            <Text style={estilos.textoBotaoPrincipal}>
+            <TextoAcao style={estilos.textoBotaoPrincipal}>
               {enviando ? "Salvando..." : "Salvar nova senha"}
-            </Text>
+            </TextoAcao>
           </TouchableOpacity>
           <TouchableOpacity
             accessibilityRole="button"
@@ -537,7 +521,7 @@ function AppConteudo() {
               void sair();
             }}
           >
-            <Text style={[estilos.link, { color: corTema }]}>
+            <Text style={[estilos.link, { color: corDeTexto(corTema) }]}>
               Cancelar e sair da conta
             </Text>
           </TouchableOpacity>
@@ -559,7 +543,7 @@ function AppConteudo() {
           keyboardShouldPersistTaps="handled"
         >
           <View style={estilos.logoContainer}>
-            <Text style={estilos.logo}>💪</Text>
+            <View style={{ marginBottom: 16 }}><Icone nome="treino" cor={corDeTexto(corTema)} tamanho={44} /></View>
             <Text style={estilos.titulo}>Treino Família</Text>
             <Text style={estilos.subtitulo}>
               Evoluindo juntos, treino após treino.
@@ -589,7 +573,7 @@ function AppConteudo() {
                 <TextInput
                   style={estilos.input}
                   placeholder="Seu nome"
-                  placeholderTextColor="#828A85"
+                  placeholderTextColor={cores.discreto}
                   value={nome}
                   onChangeText={setNome}
                   autoCapitalize="words"
@@ -603,7 +587,7 @@ function AppConteudo() {
               <TextInput
                 style={estilos.input}
                 placeholder="seuemail@exemplo.com"
-                placeholderTextColor="#828A85"
+                placeholderTextColor={cores.discreto}
                 value={email}
                 onChangeText={setEmail}
                 keyboardType="email-address"
@@ -619,7 +603,7 @@ function AppConteudo() {
                 <TextInput
                   style={estilos.input}
                   placeholder="Mínimo de 6 caracteres"
-                  placeholderTextColor="#828A85"
+                  placeholderTextColor={cores.discreto}
                   value={senha}
                   onChangeText={setSenha}
                   secureTextEntry
@@ -647,15 +631,15 @@ function AppConteudo() {
               disabled={enviando}
             >
               {enviando ? (
-                <ActivityIndicator color="#101312" />
+                <ActivityIndicator color={cores.fundo} />
               ) : (
-                <Text style={estilos.textoBotaoPrincipal}>
+                <TextoAcao style={estilos.textoBotaoPrincipal}>
                   {modo === "login"
                     ? "Entrar"
                     : modo === "cadastro"
                       ? "Criar conta"
                       : "Enviar instruções"}
-                </Text>
+                </TextoAcao>
               )}
             </TouchableOpacity>
 
@@ -681,7 +665,7 @@ function AppConteudo() {
                   onPress={() => setModo("recuperar")}
                   disabled={enviando}
                 >
-                  <Text style={[estilos.link, { color: corTema }]}>
+                  <Text style={[estilos.link, { color: corDeTexto(corTema) }]}>
                     Esqueci minha senha
                   </Text>
                 </TouchableOpacity>
@@ -706,7 +690,7 @@ function AppConteudo() {
               }}
               disabled={enviando || modo === "recuperar"}
             >
-              <Text style={[estilos.textoBotaoSecundario, { color: corTema }]}>
+              <Text style={[estilos.textoBotaoSecundario, { color: corDeTexto(corTema) }]}>
                 {modo === "cadastro" ? "Fazer login" : "Criar uma conta"}
               </Text>
             </TouchableOpacity>
@@ -716,7 +700,7 @@ function AppConteudo() {
                 style={estilos.linkContainer}
                 onPress={() => setModo("login")}
               >
-                <Text style={[estilos.link, { color: corTema }]}>
+                <Text style={[estilos.link, { color: corDeTexto(corTema) }]}>
                   Voltar para o login
                 </Text>
               </TouchableOpacity>
@@ -752,7 +736,7 @@ function AppConteudo() {
       onReady={atualizarRotaAtual}
       onStateChange={atualizarRotaAtual}
     >
-      <View style={{ flex: 1, backgroundColor: "#111613" }}>
+      <View style={{ flex: 1, backgroundColor: cores.fundo }}>
         <StatusBar hidden={true} barStyle="light-content" />
 
         <Pilha.Navigator
@@ -790,7 +774,7 @@ function AppConteudo() {
             },
             cardStyle: {
               flex: 1,
-              backgroundColor: "#101312",
+              backgroundColor: cores.fundo,
             },
           }}
         >
@@ -1036,13 +1020,23 @@ function AppConteudo() {
 }
 
 export default function App() {
+  const [corTema, setCorTema] = useState<string>(COR_PADRAO);
+  useEffect(() => {
+    if (Platform.OS !== "web" || typeof document === "undefined") return;
+    document.documentElement.style.setProperty("--tf-accent-ink", corDeTexto(corTema));
+  }, [corTema]);
   return (
+    <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+    <ProvedorTema cor={corTema}>
     <LimiteDeErro>
-      <View style={{ flex: 1, backgroundColor: "#101312" }}>
+      <SafeAreaView edges={Platform.OS === "web" ? ["left", "right"] : ["top", "left", "right", "bottom"]} style={{ flex: 1, backgroundColor: cores.fundo }}>
         <AtualizacaoAplicativo />
-        <AppConteudo />
-      </View>
+        <Notificacoes />
+        <AppConteudo corTema={corTema} setCorTema={setCorTema} />
+      </SafeAreaView>
     </LimiteDeErro>
+    </ProvedorTema>
+    </SafeAreaProvider>
   );
 }
 
@@ -1055,25 +1049,25 @@ const estilos = StyleSheet.create({
   textoSemInternet: {
     color: "#FFE3A8",
     textAlign: "center",
-    fontSize: 12,
+    fontSize: tipografia.legenda,
     lineHeight: 17,
     fontWeight: "700",
   },
   container: {
     flex: 1,
     minHeight: 0,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
   },
   carregando: {
     flex: 1,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
     justifyContent: "center",
     alignItems: "center",
   },
   textoCarregando: {
-    color: "#F0F3F1",
+    color: cores.texto,
     marginTop: 14,
-    fontSize: 15,
+    fontSize: tipografia.campo,
   },
   conteudoAutenticacao: {
     flexGrow: 1,
@@ -1091,31 +1085,31 @@ const estilos = StyleSheet.create({
   },
   titulo: {
     fontSize: 30,
-    fontWeight: "800",
-    color: "#F0F3F1",
+    fontWeight: "700",
+    color: cores.texto,
     textAlign: "center",
   },
   subtitulo: {
     fontSize: 14,
-    color: "#A4ADA7",
+    color: cores.secundario,
     marginTop: 8,
     textAlign: "center",
   },
   cartaoAutenticacao: {
-    backgroundColor: "#191E1B",
+    backgroundColor: cores.superficie,
     borderRadius: 22,
     borderWidth: 1,
-    borderColor: "#2B332E",
+    borderColor: cores.borda,
     padding: 22,
   },
   tituloFormulario: {
     fontSize: 23,
-    fontWeight: "800",
-    color: "#F0F3F1",
+    fontWeight: "700",
+    color: cores.texto,
   },
   descricaoFormulario: {
     fontSize: 14,
-    color: "#A4ADA7",
+    color: cores.secundario,
     marginTop: 8,
     marginBottom: 24,
     lineHeight: 20,
@@ -1124,20 +1118,20 @@ const estilos = StyleSheet.create({
     marginBottom: 17,
   },
   rotulo: {
-    color: "#E5EAE6",
+    color: cores.texto,
     fontSize: 14,
     fontWeight: "600",
     marginBottom: 8,
   },
   input: {
-    backgroundColor: "#101512",
+    backgroundColor: cores.fundo,
     borderWidth: 1,
-    borderColor: "#354039",
+    borderColor: cores.borda,
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 14,
-    fontSize: 15,
-    color: "#F0F3F1",
+    fontSize: tipografia.campo,
+    color: cores.texto,
   },
   botaoPrincipal: {
     backgroundColor: COR_PADRAO,
@@ -1150,8 +1144,8 @@ const estilos = StyleSheet.create({
     opacity: 0.65,
   },
   textoBotaoPrincipal: {
-    color: "#101312",
-    fontWeight: "800",
+    color: cores.fundo,
+    fontWeight: "700",
     fontSize: 16,
   },
   botaoGoogle: {
@@ -1168,11 +1162,11 @@ const estilos = StyleSheet.create({
   googleLetra: {
     color: "#4285F4",
     fontSize: 20,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   textoBotaoGoogle: {
     color: "#202124",
-    fontSize: 15,
+    fontSize: tipografia.campo,
     fontWeight: "700",
   },
   linkContainer: {
@@ -1186,11 +1180,11 @@ const estilos = StyleSheet.create({
   },
   divisor: {
     height: 1,
-    backgroundColor: "#303832",
+    backgroundColor: cores.borda,
     marginVertical: 22,
   },
   textoAlternativo: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     textAlign: "center",
     fontSize: 14,
   },
@@ -1205,11 +1199,11 @@ const estilos = StyleSheet.create({
   textoBotaoSecundario: {
     color: COR_PADRAO,
     fontWeight: "700",
-    fontSize: 15,
+    fontSize: tipografia.campo,
   },
   rodape: {
-    color: "#6F7972",
-    fontSize: 12,
+    color: cores.discreto,
+    fontSize: tipografia.legenda,
     textAlign: "center",
     marginTop: 26,
   },

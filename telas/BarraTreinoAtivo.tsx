@@ -1,3 +1,4 @@
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, { memo, useEffect, useState } from "react";
 import { AppState, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import NetInfo from "@react-native-community/netinfo";
@@ -200,7 +201,7 @@ function Barra({
   return (
     <View style={estilos.grupo}>
       {resumo?.pendencias || resumo?.finalizacaoPendente || mostrarNutricao || fotosPendentes ? (
-      <TouchableOpacity accessibilityRole="button" onPress={onAbrirSincronizacao} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 16 }}><Text style={{ color: corTema, textAlign: "center" }}>Detalhes da sincronização no Perfil</Text></TouchableOpacity>
+      <TouchableOpacity accessibilityRole="button" onPress={onAbrirSincronizacao} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 16 }}><Text style={{ color: corDeTexto(corTema), textAlign: "center" }}>Detalhes da sincronização no Perfil</Text></TouchableOpacity>
       ) : null}
       {resumo ? (
         <TouchableOpacity
@@ -210,7 +211,7 @@ function Barra({
           accessibilityLabel={`${resumo.finalizacaoPendente ? "Conclusão pendente" : "Continuar treino"}: ${resumo.planName}, ${resumo.seriesConcluidas} de ${resumo.totalSeries} séries`}
         >
           <View style={estilos.textos}>
-            <Text style={[estilos.titulo, { color: corTema }]} numberOfLines={1}>
+            <Text style={[estilos.titulo, { color: corDeTexto(corTema) }]} numberOfLines={1}>
               {resumo.finalizacaoPendente
                 ? "Conclusão pendente de envio"
                 : "Continuar treino"} · {resumo.planName}
@@ -229,7 +230,7 @@ function Barra({
               restantes={resumo.descanso?.segundosPausados}
             />
           </View>
-          <Text style={[estilos.seta, { color: corTema }]}>›</Text>
+          <Text style={[estilos.seta, { color: corDeTexto(corTema) }]}>›</Text>
         </TouchableOpacity>
       ) : null}
 
@@ -240,7 +241,7 @@ function Barra({
           </Text>
           {avisoFotos ? <Text style={estilos.detalhes}>{avisoFotos}</Text> : null}
           <TouchableOpacity accessibilityRole="button" disabled={enviandoFotos} onPress={() => void tentarFotosAgora()}>
-            <Text style={[estilos.detalhes, { color: corTema }]}>
+            <Text style={[estilos.detalhes, { color: corDeTexto(corTema) }]}>
               {enviandoFotos ? "Enviando fotos…" : "Tentar enviar fotos"}
             </Text>
           </TouchableOpacity>
@@ -253,7 +254,7 @@ function Barra({
           accessibilityLiveRegion="polite"
         >
           <View style={estilos.textos}>
-            <Text style={[estilos.titulo, { color: corTema }]}>
+            <Text style={[estilos.titulo, { color: corDeTexto(corTema) }]}>
               {erroNutricao
                 ? "Nutrição: sincronização precisa de atenção"
                 : `${pendenciasNutricao} alteração(ões) de nutrição pendente(s)`}
@@ -272,7 +273,7 @@ function Barra({
             onPress={() => void tentarSincronizarNutricao()}
             style={[estilos.acaoNutricao, { borderColor: corTema }]}
           >
-            <Text style={{ color: corTema, fontWeight: "800", textAlign: "center" }}>
+            <Text style={{ color: corDeTexto(corTema), fontWeight: "700", textAlign: "center" }}>
               {sincronizando ? "Enviando…" : "Sincronizar"}
             </Text>
           </TouchableOpacity>
@@ -305,7 +306,7 @@ const estilos = StyleSheet.create({
     paddingVertical: 8,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#19251E",
+    backgroundColor: cores.superficieElevada,
   },
   barraNutricao: {
     marginHorizontal: 12,
@@ -317,10 +318,10 @@ const estilos = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 8,
-    backgroundColor: "#19251E",
+    backgroundColor: cores.superficieElevada,
   },
   acaoNutricao: {
-    minHeight: 40,
+    minHeight: 44,
     minWidth: 56,
     justifyContent: "center",
     paddingHorizontal: 8,
@@ -328,8 +329,8 @@ const estilos = StyleSheet.create({
     borderRadius: 9,
   },
   textos: { flex: 1 },
-  titulo: { fontSize: 13, fontWeight: "800" },
-  detalhes: { color: "#C4CFC7", fontSize: 12, marginTop: 2 },
-  descanso: { color: "#FACC15", fontSize: 12, marginTop: 2 },
+  titulo: { fontSize: 13, fontWeight: "700" },
+  detalhes: { color: cores.secundario, fontSize: tipografia.legenda, marginTop: 2 },
+  descanso: { color: "#FACC15", fontSize: tipografia.legenda, marginTop: 2 },
   seta: { fontSize: 25, marginLeft: 8 },
 });

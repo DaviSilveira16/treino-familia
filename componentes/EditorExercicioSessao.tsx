@@ -1,3 +1,6 @@
+import { Campo } from "./ui/Controles";
+import { TextoAcao } from "./ui/TextoAcao";
+import { cores, tipografia } from "../servicos/tema";
 import React, { useEffect, useState } from "react";
 import type { ImagePickerAsset } from "expo-image-picker";
 import {
@@ -7,7 +10,6 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -112,26 +114,11 @@ export default function EditorExercicioSessao({
                 ["peso", "Carga inicial em kg"],
               ] as const
             ).map(([campo, rotulo]) => (
-              <View key={campo} style={s.grupo}>
-                <Text style={s.texto}>{rotulo}</Text>
-                <TextInput
-                  accessibilityLabel={rotulo}
-                  value={dados[campo]}
-                  onChangeText={(valor) =>
-                    setDados((atual) => ({ ...atual, [campo]: valor }))
-                  }
-                  editable={!ocupado && !(campo === "nome" && nomeBloqueado)}
-                  maxLength={campo === "nome" ? 100 : 10}
-                  keyboardType={
-                    campo === "nome"
-                      ? "default"
-                      : campo === "peso"
-                        ? "decimal-pad"
-                        : "number-pad"
-                  }
-                  style={s.input}
-                />
-              </View>
+              <Campo key={campo} rotulo={rotulo} value={dados[campo]}
+                onChangeText={(valor) => setDados((atual) => ({ ...atual, [campo]: valor }))}
+                editable={!ocupado && !(campo === "nome" && nomeBloqueado)} maxLength={campo === "nome" ? 100 : 10}
+                keyboardType={campo === "nome" ? "default" : campo === "peso" ? "decimal-pad" : "number-pad"}
+                ajuda={campo === "peso" ? "Você pode ajustar a carga durante o treino." : undefined} />
             ))}
             {!editando ? (
               <View style={s.grupo}>
@@ -189,9 +176,9 @@ export default function EditorExercicioSessao({
               onPress={() => void salvar()}
               style={[s.botao, { backgroundColor: cor }]}
             >
-              <Text style={s.escuro}>
+              <TextoAcao cor={cor} style={s.escuro}>
                 {salvando ? "Guardando..." : "Salvar exercício na sessão"}
-              </Text>
+              </TextoAcao>
             </TouchableOpacity>
             <TouchableOpacity
               accessibilityRole="button"
@@ -216,22 +203,22 @@ const s = StyleSheet.create({
     alignSelf: "center",
     borderRadius: 18,
     padding: 18,
-    gap: 14,
-    backgroundColor: "#191E1B",
+    gap: 16,
+    backgroundColor: cores.superficie,
   },
-  titulo: { color: "#F0F4F1", fontSize: 20, fontWeight: "800" },
+  titulo: { color: cores.texto, fontSize: 20, fontWeight: "700" },
   texto: { color: "#E1E8E3", fontWeight: "700" },
-  ajuda: { color: "#A4ADA7", lineHeight: 20, fontSize: 12 },
+  ajuda: { color: cores.secundario, lineHeight: 20, fontSize: tipografia.legenda },
   grupo: { gap: 6 },
   linhaFoto: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 8 },
   previa: { width: 64, height: 64, borderRadius: 10 },
   input: {
-    backgroundColor: "#101312",
-    borderColor: "#45544A",
+    backgroundColor: cores.fundo,
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 10,
     padding: 12,
-    color: "#F0F4F1",
+    color: cores.texto,
   },
   botao: {
     minHeight: 44,
@@ -240,6 +227,6 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  escuro: { color: "#101312", fontWeight: "800" },
+  escuro: { color: cores.fundo, fontWeight: "700" },
   erro: { color: "#FCA5A5" },
 });

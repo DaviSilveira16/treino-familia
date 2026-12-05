@@ -1,3 +1,4 @@
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, { memo, useMemo, useRef, useState } from "react";
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import type { PontoEvolucao } from "../servicos/analiseTreinos";
@@ -33,7 +34,7 @@ export const GraficoEvolucaoExercicio = memo(function GraficoEvolucaoExercicio({
         {([['sessoes', 'Por sessão'], ['repeticoes', 'Repetições × peso']] as const).map(([valor, rotulo]) => (
           <TouchableOpacity key={valor} accessibilityRole="button" accessibilityState={{ selected: modo === valor }}
             onPress={() => setModo(valor)} style={[estilos.opcao, modo === valor && { borderColor: cor, backgroundColor: `${cor}15` }]}>
-            <Text style={[estilos.textoOpcao, modo === valor && { color: cor }]}>{rotulo}</Text>
+            <Text style={[estilos.textoOpcao, modo === valor && { color: corDeTexto(cor) }]}>{rotulo}</Text>
           </TouchableOpacity>
         ))}
       </View>
@@ -62,7 +63,7 @@ export const GraficoEvolucaoExercicio = memo(function GraficoEvolucaoExercicio({
             {largura > 0 ? marcadores.map((ponto, i) => (
               <View key={`ponto-${i}`} style={[estilos.ponto, { left: 10 + ponto.x * area - 5, top: ponto.y * ALTURA - 5,
                 backgroundColor: ponto.sessaoId === selecionada?.id ? cor : "#B0BDB5",
-                borderColor: ponto.sessaoId === selecionada?.id ? "#F0F4F1" : "#191E1B",
+                borderColor: ponto.sessaoId === selecionada?.id ? cores.texto : cores.superficie,
               }]} />
             )) : null}
           </View>
@@ -96,14 +97,14 @@ export const GraficoEvolucaoExercicio = memo(function GraficoEvolucaoExercicio({
           accessibilityLabel={`Ver sessão de ${new Date(ponto.data).toLocaleString("pt-BR")}`}
           accessibilityState={{ selected: selecionada?.id === ponto.id }} onPress={() => setEscolhida(ponto.id)}
           style={[estilos.data, selecionada?.id === ponto.id && { borderColor: cor }]}>
-          <Text style={[estilos.textoOpcao, selecionada?.id === ponto.id && { color: cor }]}>{data(ponto.data)}</Text>
+          <Text style={[estilos.textoOpcao, selecionada?.id === ponto.id && { color: corDeTexto(cor) }]}>{data(ponto.data)}</Text>
         </TouchableOpacity>)}
       </ScrollView>
       {selecionada ? <View style={estilos.detalhe} accessibilityLiveRegion="polite">
         <Text style={estilos.tituloDetalhe}>Séries de {new Date(selecionada.data).toLocaleDateString("pt-BR")}</Text>
         {(selecionada.series ?? []).map((serie, i) => <View key={`${serie.numero}-${i}`} style={estilos.serie}>
           <Text style={estilos.ajuda}>Série {serie.numero}</Text>
-          <Text style={[estilos.peso, { color: cor }]}>{numero(serie.pesoKg)} kg × {numero(serie.repeticoes)} reps</Text>
+          <Text style={[estilos.peso, { color: corDeTexto(cor) }]}>{numero(serie.pesoKg)} kg × {numero(serie.repeticoes)} reps</Text>
         </View>)}
       </View> : null}
     </View>
@@ -111,30 +112,30 @@ export const GraficoEvolucaoExercicio = memo(function GraficoEvolucaoExercicio({
 });
 
 const estilos = StyleSheet.create({
-  cartao: { backgroundColor: "#191E1B", borderColor: "#2B332E", borderWidth: 1, borderRadius: 16, padding: 16, gap: 16, minWidth: 0 },
-  titulo: { color: "#F0F4F1", fontSize: 19, fontWeight: "800" },
-  ajuda: { color: "#A4ADA7", fontSize: 13, lineHeight: 20, flexShrink: 1 },
+  cartao: { backgroundColor: cores.superficie, borderColor: cores.borda, borderWidth: 1, borderRadius: 16, padding: 16, gap: 16, minWidth: 0 },
+  titulo: { color: cores.texto, fontSize: 19, fontWeight: "700" },
+  ajuda: { color: cores.secundario, fontSize: 13, lineHeight: 20, flexShrink: 1 },
   opcoes: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  opcao: { minHeight: 44, justifyContent: "center", borderWidth: 1, borderColor: "#45544A", borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10 },
-  textoOpcao: { color: "#E5EBE7", fontSize: 13, fontWeight: "700" },
-  eixo: { color: "#CED6D0", fontSize: 12, fontWeight: "700" },
+  opcao: { minHeight: 44, justifyContent: "center", borderWidth: 1, borderColor: cores.borda, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10 },
+  textoOpcao: { color: cores.texto, fontSize: 13, fontWeight: "700" },
+  eixo: { color: cores.secundario, fontSize: tipografia.legenda, fontWeight: "700" },
   linhaPlot: { flexDirection: "row", gap: 10, paddingTop: 6 },
   escalaY: { height: ALTURA + 12, marginTop: -6, minWidth: 30, justifyContent: "space-between", alignItems: "flex-end" },
-  valorEixo: { color: "#A4ADA7", fontSize: 11 },
+  valorEixo: { color: cores.secundario, fontSize: tipografia.legenda },
   plotColuna: { flex: 1, minWidth: 0 },
-  plot: { height: ALTURA, position: "relative", borderLeftWidth: 1, borderLeftColor: "#45544A" },
-  grade: { position: "absolute", left: 0, right: 0, height: 1, backgroundColor: "#303C34" },
+  plot: { height: ALTURA, position: "relative", borderLeftWidth: 1, borderLeftColor: cores.borda },
+  grade: { position: "absolute", left: 0, right: 0, height: 1, backgroundColor: cores.borda },
   segmento: { position: "absolute", height: 2 },
   ponto: { position: "absolute", width: 10, height: 10, borderRadius: 5, borderWidth: 2 },
   escalaX: { flexDirection: "row", justifyContent: "space-between", paddingTop: 10, paddingHorizontal: 4 },
   paginas: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
   pagina: { minHeight: 44, justifyContent: "center", paddingHorizontal: 4 },
-  contador: { color: "#A4ADA7", fontSize: 12 },
+  contador: { color: cores.secundario, fontSize: tipografia.legenda },
   desabilitado: { opacity: 0.35 },
   datas: { gap: 10, paddingVertical: 4 },
-  data: { minHeight: 44, justifyContent: "center", borderWidth: 1, borderColor: "#45544A", borderRadius: 10, paddingHorizontal: 14 },
+  data: { minHeight: 44, justifyContent: "center", borderWidth: 1, borderColor: cores.borda, borderRadius: 10, paddingHorizontal: 14 },
   detalhe: { backgroundColor: "#111813", borderRadius: 12, padding: 14, gap: 12 },
-  tituloDetalhe: { color: "#F0F4F1", fontSize: 14, fontWeight: "800" },
+  tituloDetalhe: { color: cores.texto, fontSize: 14, fontWeight: "700" },
   serie: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", gap: 8 },
-  peso: { fontSize: 15, fontWeight: "800" },
+  peso: { fontSize: tipografia.campo, fontWeight: "700" },
 });

@@ -1,3 +1,6 @@
+import { Botao } from "../componentes/ui/Controles";
+import { TextoAcao } from "../componentes/ui/TextoAcao";
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -50,6 +53,7 @@ export default function MeusCardios({
   onRegistrar,
   corTema = "#35D07F",
 }: Props) {
+  const [mostrarCadastro, setMostrarCadastro] = useState(false);
   const [cardios, setCardios] = useState<Cardio[]>([]);
   const [usuarioId, setUsuarioId] = useState("");
   const [nome, setNome] = useState("");
@@ -135,6 +139,7 @@ export default function MeusCardios({
   }, [carregar]);
 
   function limparFormulario() {
+    setMostrarCadastro(false);
     setNome("");
     setTipo("Escadas");
     setDuracao("");
@@ -144,6 +149,7 @@ export default function MeusCardios({
   }
 
   function editar(cardio: Cardio) {
+    setMostrarCadastro(true);
     setEditando(cardio.id);
     setNome(cardio.nome);
     setTipo(cardio.tipo);
@@ -277,12 +283,12 @@ export default function MeusCardios({
                   disabled={salvando}
                   onPress={() => onRegistrar(cardio.id)}
                 >
-                  <Text style={[estilos.acao, { color: corTema }]}>
+                  <Text style={[estilos.acao, { color: corDeTexto(corTema) }]}>
                     Registrar sessão
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Editar ${cardio.nome}`} onPress={() => editar(cardio)}>
-                  <Text style={[estilos.acao, { color: corTema }]}>Editar</Text>
+                  <Text style={[estilos.acao, { color: corDeTexto(corTema) }]}>Editar</Text>
                 </TouchableOpacity>
                 <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Excluir ${cardio.nome}`} onPress={() => excluir(cardio)}>
                   <Text style={[estilos.acao, { color: "#F29B9B" }]}>
@@ -295,17 +301,19 @@ export default function MeusCardios({
         ListHeaderComponent={
           <View>
                     <TouchableOpacity accessibilityRole="button" accessibilityLabel="Voltar" style={estilos.voltar} onPress={onVoltar}>
-          <Text style={{ color: corTema, fontSize: 16, fontWeight: "700" }}>
+          <Text style={{ color: corDeTexto(corTema), fontSize: 16, fontWeight: "700" }}>
             ‹ Voltar
           </Text>
         </TouchableOpacity>
-        <Text style={[estilos.marca, { color: corTema }]}>TREINO FAMÍLIA</Text>
+        <Text style={[estilos.marca, { color: corDeTexto(corTema) }]}>TREINO FAMÍLIA</Text>
         <Text style={estilos.titulo}>Meus Cardios</Text>
         <Text style={estilos.subtitulo}>
           Cadastre seus cardios e salve valores de referência. Cada sessão
           registrada na Frequência terá uma cópia própria dos dados, preservada
           no Histórico.
         </Text>
+        <View style={{ marginBottom: 24 }}><Botao titulo={mostrarCadastro ? "Fechar cadastro de cardio" : "Novo cardio"} primario cor={corTema} onPress={() => setMostrarCadastro(v => !v)} /></View>
+        {mostrarCadastro || editando || cardios.length === 0 ? <>
         <View style={estilos.cartao}>
           <Text style={estilos.tituloCartao}>
             {editando ? "Editar cardio" : "Criar ou salvar modelo de cardio"}
@@ -317,7 +325,7 @@ export default function MeusCardios({
             value={nome}
             onChangeText={setNome}
             placeholder="Ex.: Escada pós-treino"
-            placeholderTextColor="#7D8881"
+            placeholderTextColor={cores.discreto}
           />
           <Text style={estilos.rotulo}>Tipo</Text>
           <View style={estilos.tipos}>
@@ -345,7 +353,7 @@ export default function MeusCardios({
                     estilos.tipoTexto,
                     (tipo === item ||
                       (tipo === "Escada" && item === "Escadas")) && {
-                      color: corTema,
+                      color: corDeTexto(corTema),
                     },
                   ]}
                 >
@@ -362,7 +370,7 @@ export default function MeusCardios({
             onChangeText={setDuracao}
             keyboardType="decimal-pad"
             placeholder="Ex.: 20"
-            placeholderTextColor="#7D8881"
+            placeholderTextColor={cores.discreto}
           />
           {permiteDistancia(tipo) ? (
             <>
@@ -374,7 +382,7 @@ export default function MeusCardios({
                 onChangeText={setDistancia}
                 keyboardType="decimal-pad"
                 placeholder="Ex.: 3,5"
-                placeholderTextColor="#7D8881"
+                placeholderTextColor={cores.discreto}
               />
             </>
           ) : null}
@@ -391,7 +399,7 @@ export default function MeusCardios({
             onChangeText={setObservacoes}
             multiline
             placeholder="Inclua ritmo, nível ou detalhes"
-            placeholderTextColor="#7D8881"
+            placeholderTextColor={cores.discreto}
           />
           <TouchableOpacity
             accessibilityRole="button"
@@ -405,11 +413,11 @@ export default function MeusCardios({
             disabled={salvando}
           >
             {salvando ? (
-              <ActivityIndicator color="#101312" />
+              <ActivityIndicator color={cores.fundo} />
             ) : (
-              <Text style={estilos.textoBotao}>
+              <TextoAcao style={estilos.textoBotao}>
                 {editando ? "Salvar alterações" : "Salvar modelo de cardio"}
-              </Text>
+              </TextoAcao>
             )}
           </TouchableOpacity>
           {editando && (
@@ -421,6 +429,7 @@ export default function MeusCardios({
             </TouchableOpacity>
           )}
         </View>
+        </> : null}
         <Text style={estilos.tituloLista}>Cardios cadastrados</Text>
           </View>
         }
@@ -442,38 +451,38 @@ export default function MeusCardios({
   );
 }
 const estilos = StyleSheet.create({
-  container: { flex: 1, minHeight: 0, backgroundColor: "#101312" },
+  container: { flex: 1, minHeight: 0, backgroundColor: cores.fundo },
   conteudo: {
     padding: 22,
     paddingTop: Platform.OS === "web" ? 8 : 22,
     paddingBottom: 44,
   },
   voltar: { alignSelf: "flex-start", paddingVertical: 8, marginBottom: 18 },
-  marca: { fontSize: 12, fontWeight: "800", letterSpacing: 2, marginBottom: 8 },
+  marca: { fontSize: tipografia.legenda, fontWeight: "700", letterSpacing: 2, marginBottom: 8 },
   titulo: {
-    color: "#F3F5F3",
+    color: cores.texto,
     fontSize: 28,
-    fontWeight: "800",
+    fontWeight: "700",
     marginBottom: 8,
   },
   subtitulo: {
-    color: "#A9B2AC",
+    color: cores.secundario,
     fontSize: 14,
     lineHeight: 21,
     marginBottom: 20,
   },
   cartao: {
-    backgroundColor: "#191E1B",
-    borderColor: "#2B332E",
+    backgroundColor: cores.superficie,
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 18,
     padding: 18,
     marginBottom: 24,
   },
   tituloCartao: {
-    color: "#F3F5F3",
+    color: cores.texto,
     fontSize: 18,
-    fontWeight: "800",
+    fontWeight: "700",
     marginBottom: 16,
   },
   rotulo: {
@@ -484,18 +493,18 @@ const estilos = StyleSheet.create({
     marginTop: 12,
   },
   input: {
-    backgroundColor: "#101512",
+    backgroundColor: cores.fundo,
     borderWidth: 1,
-    borderColor: "#354039",
+    borderColor: cores.borda,
     borderRadius: 12,
     paddingHorizontal: 13,
     paddingVertical: 12,
-    color: "#F3F5F3",
-    fontSize: 14,
+    color: cores.texto,
+    fontSize: 16,
   },
   descricaoCalorias: {
-    color: "#A4ADA7",
-    fontSize: 12,
+    color: cores.secundario,
+    fontSize: tipografia.legenda,
     lineHeight: 17,
     marginTop: -5,
     marginBottom: 10,
@@ -504,7 +513,7 @@ const estilos = StyleSheet.create({
   tipos: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   tipo: {
     borderWidth: 1,
-    borderColor: "#354039",
+    borderColor: cores.borda,
     borderRadius: 18,
     paddingVertical: 8,
     paddingHorizontal: 12,
@@ -516,18 +525,18 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     marginTop: 20,
   },
-  textoBotao: { color: "#101312", fontWeight: "800", fontSize: 15 },
+  textoBotao: { color: cores.fundo, fontWeight: "700", fontSize: tipografia.campo },
   cancelar: { alignItems: "center", padding: 12 },
   textoCancelar: { color: "#D9E0DB", fontWeight: "600" },
   tituloLista: {
-    color: "#F3F5F3",
+    color: cores.texto,
     fontSize: 19,
-    fontWeight: "800",
+    fontWeight: "700",
     marginBottom: 14,
   },
   vazio: {
-    color: "#A9B2AC",
-    backgroundColor: "#191E1B",
+    color: cores.secundario,
+    backgroundColor: cores.superficie,
     borderRadius: 14,
     padding: 18,
     lineHeight: 21,
@@ -536,20 +545,20 @@ const estilos = StyleSheet.create({
     flexDirection: "row",
     gap: 12,
     alignItems: "center",
-    backgroundColor: "#191E1B",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
-    borderColor: "#2B332E",
+    borderColor: cores.borda,
     borderRadius: 14,
     padding: 15,
     marginBottom: 10,
   },
   nomeCardio: {
-    color: "#F3F5F3",
-    fontSize: 15,
-    fontWeight: "800",
+    color: cores.texto,
+    fontSize: tipografia.campo,
+    fontWeight: "700",
     marginBottom: 5,
   },
-  detalhes: { color: "#A9B2AC", fontSize: 12, lineHeight: 18, marginTop: 3 },
+  detalhes: { color: cores.secundario, fontSize: tipografia.legenda, lineHeight: 18, marginTop: 3 },
   acoes: { gap: 12, alignItems: "flex-end" },
-  acao: { fontSize: 13, fontWeight: "800" },
+  acao: { fontSize: 13, fontWeight: "700" },
 });

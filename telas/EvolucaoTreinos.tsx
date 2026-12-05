@@ -1,3 +1,4 @@
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, {
   useCallback,
   useEffect,
@@ -335,11 +336,11 @@ export default function EvolucaoTreinos({
         showsVerticalScrollIndicator={false}
       >
         <TouchableOpacity style={estilos.voltar} onPress={onVoltar}>
-          <Text style={[estilos.textoVoltar, { color: corTema }]}>
+          <Text style={[estilos.textoVoltar, { color: corDeTexto(corTema) }]}>
             ‹ Voltar
           </Text>
         </TouchableOpacity>
-        <Text style={[estilos.marca, { color: corTema }]}>TREINO FAMÍLIA</Text>
+        <Text style={[estilos.marca, { color: corDeTexto(corTema) }]}>TREINO FAMÍLIA</Text>
         <Text style={estilos.titulo}>Evolução dos treinos</Text>
         <Text style={estilos.subtitulo}>
           Compare cargas, repetições e volume registrados em cada sessão. Os
@@ -349,7 +350,7 @@ export default function EvolucaoTreinos({
           onPress={() => carregar(true)}
           style={estilos.atualizar}
         >
-          <Text style={[estilos.textoAtualizar, { color: corTema }]}>
+          <Text style={[estilos.textoAtualizar, { color: corDeTexto(corTema) }]}>
             {atualizando ? "Atualizando..." : "↻ Atualizar dados"}
           </Text>
         </TouchableOpacity>
@@ -360,7 +361,7 @@ export default function EvolucaoTreinos({
             <View style={estilos.gradeIndicadores}>
               <View style={estilos.indicador}>
                 <Text style={estilos.rotulo}>TREINOS EM 30 DIAS</Text>
-                <Text style={[estilos.numeroIndicador, { color: corTema }]}>
+                <Text style={[estilos.numeroIndicador, { color: corDeTexto(corTema) }]}>
                   {analise.treinos30Dias}
                 </Text>
                 <Text style={estilos.secundario}>
@@ -369,7 +370,7 @@ export default function EvolucaoTreinos({
               </View>
               <View style={estilos.indicador}>
                 <Text style={estilos.rotulo}>NOVOS RECORDES</Text>
-                <Text style={[estilos.numeroIndicador, { color: corTema }]}>
+                <Text style={[estilos.numeroIndicador, { color: corDeTexto(corTema) }]}>
                   {analise.recordes30Dias}
                 </Text>
                 <Text style={estilos.secundario}>Últimos 30 dias</Text>
@@ -404,7 +405,7 @@ export default function EvolucaoTreinos({
                     {formatarData(r.data)} · {nomeRecorde(r.tipo)}
                   </Text>
                 </View>
-                <Text style={[estilos.textoDetalhe, { color: corTema }]}>
+                <Text style={[estilos.textoDetalhe, { color: corDeTexto(corTema) }]}>
                   {formatarNumero(r.valor)} {unidadeRecorde(r.tipo)}
                 </Text>
               </View>
@@ -430,7 +431,7 @@ export default function EvolucaoTreinos({
                 value={buscaExercicio}
                 onChangeText={setBuscaExercicio}
                 placeholder="Pesquisar exercício..."
-                placeholderTextColor="#89958D"
+                placeholderTextColor={cores.discreto}
                 accessibilityLabel="Pesquisar exercício"
                 returnKeyType="search"
                 style={estilos.campoBusca}
@@ -519,7 +520,7 @@ export default function EvolucaoTreinos({
                   <Text
                     style={[
                       estilos.textoExercicio,
-                      selecaoVisivel === chave && { color: corTema },
+                      selecaoVisivel === chave && { color: corDeTexto(corTema) },
                     ]}
                   >
                     {pontosPorExercicio[chave].nome}
@@ -536,7 +537,7 @@ export default function EvolucaoTreinos({
               style={estilos.faixaExercicioAtual}
               {...gestoExercicios.panHandlers}
             >
-              <Text style={[estilos.nomeExercicioAtual, { color: corTema }]}>
+              <Text style={[estilos.nomeExercicioAtual, { color: corDeTexto(corTema) }]}>
                 {pontosPorExercicio[selecaoVisivel]?.nome ??
                   "Selecione um exercício"}
               </Text>
@@ -549,7 +550,7 @@ export default function EvolucaoTreinos({
               <View style={estilos.gradeIndicadores}>
                 <View style={estilos.indicador}>
                   <Text style={estilos.rotulo}>MAIOR CARGA</Text>
-                  <Text style={[estilos.numeroIndicador, { color: corTema }]}>
+                  <Text style={[estilos.numeroIndicador, { color: corDeTexto(corTema) }]}>
                     {formatarNumero(
                       Math.max(0, ...pontos.map((p) => p.cargaMaxima)),
                     )}{" "}
@@ -567,7 +568,7 @@ export default function EvolucaoTreinos({
                   <Text
                     style={[
                       estilos.numeroIndicador,
-                      { color: progressoCarga >= 0 ? corTema : "#F28B82" },
+                      { color: progressoCarga >= 0 ? corTema : cores.perigo },
                     ]}
                   >
                     {progressoCarga > 0 ? "+" : ""}
@@ -646,7 +647,7 @@ export default function EvolucaoTreinos({
                           {unidadeRecorde(recorde.tipo)}
                         </Text>
                       </View>
-                      <Text style={[estilos.textoDetalhe, { color: corTema }]}>
+                      <Text style={[estilos.textoDetalhe, { color: corDeTexto(corTema) }]}>
                         {formatarNumero(recorde.valor)}{" "}
                         {unidadeRecorde(recorde.tipo)}
                       </Text>
@@ -673,7 +674,7 @@ export default function EvolucaoTreinos({
                       </View>
                       <View style={{ alignItems: "flex-end" }}>
                         <Text
-                          style={[estilos.textoDetalhe, { color: corTema }]}
+                          style={[estilos.textoDetalhe, { color: corDeTexto(corTema) }]}
                         >
                           {formatarNumero(ponto.cargaMaxima)} kg
                         </Text>
@@ -693,7 +694,7 @@ export default function EvolucaoTreinos({
 }
 
 const estilos = StyleSheet.create({
-  container: { flex: 1, minHeight: 0, backgroundColor: "#101312" },
+  container: { flex: 1, minHeight: 0, backgroundColor: cores.fundo },
   conteudo: {
     padding: 20,
     paddingTop: Platform.OS === "web" ? 8 : 20,
@@ -707,44 +708,44 @@ const estilos = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
     gap: 12,
   },
   voltar: { alignSelf: "flex-start", paddingVertical: 6, paddingRight: 16 },
   textoVoltar: { fontSize: 16, fontWeight: "700" },
-  marca: { fontSize: 12, letterSpacing: 2, fontWeight: "800" },
-  titulo: { color: "#F0F4F1", fontSize: 28, fontWeight: "800" },
-  subtitulo: { color: "#A4ADA7", lineHeight: 21 },
+  marca: { fontSize: tipografia.legenda, letterSpacing: 2, fontWeight: "700" },
+  titulo: { color: cores.texto, fontSize: 28, fontWeight: "700" },
+  subtitulo: { color: cores.secundario, lineHeight: 21 },
   atualizar: { alignSelf: "flex-start", paddingVertical: 6 },
-  textoAtualizar: { fontWeight: "800" },
+  textoAtualizar: { fontWeight: "700" },
   erro: {
-    color: "#F28B82",
-    backgroundColor: "#3A1919",
+    color: cores.perigo,
+    backgroundColor: cores.fundoPerigo,
     borderRadius: 10,
     padding: 12,
   },
   cartao: {
-    backgroundColor: "#191E1B",
-    borderColor: "#2B332E",
+    backgroundColor: cores.superficie,
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 14,
     padding: 18,
     gap: 16,
   },
   blocosExercicio: { gap: 24 },
-  tituloCartao: { color: "#F0F4F1", fontWeight: "800", fontSize: 17 },
+  tituloCartao: { color: cores.texto, fontWeight: "700", fontSize: 17 },
   caixaSugestao: {
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "#314138",
-    backgroundColor: "#161E1A",
+    borderColor: cores.borda,
+    backgroundColor: cores.superficieElevada,
     padding: 12,
     gap: 7,
   },
   tituloSecao: {
-    color: "#F0F4F1",
+    color: cores.texto,
     fontSize: 19,
-    fontWeight: "800",
+    fontWeight: "700",
     marginTop: 4,
   },
   buscaContainer: {
@@ -752,18 +753,18 @@ const estilos = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#354038",
-    backgroundColor: "#191E1B",
+    borderColor: cores.borda,
+    backgroundColor: cores.superficie,
     borderRadius: 12,
     paddingHorizontal: 12,
     gap: 8,
   },
-  iconeBusca: { color: "#A4ADA7", fontSize: 25, lineHeight: 28 },
+  iconeBusca: { color: cores.secundario, fontSize: 25, lineHeight: 28 },
   campoBusca: {
     flex: 1,
     minWidth: 0,
-    color: "#F0F4F1",
-    fontSize: 15,
+    color: cores.texto,
+    fontSize: tipografia.campo,
     paddingVertical: 10,
   },
   limparBusca: {
@@ -772,20 +773,20 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 15,
-    backgroundColor: "#303832",
+    backgroundColor: cores.borda,
   },
-  textoLimparBusca: { color: "#F0F4F1", fontSize: 22, lineHeight: 25 },
+  textoLimparBusca: { color: cores.texto, fontSize: 22, lineHeight: 25 },
   faixaExercicioAtual: {
-    backgroundColor: "#191E1B",
-    borderColor: "#354038",
+    backgroundColor: cores.superficie,
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 12,
     paddingVertical: 14,
     paddingHorizontal: 16,
     gap: 5,
   },
-  nomeExercicioAtual: { fontSize: 17, fontWeight: "900" },
-  secundario: { color: "#A4ADA7", fontSize: 13, lineHeight: 19 },
+  nomeExercicioAtual: { fontSize: 17, fontWeight: "700" },
+  secundario: { color: cores.secundario, fontSize: 13, lineHeight: 19 },
   navegacaoExercicios: {
     flexDirection: "row",
     alignItems: "center",
@@ -794,76 +795,76 @@ const estilos = StyleSheet.create({
   },
   setaExercicio: {
     minWidth: 48,
-    minHeight: 42,
+    minHeight: 44,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "#354038",
-    backgroundColor: "#191E1B",
+    borderColor: cores.borda,
+    backgroundColor: cores.superficie,
     alignItems: "center",
     justifyContent: "center",
   },
   setaDesabilitada: { opacity: 0.3 },
   textoSeta: {
-    color: "#F0F4F1",
+    color: cores.texto,
     fontSize: 30,
     lineHeight: 32,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   contadorExercicio: {
     flex: 1,
     textAlign: "center",
-    color: "#F0F4F1",
-    fontWeight: "800",
+    color: cores.texto,
+    fontWeight: "700",
   },
-  dicaDeslize: { color: "#94A098", fontSize: 11, marginBottom: 8 },
+  dicaDeslize: { color: cores.discreto, fontSize: tipografia.legenda, marginBottom: 8 },
   listaSeletor: { width: "100%", flexGrow: 0, maxHeight: 52 },
   seletor: { gap: 12, paddingVertical: 4, paddingRight: 16 },
   botaoExercicio: {
     borderWidth: 1,
-    borderColor: "#354038",
+    borderColor: cores.borda,
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderRadius: 10,
   },
-  textoExercicio: { color: "#E5EBE7", fontWeight: "700" },
+  textoExercicio: { color: cores.texto, fontWeight: "700" },
   gradeIndicadores: { flexDirection: "row", flexWrap: "wrap", gap: 14 },
   indicador: {
     flex: 1,
     minWidth: 105,
-    backgroundColor: "#191E1B",
-    borderColor: "#2B332E",
+    backgroundColor: cores.superficie,
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 12,
     padding: 12,
     gap: 8,
   },
   rotulo: {
-    color: "#94A098",
-    fontSize: 10,
-    fontWeight: "800",
+    color: cores.discreto,
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 0.7,
   },
-  numeroIndicador: { color: "#F0F4F1", fontSize: 19, fontWeight: "900" },
+  numeroIndicador: { color: cores.texto, fontSize: 19, fontWeight: "700" },
   linhaGrafico: { gap: 6 },
   linhaData: { flexDirection: "row", justifyContent: "space-between", gap: 10 },
-  textoData: { color: "#CED6D0", fontSize: 12 },
-  textoValor: { color: "#F0F4F1", fontSize: 12, fontWeight: "800" },
+  textoData: { color: cores.secundario, fontSize: tipografia.legenda },
+  textoValor: { color: cores.texto, fontSize: tipografia.legenda, fontWeight: "700" },
   fundoBarra: {
     height: 10,
-    backgroundColor: "#2B332E",
+    backgroundColor: cores.borda,
     borderRadius: 8,
     overflow: "hidden",
   },
   barra: { height: 10, borderRadius: 8, minWidth: 2 },
-  legenda: { color: "#94A098", fontSize: 11 },
+  legenda: { color: cores.discreto, fontSize: tipografia.legenda },
   linhaDetalhe: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     borderBottomWidth: 1,
-    borderBottomColor: "#303832",
+    borderBottomColor: cores.borda,
     paddingVertical: 9,
     gap: 8,
   },
-  textoDetalhe: { color: "#F0F4F1", fontWeight: "800" },
+  textoDetalhe: { color: cores.texto, fontWeight: "700" },
 });

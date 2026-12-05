@@ -1,3 +1,4 @@
+import { corDeTexto, cores } from "../servicos/tema";
 import React, { memo, useEffect, useState } from "react";
 import { AppState, Platform, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { segundosDeDescanso, type DescansoTreino } from "../servicos/treinoLocal";
@@ -26,7 +27,7 @@ function useAgora(ativo: boolean) {
 }
 export const CronometroTreino = memo(function CronometroTreino({ inicio, fim, ativo, cor }: { inicio: string; fim?: string; ativo: boolean; cor: string }) {
   const agora = useAgora(ativo && !fim);
-  return <Text accessibilityLabel="Tempo de treino" style={[estilos.relogio, { color: cor }]}>{formatarTempo(((fim ? Date.parse(fim) : agora) - Date.parse(inicio)) / 1000)}</Text>;
+  return <Text accessibilityLabel="Tempo de treino" style={[estilos.relogio, { color: corDeTexto(cor) }]}>{formatarTempo(((fim ? Date.parse(fim) : agora) - Date.parse(inicio)) / 1000)}</Text>;
 });
 
 export const PainelDescanso = memo(function PainelDescanso({ descanso, ativo, bloqueado, cor, onAlterar, onPreferencia }: {
@@ -39,8 +40,8 @@ export const PainelDescanso = memo(function PainelDescanso({ descanso, ativo, bl
   const reiniciar = () => onAlterar({ ...descanso, fimEm: Date.now() + descanso.duracao * 1000, pausado: false, segundosPausados: 0 });
   return <View style={estilos.cartao}>
     <Text style={estilos.titulo}>Cronômetro de descanso</Text>
-    <Text accessibilityLabel={`Descanso: ${restantes} segundos${descanso.pausado ? ", pausado" : ""}`} style={[estilos.relogio, { color: cor, textAlign: "center" }]}>{formatarTempo(restantes)}</Text>
-    {concluido ? <Text accessibilityLiveRegion="polite" style={{ color: cor, textAlign: "center" }}>✓ Descanso concluído · pode continuar</Text> : null}
+    <Text accessibilityLabel={`Descanso: ${restantes} segundos${descanso.pausado ? ", pausado" : ""}`} style={[estilos.relogio, { color: corDeTexto(cor), textAlign: "center" }]}>{formatarTempo(restantes)}</Text>
+    {concluido ? <Text accessibilityLiveRegion="polite" style={{ color: corDeTexto(cor), textAlign: "center" }}>✓ Descanso concluído · pode continuar</Text> : null}
     <View style={estilos.linha}>{OPCOES_DESCANSO.map((valor) => <TouchableOpacity key={valor} disabled={bloqueado} accessibilityRole="button" accessibilityLabel={`Descanso de ${valor} segundos`} accessibilityState={{ selected: descanso.duracao === valor, disabled: bloqueado }} onPress={() => onPreferencia(valor)} style={[estilos.botao, descanso.duracao === valor && { borderColor: cor }]}><Text style={estilos.texto}>{valor}s</Text></TouchableOpacity>)}</View>
     <View style={estilos.linha}>
       <TouchableOpacity disabled={bloqueado || restantes === 0} accessibilityRole="button" accessibilityLabel={descanso.pausado ? "Continuar descanso" : "Pausar descanso"} style={estilos.botao} onPress={() => onAlterar(descanso.pausado
@@ -53,11 +54,11 @@ export const PainelDescanso = memo(function PainelDescanso({ descanso, ativo, bl
   </View>;
 });
 const estilos = StyleSheet.create({
-  cartao: { backgroundColor: "#191E1B", borderColor: "#2B332E", borderWidth: 1, borderRadius: 14, padding: 16, gap: 10 },
-  relogio: { fontSize: 42, fontWeight: "900", fontVariant: ["tabular-nums"] },
-  titulo: { color: "#F0F4F1", fontSize: 17, fontWeight: "800" },
+  cartao: { backgroundColor: cores.superficie, borderColor: cores.borda, borderWidth: 1, borderRadius: 14, padding: 16, gap: 16 },
+  relogio: { fontSize: 42, fontWeight: "700", fontVariant: ["tabular-nums"] },
+  titulo: { color: cores.texto, fontSize: 17, fontWeight: "700" },
   linha: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  botao: { minHeight: 44, justifyContent: "center", borderWidth: 1, borderColor: "#45544A", borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10 },
-  texto: { color: "#F0F4F1", fontWeight: "700" },
-  ajuda: { color: "#A4ADA7", fontSize: 13, lineHeight: 19 },
+  botao: { minHeight: 44, justifyContent: "center", borderWidth: 1, borderColor: cores.borda, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10 },
+  texto: { color: cores.texto, fontWeight: "700" },
+  ajuda: { color: cores.secundario, fontSize: 13, lineHeight: 19 },
 });

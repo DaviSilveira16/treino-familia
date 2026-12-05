@@ -1,3 +1,4 @@
+import { corDeTexto } from "../../servicos/tema";
 import React, { useEffect, useRef } from "react";
 import type { ImagePickerAsset } from "expo-image-picker";
 import { abrirSeletorDeFotosWeb } from "../../servicos/seletorGaleriaWeb";
@@ -58,7 +59,7 @@ export function EntradaGaleriaWeb({
         padding: compacto ? "9px 6px" : "9px 10px",
         border: `1px solid ${corTema}55`,
         borderRadius: 10,
-        color: corTema,
+        color: corDeTexto(corTema),
         backgroundColor: `${corTema}14`,
         fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif",
         fontSize: compacto ? 12 : 13,

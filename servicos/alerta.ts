@@ -1,5 +1,6 @@
 import { Alert as AlertaNativa, Platform } from "react-native";
 import type { AlertButton, AlertOptions } from "react-native";
+import { mostrarNotificacao } from "./notificacoes";
 
 function textoDialogo(titulo?: string | null, mensagem?: string | null) {
   const partes = [titulo, mensagem].filter(
@@ -16,6 +17,7 @@ export const Alert = {
     botoes?: AlertButton[],
     opcoes?: AlertOptions,
   ) {
+    if ((!botoes || botoes.length === 0) && mostrarNotificacao(titulo ?? "Treino Família", mensagem ?? "")) return;
     if (Platform.OS !== "web" || typeof window === "undefined") {
       AlertaNativa.alert(titulo ?? "", mensagem ?? undefined, botoes, opcoes);
       return;

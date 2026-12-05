@@ -1,3 +1,4 @@
+import { cores, corDeTexto, tipografia } from "../servicos/tema";
 import React from "react";
 import {
   StyleSheet,
@@ -69,7 +70,7 @@ export default function ResumoRegistroTreino({
         editable={!bloqueado}
         keyboardType="decimal-pad"
         placeholder="Ex.: 45"
-        placeholderTextColor="#828A85"
+        placeholderTextColor={cores.discreto}
         style={s.input}
       />
       <Text style={s.ajuda}>
@@ -137,7 +138,7 @@ export default function ResumoRegistroTreino({
       </Text>
       <Text
         accessibilityLiveRegion="polite"
-        style={[s.calorias, { color: cor }]}
+        style={[s.calorias, { color: corDeTexto(cor) }]}
       >
         {estimativa
           ? `≈ ${estimativa.caloriasAtivas} kcal ativas estimadas`
@@ -155,12 +156,12 @@ export default function ResumoRegistroTreino({
 }
 const s = StyleSheet.create({
   grupo: { gap: 10 },
-  titulo: { color: "#F0F4F1", fontWeight: "800", fontSize: 18 },
+  titulo: { color: cores.texto, fontWeight: "700", fontSize: 18 },
   texto: { color: "#E1E8E3", fontSize: 14 },
-  ajuda: { color: "#A4ADA7", fontSize: 12, lineHeight: 19 },
+  ajuda: { color: cores.secundario, fontSize: tipografia.legenda, lineHeight: 19 },
   linha: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   botao: {
-    borderColor: "#45544A",
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 10,
     padding: 10,
@@ -168,12 +169,12 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   input: {
-    borderColor: "#45544A",
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 10,
     padding: 12,
-    color: "#F0F4F1",
-    backgroundColor: "#101312",
+    color: cores.texto,
+    backgroundColor: cores.fundo,
   },
-  calorias: { fontSize: 16, fontWeight: "800" },
+  calorias: { fontSize: 16, fontWeight: "700" },
 });

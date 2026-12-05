@@ -1,3 +1,4 @@
+import { corDeTexto, tipografia, cores } from "../servicos/tema";
 import React, { useCallback, useRef, useState } from "react";
 import { useFocusEffect } from "@react-navigation/native";
 import {
@@ -537,7 +538,7 @@ export default function HistoricoTreinos({
               </Text>
             ) : null}
             {sessao.active_calories != null && (
-              <Text style={[estilos.resumoSessao, { color: corTema }]}>
+              <Text style={[estilos.resumoSessao, { color: corDeTexto(corTema) }]}>
                 🔥 {Math.round(Number(sessao.active_calories))} kcal ativas
                 estimadas
                 {sessao.met_value != null ? ` · ${sessao.met_value} MET` : ""}
@@ -556,7 +557,7 @@ export default function HistoricoTreinos({
                 {Number(sessao.reps_completed).toLocaleString("pt-BR")}
               </Text>
             )}
-            <Text style={[estilos.resumoSessao, { color: corTema }]}>
+            <Text style={[estilos.resumoSessao, { color: corDeTexto(corTema) }]}>
               {sessao.detalhesCarregados
                 ? todosExercicios.length +
                   " exercícios · " +
@@ -581,7 +582,7 @@ export default function HistoricoTreinos({
                 ]}
               >
                 <Text
-                  style={[estilos.destaqueEvolucaoTexto, { color: corTema }]}
+                  style={[estilos.destaqueEvolucaoTexto, { color: corDeTexto(corTema) }]}
                 >
                   ↑ EVOLUÇÃO EM {quantidadeExerciciosComProgresso}{" "}
                   {quantidadeExerciciosComProgresso === 1
@@ -591,7 +592,7 @@ export default function HistoricoTreinos({
               </View>
             )}
           </View>
-          <Text style={[estilos.seta, { color: corTema }]}>
+          <Text style={[estilos.seta, { color: corDeTexto(corTema) }]}>
             {expandida ? "⌃" : "⌄"}
           </Text>
         </TouchableOpacity>
@@ -610,7 +611,7 @@ export default function HistoricoTreinos({
                   <TouchableOpacity
                     onPress={() => void carregarDetalhes(sessao)}
                   >
-                    <Text style={{ color: corTema }}>Tentar novamente</Text>
+                    <Text style={{ color: corDeTexto(corTema) }}>Tentar novamente</Text>
                   </TouchableOpacity>
                 ) : null}
               </View>
@@ -650,7 +651,7 @@ export default function HistoricoTreinos({
                         <Text
                           style={[
                             estilos.faixaProgressoTitulo,
-                            { color: corTema },
+                            { color: corDeTexto(corTema) },
                           ]}
                         >
                           ↑ VOCÊ EVOLUIU NESTE EXERCÍCIO
@@ -671,7 +672,7 @@ export default function HistoricoTreinos({
                               <Text
                                 style={[
                                   estilos.etiquetaProgressoTexto,
-                                  { color: corTema },
+                                  { color: corDeTexto(corTema) },
                                 ]}
                               >
                                 ↑ CARGA
@@ -693,7 +694,7 @@ export default function HistoricoTreinos({
                               <Text
                                 style={[
                                   estilos.etiquetaProgressoTexto,
-                                  { color: corTema },
+                                  { color: corDeTexto(corTema) },
                                 ]}
                               >
                                 ↑ REPETIÇÕES
@@ -731,8 +732,8 @@ export default function HistoricoTreinos({
                             style={[
                               estilos.celula,
                               serie.mudou && {
-                                color: corTema,
-                                fontWeight: "900",
+                                color: corDeTexto(corTema),
+                                fontWeight: "700",
                               },
                             ]}
                           >
@@ -759,7 +760,7 @@ export default function HistoricoTreinos({
                             <Text
                               style={[
                                 estilos.indicadorProgresso,
-                                { color: corTema },
+                                { color: corDeTexto(corTema) },
                               ]}
                             >
                               NOVA
@@ -771,8 +772,8 @@ export default function HistoricoTreinos({
                             style={[
                               estilos.celula,
                               serie.mudou && {
-                                color: corTema,
-                                fontWeight: "900",
+                                color: corDeTexto(corTema),
+                                fontWeight: "700",
                               },
                             ]}
                           >
@@ -815,7 +816,7 @@ export default function HistoricoTreinos({
                 ]}
               >
                 <Text style={estilos.volumeLabel}>Volume registrado</Text>
-                <Text style={[estilos.volumeValor, { color: corTema }]}>
+                <Text style={[estilos.volumeValor, { color: corDeTexto(corTema) }]}>
                   {formatarCarga(volumeTotal)} kg × repetições
                 </Text>
               </View>
@@ -848,17 +849,17 @@ export default function HistoricoTreinos({
           }}
         >
           {cardio.duration_minutes != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               {cardio.duration_minutes} min
             </Text>
           ) : null}
           {cardio.distance_km != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               {formatarCarga(Number(cardio.distance_km))} km
             </Text>
           ) : null}
           {(cardio.active_calories ?? cardio.calories) != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               {formatarCarga(Number(cardio.active_calories ?? cardio.calories))}{" "}
               {cardio.active_calories != null
                 ? "kcal ativas estimadas"
@@ -866,56 +867,56 @@ export default function HistoricoTreinos({
             </Text>
           ) : null}
           {cardio.intensity ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               Intensidade: {cardio.intensity}
             </Text>
           ) : null}
 
           {cardio.speed_kmh != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               Velocidade: {formatarCarga(Number(cardio.speed_kmh))} km/h
             </Text>
           ) : null}
           {cardio.incline_percent != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               Inclinação: {formatarCarga(Number(cardio.incline_percent))}%
             </Text>
           ) : null}
           {cardio.floors_up != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               Andares subidos: {cardio.floors_up}
             </Text>
           ) : null}
           {cardio.heart_rate_avg != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               FC média: {cardio.heart_rate_avg} bpm
             </Text>
           ) : null}
           {cardio.weight_kg_snapshot != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               Peso no registro:{" "}
               {formatarCarga(Number(cardio.weight_kg_snapshot))} kg
             </Text>
           ) : null}
           {cardio.height_cm_snapshot != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               Altura no registro:{" "}
               {formatarCarga(Number(cardio.height_cm_snapshot))} cm
             </Text>
           ) : null}
           {cardio.age_snapshot != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               Idade no registro: {cardio.age_snapshot} anos
             </Text>
           ) : null}
           {cardio.sex_snapshot != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               Sexo da equação:{" "}
               {cardio.sex_snapshot === "masculino" ? "Masculino" : "Feminino"}
             </Text>
           ) : null}
           {cardio.met_value != null ? (
-            <Text style={[estilos.etiquetaProgressoTexto, { color: corTema }]}>
+            <Text style={[estilos.etiquetaProgressoTexto, { color: corDeTexto(corTema) }]}>
               MET: {formatarCarga(Number(cardio.met_value))}
             </Text>
           ) : null}
@@ -982,11 +983,11 @@ export default function HistoricoTreinos({
         ListHeaderComponent={
           <View>
             <TouchableOpacity style={estilos.botaoVoltar} onPress={onVoltar}>
-              <Text style={[estilos.textoVoltar, { color: corTema }]}>
+              <Text style={[estilos.textoVoltar, { color: corDeTexto(corTema) }]}>
                 ‹ Voltar
               </Text>
             </TouchableOpacity>
-            <Text style={[estilos.marca, { color: corTema }]}>
+            <Text style={[estilos.marca, { color: corDeTexto(corTema) }]}>
               TREINO FAMÍLIA
             </Text>
             <Text style={estilos.titulo}>Histórico de treinos</Text>
@@ -1003,7 +1004,7 @@ export default function HistoricoTreinos({
                 },
               ]}
             >
-              <Text style={[estilos.resumoNumero, { color: corTema }]}>
+              <Text style={[estilos.resumoNumero, { color: corDeTexto(corTema) }]}>
                 {historico.length}
               </Text>
               <Text style={estilos.resumoTexto}>
@@ -1020,13 +1021,13 @@ export default function HistoricoTreinos({
             >
               <Text style={estilos.legendaTitulo}>COMO LER SUA EVOLUÇÃO</Text>
               <Text style={estilos.legendaTexto}>
-                <Text style={[estilos.textoVerde, { color: corTema }]}>
+                <Text style={[estilos.textoVerde, { color: corDeTexto(corTema) }]}>
                   ↑ +kg
                 </Text>{" "}
                 aumento de carga
               </Text>
               <Text style={estilos.legendaTexto}>
-                <Text style={[estilos.textoVerde, { color: corTema }]}>
+                <Text style={[estilos.textoVerde, { color: corDeTexto(corTema) }]}>
                   ↑ +reps
                 </Text>{" "}
                 aumento de repetições
@@ -1062,7 +1063,7 @@ export default function HistoricoTreinos({
                 disabled={carregandoMais || atualizando}
               >
                 <Text
-                  style={{ color: corTema, fontWeight: "700", fontSize: 15 }}
+                  style={{ color: corDeTexto(corTema), fontWeight: "700", fontSize: tipografia.campo }}
                 >
                   {carregandoMais
                     ? "Carregando treinos..."
@@ -1100,7 +1101,7 @@ export default function HistoricoTreinos({
               onPress={() => void carregarMais("cardios")}
               disabled={carregandoMais || atualizando}
             >
-              <Text style={{ color: corTema, fontWeight: "700", fontSize: 15 }}>
+              <Text style={{ color: corDeTexto(corTema), fontWeight: "700", fontSize: tipografia.campo }}>
                 {carregandoMais ? "Carregando cardios..." : "Ver mais cardios"}
               </Text>
             </TouchableOpacity>
@@ -1114,11 +1115,11 @@ export default function HistoricoTreinos({
 const estilos = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
   },
   centralizado: {
     flex: 1,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
     alignItems: "center",
     justifyContent: "center",
     padding: 24,
@@ -1141,18 +1142,18 @@ const estilos = StyleSheet.create({
   },
   marca: {
     color: "#35D07F",
-    fontSize: 11,
-    fontWeight: "800",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 2,
     marginBottom: 8,
   },
   titulo: {
-    color: "#F0F3F1",
+    color: cores.texto,
     fontSize: 28,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   subtitulo: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     fontSize: 14,
     lineHeight: 21,
     marginTop: 8,
@@ -1169,7 +1170,7 @@ const estilos = StyleSheet.create({
   resumoNumero: {
     color: "#35D07F",
     fontSize: 28,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   resumoTexto: {
     color: "#B4C5B9",
@@ -1187,26 +1188,26 @@ const estilos = StyleSheet.create({
   },
   legendaTitulo: {
     color: "#C6D9CC",
-    fontSize: 10,
-    fontWeight: "800",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 1,
     marginBottom: 2,
   },
   legendaTexto: {
     color: "#D6DED8",
-    fontSize: 12,
+    fontSize: tipografia.legenda,
   },
   textoVerde: {
     color: "#35D07F",
-    fontWeight: "900",
+    fontWeight: "700",
   },
   lista: {
     gap: 12,
   },
   cartao: {
-    backgroundColor: "#191E1B",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
-    borderColor: "#2B332E",
+    borderColor: cores.borda,
     borderRadius: 16,
     overflow: "hidden",
   },
@@ -1219,7 +1220,7 @@ const estilos = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 13,
-    backgroundColor: "#25382C",
+    backgroundColor: cores.superficieElevada,
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
@@ -1231,24 +1232,24 @@ const estilos = StyleSheet.create({
     flex: 1,
   },
   nomeTreino: {
-    color: "#F0F3F1",
+    color: cores.texto,
     fontSize: 16,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   data: {
     color: "#C4CDC7",
-    fontSize: 12,
+    fontSize: tipografia.legenda,
     marginTop: 5,
     textTransform: "capitalize",
   },
   hora: {
     color: "#8F9A92",
-    fontSize: 12,
+    fontSize: tipografia.legenda,
     marginTop: 3,
   },
   resumoSessao: {
     color: "#35D07F",
-    fontSize: 12,
+    fontSize: tipografia.legenda,
     marginTop: 7,
     fontWeight: "600",
   },
@@ -1264,8 +1265,8 @@ const estilos = StyleSheet.create({
   },
   destaqueEvolucaoTexto: {
     color: "#55E693",
-    fontSize: 10,
-    fontWeight: "900",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 0.4,
   },
   seta: {
@@ -1275,16 +1276,16 @@ const estilos = StyleSheet.create({
   },
   detalhes: {
     borderTopWidth: 1,
-    borderTopColor: "#303832",
+    borderTopColor: cores.borda,
     padding: 14,
   },
   exercicio: {
     marginBottom: 18,
   },
   nomeExercicio: {
-    color: "#F0F3F1",
+    color: cores.texto,
     fontSize: 14,
-    fontWeight: "800",
+    fontWeight: "700",
     marginBottom: 10,
   },
   faixaProgresso: {
@@ -1297,8 +1298,8 @@ const estilos = StyleSheet.create({
   },
   faixaProgressoTitulo: {
     color: "#C5F5D5",
-    fontSize: 10,
-    fontWeight: "900",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 0.4,
   },
   etiquetasProgresso: {
@@ -1315,25 +1316,25 @@ const estilos = StyleSheet.create({
   },
   etiquetaProgressoTexto: {
     color: "#75F0A4",
-    fontSize: 10,
-    fontWeight: "900",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
   },
   linhaTabela: {
     flexDirection: "row",
     alignItems: "center",
     paddingVertical: 9,
     borderBottomWidth: 1,
-    borderBottomColor: "#2B332E",
+    borderBottomColor: cores.borda,
   },
   celulaCabecalho: {
-    color: "#A4ADA7",
-    fontSize: 11,
+    color: cores.secundario,
+    fontSize: tipografia.legenda,
     fontWeight: "700",
     flex: 1,
     textAlign: "center",
   },
   celula: {
-    color: "#F0F3F1",
+    color: cores.texto,
     fontSize: 13,
     flex: 1,
     textAlign: "center",
@@ -1348,18 +1349,18 @@ const estilos = StyleSheet.create({
   },
   indicadorProgresso: {
     color: "#55E693",
-    fontSize: 10,
-    fontWeight: "900",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     textAlign: "center",
     marginTop: 3,
   },
   semSeries: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     fontSize: 13,
     lineHeight: 20,
   },
   rodapeDetalhes: {
-    backgroundColor: "#101512",
+    backgroundColor: cores.fundo,
     borderRadius: 10,
     borderWidth: 1,
     borderColor: "#28573A",
@@ -1367,26 +1368,26 @@ const estilos = StyleSheet.create({
     marginTop: 2,
   },
   volumeLabel: {
-    color: "#A4ADA7",
-    fontSize: 12,
+    color: cores.secundario,
+    fontSize: tipografia.legenda,
   },
   volumeValor: {
     color: "#35D07F",
-    fontSize: 15,
-    fontWeight: "800",
+    fontSize: tipografia.campo,
+    fontWeight: "700",
     marginTop: 4,
   },
   observacoes: {
-    color: "#A4ADA7",
-    fontSize: 12,
+    color: cores.secundario,
+    fontSize: tipografia.legenda,
     lineHeight: 18,
     marginTop: 12,
   },
   vazio: {
     alignItems: "center",
-    backgroundColor: "#191E1B",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
-    borderColor: "#2B332E",
+    borderColor: cores.borda,
     borderRadius: 18,
     padding: 24,
     marginTop: 4,
@@ -1396,20 +1397,20 @@ const estilos = StyleSheet.create({
     marginBottom: 14,
   },
   vazioTitulo: {
-    color: "#F0F3F1",
+    color: cores.texto,
     fontSize: 17,
-    fontWeight: "800",
+    fontWeight: "700",
     textAlign: "center",
   },
   vazioDescricao: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     fontSize: 13,
     lineHeight: 20,
     textAlign: "center",
     marginTop: 10,
   },
   textoSecundario: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     fontSize: 14,
     marginTop: 14,
     textAlign: "center",

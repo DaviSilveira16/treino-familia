@@ -1,0 +1,201 @@
+﻿<div id="tf-redesign-propostas">
+  <div class="viz-carousel viz-dotted-background" aria-label="Identidades visuais do Treino Família" data-previous-label="Anterior" data-next-label="Próxima">
+    <section data-variant="Essencial" aria-label="Moderno e elegante">
+      <div class="tf-stage" data-style="essencial">
+        <div class="tf-preview-nav" role="group" aria-label="Telas da proposta Essencial">
+          <button class="btn" data-screen="dashboard" aria-pressed="true">Dashboard</button><button class="btn" data-screen="listagem" aria-pressed="false">Listagem</button><button class="btn" data-screen="formulario" aria-pressed="false">Formulário</button>
+        </div>
+        <div class="tf-app tf-essencial" aria-label="Prévia Essencial"><div class="tf-content"></div></div>
+        <div class="tf-preview-caption">Essencial · sistema nativo · verde e superfícies neutras</div>
+      </div>
+    </section>
+    <section data-variant="Movimento" aria-label="Moderno e dinâmico" hidden>
+      <div class="tf-stage" data-style="movimento">
+        <div class="tf-preview-nav" role="group" aria-label="Telas da proposta Movimento">
+          <button class="btn" data-screen="dashboard" aria-pressed="true">Dashboard</button><button class="btn" data-screen="listagem" aria-pressed="false">Listagem</button><button class="btn" data-screen="formulario" aria-pressed="false">Formulário</button>
+        </div>
+        <div class="tf-app tf-movimento" aria-label="Prévia Movimento"><div class="tf-content"></div></div>
+        <div class="tf-preview-caption">Movimento · formas suaves · verde e lilás</div>
+      </div>
+    </section>
+    <section data-variant="Precisão" aria-label="Premium e tecnológico" hidden>
+      <div class="tf-stage" data-style="precisao">
+        <div class="tf-preview-nav" role="group" aria-label="Telas da proposta Precisão">
+          <button class="btn" data-screen="dashboard" aria-pressed="true">Dashboard</button><button class="btn" data-screen="listagem" aria-pressed="false">Listagem</button><button class="btn" data-screen="formulario" aria-pressed="false">Formulário</button>
+        </div>
+        <div class="tf-app tf-precisao" aria-label="Prévia Precisão"><div class="tf-content"></div></div>
+        <div class="tf-preview-caption">Precisão · números tabulares · azul profundo e ciano</div>
+      </div>
+    </section>
+  </div>
+</div>
+<style>
+  #tf-redesign-propostas { width:100%; }
+  #tf-redesign-propostas .tf-stage { min-height:1160px; display:flex; flex-direction:column; align-items:center; gap:18px; padding:18px 0 24px; }
+  #tf-redesign-propostas .tf-preview-nav { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+  #tf-redesign-propostas .tf-preview-caption { font:12px/1.5 system-ui,sans-serif; text-align:center; color:light-dark(#53615b,#b4c1bb); }
+  #tf-redesign-propostas .tf-app { --tf-bg:light-dark(#f6f7f3,#101713); --tf-surface:light-dark(#ffffff,#1b241f); --tf-soft:light-dark(#eaf0e9,#26352c); --tf-ink:light-dark(#192c23,#f1f5f1); --tf-muted:light-dark(#52645a,#b4c2b9); --tf-line:light-dark(#d9e2da,#374b3e); --tf-accent:light-dark(#176744,#70dba6); --tf-on-accent:light-dark(#ffffff,#10281b); --tf-error:light-dark(#a72c31,#ffb2b2); --tf-radius:18px; width:100%; max-width:390px; box-sizing:border-box; background:var(--tf-bg); color:var(--tf-ink); border:1px solid var(--tf-line); border-radius:30px; overflow:hidden; font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; text-align:left; box-shadow:0 16px 46px light-dark(#16322312,#00000030); }
+  #tf-redesign-propostas .tf-app * { box-sizing:border-box; }
+  #tf-redesign-propostas .tf-app h2,#tf-redesign-propostas .tf-app h3,#tf-redesign-propostas .tf-app h4,#tf-redesign-propostas .tf-app p { margin:0; }
+  #tf-redesign-propostas .tf-app h2 { font-size:27px; line-height:1.15; font-weight:700; letter-spacing:-.8px; }
+  #tf-redesign-propostas .tf-app h3 { font-size:18px; line-height:1.3; font-weight:650; letter-spacing:-.3px; }
+  #tf-redesign-propostas .tf-app h4 { font-size:15px; font-weight:650; }
+  #tf-redesign-propostas .tf-app button,#tf-redesign-propostas .tf-app input { font-family:inherit; }
+  #tf-redesign-propostas .tf-app button { color:inherit; }
+  #tf-redesign-propostas .tf-app [data-lucide] { width:20px; height:20px; flex-shrink:0; }
+  #tf-redesign-propostas .tf-status { display:flex; justify-content:space-between; padding:16px 24px 6px; font-size:12px; font-weight:650; }
+  #tf-redesign-propostas .tf-top { padding:18px 22px 0; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  #tf-redesign-propostas .tf-brand { font-size:11px; letter-spacing:1.5px; font-weight:750; color:var(--tf-accent); text-transform:uppercase; }
+  #tf-redesign-propostas .tf-avatar { width:40px; height:40px; border-radius:50%; background:var(--tf-soft); display:grid; place-items:center; font-weight:650; color:var(--tf-accent); }
+  #tf-redesign-propostas .tf-main { padding:22px; display:flex; flex-direction:column; gap:26px; min-height:820px; }
+  #tf-redesign-propostas .tf-stack { display:flex; flex-direction:column; gap:10px; }
+  #tf-redesign-propostas .tf-muted { color:var(--tf-muted); font-size:13px; }
+  #tf-redesign-propostas .tf-kicker { font-size:11px; letter-spacing:1.3px; text-transform:uppercase; font-weight:700; color:var(--tf-muted); }
+  #tf-redesign-propostas .tf-head-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  #tf-redesign-propostas .tf-hero { border-radius:var(--tf-radius); background:var(--tf-surface); padding:22px; display:flex; flex-direction:column; gap:18px; border:1px solid var(--tf-line); position:relative; }
+  #tf-redesign-propostas .tf-hero h3 { font-size:25px; max-width:240px; }
+  #tf-redesign-propostas .tf-badge { display:inline-flex; align-items:center; gap:6px; align-self:flex-start; font-size:11px; padding:4px 8px; border-radius:6px; background:var(--tf-soft); color:var(--tf-accent); font-weight:650; }
+  #tf-redesign-propostas .tf-cta { min-height:48px; border:0; background:var(--tf-accent); color:var(--tf-on-accent)!important; padding:12px 16px; border-radius:12px; font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:10px; width:100%; }
+  #tf-redesign-propostas .tf-secondary { background:var(--tf-surface); color:var(--tf-ink)!important; border:1px solid var(--tf-line); }
+  #tf-redesign-propostas .tf-inline { border:0; padding:8px 0; min-height:44px; background:transparent; font-size:13px; font-weight:650; display:inline-flex; align-items:center; gap:7px; color:var(--tf-accent)!important; }
+  #tf-redesign-propostas .tf-track { height:5px; background:var(--tf-soft); border-radius:5px; overflow:hidden; }
+  #tf-redesign-propostas .tf-track span { display:block; width:22%; height:100%; background:var(--tf-accent); }
+  #tf-redesign-propostas .tf-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  #tf-redesign-propostas .tf-stat { display:flex; flex-direction:column; gap:3px; padding:4px 0 8px; }
+  #tf-redesign-propostas .tf-number { font-size:25px; line-height:1.2; letter-spacing:-.8px; font-weight:650; font-variant-numeric:tabular-nums; }
+  #tf-redesign-propostas .tf-links { display:flex; flex-direction:column; }
+  #tf-redesign-propostas .tf-link { display:flex; align-items:center; gap:12px; padding:14px 0; min-height:60px; border:0; border-bottom:1px solid var(--tf-line); background:transparent; width:100%; text-align:left; font-size:14px; }
+  #tf-redesign-propostas .tf-link .tf-iconbox { background:var(--tf-soft); padding:10px; border-radius:12px; display:flex; color:var(--tf-accent); }
+  #tf-redesign-propostas .tf-link .tf-arrow { margin-left:auto; }
+  #tf-redesign-propostas .tf-bottom { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; border-top:1px solid var(--tf-line); padding:14px 12px 18px; background:var(--tf-surface); }
+  #tf-redesign-propostas .tf-bottom span { display:flex; flex-direction:column; align-items:center; gap:5px; font-size:11px; color:var(--tf-muted); }
+  #tf-redesign-propostas .tf-bottom .tf-active { color:var(--tf-accent); font-weight:700; }
+  #tf-redesign-propostas .tf-search { display:flex; align-items:center; gap:8px; padding:0 12px; background:var(--tf-surface); border:1px solid var(--tf-line); border-radius:12px; min-height:48px; color:var(--tf-muted); }
+  #tf-redesign-propostas .tf-search input { flex:1; min-width:0; width:100%; border:0; background:transparent; color:var(--tf-ink); font-size:16px; padding:12px 0; }
+  #tf-redesign-propostas .tf-plan { display:flex; flex-direction:column; gap:12px; padding:20px 0; border-bottom:1px solid var(--tf-line); }
+  #tf-redesign-propostas .tf-plan .tf-index { font-size:12px; color:var(--tf-muted); width:24px; font-variant-numeric:tabular-nums; }
+  #tf-redesign-propostas .tf-plan-name { flex:1; min-width:0; }
+  #tf-redesign-propostas .tf-icon-button { width:44px; min-height:44px; padding:10px; border:0; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--tf-soft); color:var(--tf-ink); }
+  #tf-redesign-propostas .tf-exercises { display:flex; flex-direction:column; gap:16px; border-top:1px solid var(--tf-line); padding-top:16px; }
+  #tf-redesign-propostas .tf-exercise { display:flex; gap:12px; align-items:center; }
+  #tf-redesign-propostas .tf-exercise .tf-iconbox { width:42px; height:42px; display:grid; place-items:center; border-radius:10px; color:var(--tf-accent); background:var(--tf-soft); }
+  #tf-redesign-propostas .tf-exercise strong { font-weight:600; font-size:14px; }
+  #tf-redesign-propostas .tf-exercise p { font-size:12px; color:var(--tf-muted); }
+  #tf-redesign-propostas .tf-mini { display:flex; align-items:center; gap:10px; padding:12px; border:1px solid var(--tf-line); border-radius:12px; background:var(--tf-surface); }
+  #tf-redesign-propostas .tf-mini p { font-size:12px; color:var(--tf-muted); }
+  #tf-redesign-propostas .tf-mini strong { font-size:13px; font-weight:650; }
+  #tf-redesign-propostas .tf-form { display:flex; flex-direction:column; gap:22px; }
+  #tf-redesign-propostas .tf-field { display:flex; flex-direction:column; gap:8px; min-width:0; font-size:13px; font-weight:550; }
+  #tf-redesign-propostas .tf-field input { width:100%; min-width:0; background:var(--tf-surface); color:var(--tf-ink); border:1px solid var(--tf-line); border-radius:12px; padding:13px 12px; font-size:16px; min-height:48px; }
+  #tf-redesign-propostas .tf-fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  #tf-redesign-propostas .tf-field small { font-size:12px; font-weight:400; color:var(--tf-muted); }
+  #tf-redesign-propostas .tf-upload { border:1px dashed var(--tf-line); padding:16px; border-radius:14px; display:flex; flex-direction:column; gap:12px; background:var(--tf-surface); }
+  #tf-redesign-propostas .tf-file-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  #tf-redesign-propostas .tf-file-actions button { min-height:44px; border:1px solid var(--tf-line); background:var(--tf-bg); border-radius:10px; font-size:13px; display:flex; align-items:center; justify-content:center; gap:6px; }
+  #tf-redesign-propostas .tf-form .tf-note { padding:14px; border-radius:12px; background:var(--tf-soft); font-size:12px; color:var(--tf-ink); }
+  #tf-redesign-propostas .tf-form .tf-error { color:var(--tf-error); font-size:13px; }
+  #tf-redesign-propostas .tf-feedback:empty { display:none; }
+  #tf-redesign-propostas .tf-feedback { font-size:13px; padding:12px; background:var(--tf-soft); border-radius:10px; color:var(--tf-accent); }
+  #tf-redesign-propostas .tf-step { display:flex; gap:8px; align-items:center; font-weight:600; }
+  #tf-redesign-propostas .tf-step span { width:22px; height:22px; display:grid; place-items:center; background:var(--tf-soft); border-radius:50%; font-size:11px; color:var(--tf-accent); }
+  #tf-redesign-propostas .tf-movimento { --tf-bg:light-dark(#f5f2fb,#191526); --tf-surface:light-dark(#ffffff,#252035); --tf-soft:light-dark(#e5def5,#39304d); --tf-ink:light-dark(#29203c,#f4f0fd); --tf-muted:light-dark(#61576e,#c3b8d3); --tf-line:light-dark(#ddd5e9,#4b405e); --tf-accent:light-dark(#50408b,#d0baff); --tf-on-accent:light-dark(#ffffff,#25163f); --tf-radius:26px; font-family:ui-rounded,"Segoe UI",system-ui,sans-serif; }
+  #tf-redesign-propostas .tf-movimento .tf-hero { background:light-dark(#d8f2d9,#244333); border:0; border-radius:28px 28px 10px 28px; color:light-dark(#143d28,#eaf7ec); }
+  #tf-redesign-propostas .tf-movimento .tf-hero .tf-muted { color:light-dark(#3b6248,#c6e1cd); }
+  #tf-redesign-propostas .tf-movimento .tf-hero h3 { font-size:30px; letter-spacing:-1px; }
+  #tf-redesign-propostas .tf-movimento .tf-summary { gap:10px; }
+  #tf-redesign-propostas .tf-movimento .tf-stat { padding:16px; border-radius:18px; background:var(--tf-surface); }
+  #tf-redesign-propostas .tf-movimento .tf-plan { padding:18px; border:0; border-radius:22px; background:var(--tf-surface); margin-bottom:16px; }
+  #tf-redesign-propostas .tf-movimento .tf-cta { border-radius:24px; }
+  #tf-redesign-propostas .tf-movimento .tf-bottom { margin:0 14px 14px; border:0; border-radius:22px; }
+  #tf-redesign-propostas .tf-precisao { --tf-bg:light-dark(#edf2f8,#0b1220); --tf-surface:light-dark(#ffffff,#131f31); --tf-soft:light-dark(#dcecf3,#1a3345); --tf-ink:light-dark(#14283b,#edf5fc); --tf-muted:light-dark(#4c6375,#acc1d0); --tf-line:light-dark(#c7d7e3,#2a4055); --tf-accent:light-dark(#066b86,#70ddf1); --tf-on-accent:light-dark(#ffffff,#09212c); --tf-radius:12px; }
+  #tf-redesign-propostas .tf-precisao .tf-hero { background:var(--tf-surface); background-image:linear-gradient(90deg,transparent 95%,var(--tf-line) 95%),linear-gradient(0deg,transparent 95%,var(--tf-line) 95%); background-size:32px 32px; padding:24px; }
+  #tf-redesign-propostas .tf-precisao .tf-hero h3 { font-size:27px; max-width:220px; }
+  #tf-redesign-propostas .tf-precisao .tf-number { font-family:ui-monospace,"Cascadia Code",monospace; font-size:26px; font-weight:500; }
+  #tf-redesign-propostas .tf-precisao .tf-stat { border-left:2px solid var(--tf-line); padding-left:14px; }
+  #tf-redesign-propostas .tf-precisao .tf-plan { border:1px solid var(--tf-line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  #tf-redesign-propostas .tf-precisao .tf-plan .tf-index { color:var(--tf-accent); font-family:ui-monospace,monospace; }
+  #tf-redesign-propostas .tf-precisao .tf-cta { border-radius:8px; }
+  #tf-redesign-propostas .tf-precisao .tf-field input { border-radius:8px; }
+  @media(max-width:380px) { #tf-redesign-propostas .tf-main{padding:18px;gap:24px} #tf-redesign-propostas .tf-top{padding-inline:18px} #tf-redesign-propostas .tf-stage{min-height:1200px} #tf-redesign-propostas .tf-hero{padding:18px} }
+  @media(prefers-reduced-motion:no-preference) { #tf-redesign-propostas .tf-app button { transition:background-color .15s ease,transform .15s ease; } #tf-redesign-propostas .tf-app button:active { transform:translateY(1px); } }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('tf-redesign-propostas');
+  const icons = (name) => `<i data-lucide="${name}" aria-hidden="true"></i>`;
+  const escaped = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const saved = window.openai?.widgetState?.privateContent?.screens || {};
+  const states = {};
+  const nav = `<nav class="tf-bottom" aria-label="Navegação principal"><span>${icons('users')}Comunidade</span><span class="tf-active">${icons('dumbbell')}Treinos</span><span>${icons('apple')}Nutrição</span></nav>`;
+  const cards = [
+    { letter:'A', name:'Superiores', note:'Peito, costas e braços', count:6 },
+    { letter:'B', name:'Inferiores', note:'Pernas e glúteos', count:5 },
+    { letter:'C', name:'Corpo todo', note:'Treino completo', count:7 }
+  ];
+  const baseExercises = [{name:'Supino reto',series:'3',reps:'10',weight:'40'}, {name:'Remada baixa',series:'3',reps:'12',weight:'35'}];
+  function persist() {
+    const screens = Object.fromEntries(Object.entries(states).map(([k,v]) => [k,v.screen]));
+    window.openai?.setWidgetState?.({ modelContent:{ telasExploradas:screens },privateContent:{screens} })?.catch(() => {});
+  }
+  function top(screen) {
+    return `<div class="tf-status"><span>9:41</span><span>● ▰</span></div><header class="tf-top"><div class="tf-stack"><span class="tf-brand">Treino Família</span><span class="tf-muted">${screen==='dashboard'?'Seu espaço de treino':'Treinos / '+(screen==='listagem'?'Meus treinos':'Sessão atual')}</span></div><span class="tf-avatar" aria-label="Perfil de Ana">A</span></header>`;
+  }
+  function dashboard(st, style) {
+    const title = style==='movimento'?'Um passo de cada vez.':style==='precisao'?'Seu treino. Seus dados.':'Bom dia, Ana.';
+    return `<main class="tf-main"><div class="tf-stack"><h2>${title}</h2><p class="tf-muted">Tudo pronto para continuar de onde parou.</p></div>
+      <section class="tf-hero"><span class="tf-badge">${icons('play')}Em andamento</span><div class="tf-stack"><span class="tf-kicker">Treino A</span><h3>Superiores</h3><p class="tf-muted">4 de 18 séries concluídas</p></div><div class="tf-track" role="progressbar" aria-label="Séries concluídas" aria-valuemin="0" aria-valuemax="18" aria-valuenow="4"><span></span></div><button class="tf-cta" data-action="listagem">Continuar treino ${icons('arrow-right')}</button></section>
+      <section class="tf-stack"><div class="tf-head-row"><h3>Sua semana</h3><span class="tf-muted">Seg–dom</span></div><div class="tf-summary"><div class="tf-stat"><span class="tf-number">3</span><span class="tf-muted">Treinos</span></div><div class="tf-stat"><span class="tf-number">1</span><span class="tf-muted">Cardio</span></div><div class="tf-stat"><span class="tf-number">148 min</span><span class="tf-muted">Tempo registrado</span></div><div class="tf-stat"><span class="tf-number">720</span><span class="tf-muted">Kcal estimadas</span></div></div></section>
+      <section class="tf-stack"><h3>Seu espaço</h3><div class="tf-links"><button class="tf-link" data-action="listagem"><span class="tf-iconbox">${icons('dumbbell')}</span><span>Meus treinos<br><span class="tf-muted">3 treinos cadastrados</span></span><span class="tf-arrow">${icons('chevron-right')}</span></button><div class="tf-link"><span class="tf-iconbox">${icons('chart-no-axes-combined')}</span><span>Evolução e histórico<br><span class="tf-muted">Cargas, repetições e medidas</span></span><span class="tf-arrow">${icons('chevron-right')}</span></div><div class="tf-link"><span class="tf-iconbox">${icons('calendar-days')}</span><span>Frequência e cardios<br><span class="tf-muted">Seus registros, organizados</span></span></div></div></section></main>`;
+  }
+  function listing(st) {
+    return `<main class="tf-main"><div class="tf-stack"><h2>Meus treinos</h2><p class="tf-muted">Organização para treinar no seu ritmo.</p></div><label class="tf-search">${icons('search')}<input type="search" name="search" aria-label="Pesquisar treinos" placeholder="Pesquisar seus treinos" value="${escaped(st.search)}"></label><div class="tf-feedback" role="status">${escaped(st.feedback)}</div><div class="tf-head-row"><h3>Seus treinos</h3><span class="tf-muted">3 cadastrados</span></div><div class="tf-plan-list">${plans(st)}</div><div class="tf-mini">${icons('shield-check')}<div><strong>Sem pendências</strong><p>As alterações desta sessão estão guardadas.</p></div></div><button class="tf-inline" data-action="dashboard">${icons('arrow-left')} Voltar ao início</button></main>`;
+  }
+  function plans(st) {
+    const filtered=cards.filter(p=>p.name.toLocaleLowerCase('pt-BR').includes(st.search.toLocaleLowerCase('pt-BR')));
+    return filtered.length?filtered.map(p=>`<article class="tf-plan"><div class="tf-head-row"><span class="tf-index">${p.letter}</span><div class="tf-plan-name"><h3>${p.name}</h3><p class="tf-muted">${p.note}</p></div><button class="tf-icon-button" aria-label="${st.expanded===p.letter?'Recolher':'Abrir'} treino ${p.letter}" data-plan="${p.letter}">${icons(st.expanded===p.letter?'chevron-up':'chevron-down')}</button></div><div class="tf-head-row"><span class="tf-muted">${p.count} exercícios</span>${p.letter==='A'?'<span class="tf-badge">Em andamento</span>':''}</div>${st.expanded===p.letter?`<div class="tf-exercises">${(p.letter==='A'?st.exercises:baseExercises.slice(0,1)).map(e=>`<div class="tf-exercise"><span class="tf-iconbox">${icons('dumbbell')}</span><div><strong>${escaped(e.name)}</strong><p>${escaped(e.series)} séries · ${escaped(e.weight)} kg × ${escaped(e.reps)} reps</p></div></div>`).join('')}${p.letter==='A'?`<button class="tf-cta" data-action="formulario">${icons('plus')}Adicionar exercício à sessão</button>`:''}<p class="tf-muted">Editar e remover ficam nas ações do treino.</p></div>`:''}</article>`).join(''):'<p class="tf-muted">Nenhum treino com esse nome.</p>';
+  }
+  function form(st) {
+    const key=st.key;
+    return `<main class="tf-main"><div class="tf-stack"><button class="tf-inline" data-action="listagem">${icons('arrow-left')}Voltar à sessão</button><h2>Adicionar exercício</h2><p class="tf-muted">Treino A · Superiores</p></div><form class="tf-form" novalidate><div class="tf-stack"><div class="tf-step"><span>1</span>O exercício</div><label class="tf-field">Nome do exercício ou aparelho<input name="name" autocomplete="off" maxlength="100" placeholder="Ex.: Remada baixa" value="${escaped(st.draft.name)}" required></label></div><div class="tf-stack"><div class="tf-step"><span>2</span>Séries e carga inicial</div><div class="tf-fields"><label class="tf-field">Séries<input name="series" inputmode="numeric" value="${escaped(st.draft.series)}" required><small>Quantidade de séries</small></label><label class="tf-field">Repetições<input name="reps" inputmode="numeric" value="${escaped(st.draft.reps)}" required><small>Em cada série</small></label></div><label class="tf-field">Carga inicial<input name="weight" inputmode="decimal" value="${escaped(st.draft.weight)}" required><small>Em kg · você pode ajustar durante o treino</small></label></div><section class="tf-upload"><div class="tf-head-row"><h4>Foto do aparelho</h4><span class="tf-muted">Opcional</span></div><div class="tf-file-actions"><button type="button" data-file="gallery">${icons('image')}Galeria</button><button type="button" data-file="camera">${icons('camera')}Câmera</button></div><span class="tf-muted tf-file-name">${escaped(st.photo||'Uma referência visual para o seu exercício.')}</span><input id="${key}-gallery" name="gallery" type="file" accept="image/*" hidden><input id="${key}-camera" name="camera" type="file" accept="image/*" capture="environment" hidden></section><p class="tf-note">O cronômetro continua. Este exercício entra na sessão atual; o plano salvo só muda se você escolher isso ao finalizar.</p><p class="tf-error" role="alert"></p><button class="tf-cta" type="button" data-save="true">${icons('check')}Adicionar à sessão</button><button class="tf-inline" type="button" data-action="listagem">Cancelar</button></form></main>`;
+  }
+  function render(stage, st) {
+    const app=stage.querySelector('.tf-app');
+    app.querySelector('.tf-content').innerHTML=top(st.screen)+(st.screen==='dashboard'?dashboard(st,st.key):st.screen==='listagem'?listing(st):form(st))+nav;
+    stage.querySelectorAll('[data-screen]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.screen===st.screen)));
+    if(globalThis.lucide) lucide.createIcons({attrs:{width:20,height:20}});
+  }
+  root.querySelectorAll('.tf-stage').forEach(stage=>{
+    const key=stage.dataset.style;
+    const st=states[key]={key,screen:['dashboard','listagem','formulario'].includes(saved[key])?saved[key]:'dashboard',search:'',expanded:'A',feedback:'',photo:'',exercises:baseExercises.map(x=>({...x})),draft:{name:'',series:'3',reps:'10',weight:'20'}};
+    render(stage,st);
+    stage.addEventListener('click',e=>{
+      const b=e.target.closest('button'); if(!b)return;
+      const screen=b.dataset.screen||b.dataset.action;
+      if(screen){st.screen=screen;st.feedback='';render(stage,st);persist();}
+      else if(b.dataset.plan){st.expanded=st.expanded===b.dataset.plan?null:b.dataset.plan;render(stage,st);}
+      else if(b.dataset.file){stage.querySelector(`[name="${b.dataset.file}"]`).click();}
+      else if(b.dataset.save){salvar();}
+    });
+    stage.addEventListener('input',e=>{
+      if(e.target.name==='search'){st.search=e.target.value;stage.querySelector('.tf-plan-list').innerHTML=plans(st);if(globalThis.lucide)lucide.createIcons({attrs:{width:20,height:20}});}
+      else {const field={name:'name',series:'series',reps:'reps',weight:'weight'}[e.target.name];if(field)st.draft[field]=e.target.value;}
+    });
+    stage.addEventListener('change',e=>{if(e.target.type==='file'&&e.target.files[0]){st.photo=e.target.files[0].name;stage.querySelector('.tf-file-name').textContent=st.photo;}});
+    function salvar(){
+      const d=st.draft;const s=Number(d.series),r=Number(d.reps),w=Number(d.weight.replace(',','.'));
+      if(!d.name.trim()||!d.series.trim()||!d.reps.trim()||!d.weight.trim()||!Number.isInteger(s)||s<1||s>1000||!Number.isInteger(r)||r<1||r>1000||!Number.isFinite(w)||w<0||w>2000){stage.querySelector('.tf-error').textContent='Confira o nome, as séries, as repetições e a carga antes de continuar.';return;}
+      st.exercises.push({...d,name:d.name.trim()});st.screen='listagem';st.expanded='A';st.feedback='Exercício adicionado à sessão.';st.draft={name:'',series:'3',reps:'10',weight:'20'};render(stage,st);persist();
+    }
+    stage.addEventListener('submit',e=>{e.preventDefault();salvar();});
+    stage.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('form')&&e.target.tagName==='INPUT'){e.preventDefault();salvar();}});
+    if(globalThis.Tweak){
+      const design={radius:key==='movimento'?26:key==='precisao'?12:18,appearance:'Sistema'};
+      const app=stage.querySelector('.tf-app');
+      const tweak=new Tweak({container:app,onChange:()=>{app.style.setProperty('--tf-radius',`${design.radius}px`);app.style.colorScheme=design.appearance==='Claro'?'light':design.appearance==='Escuro'?'dark':'light dark';}});
+      tweak.addSlider(design,'radius',{label:'Cantos dos cartões',min:8,max:28,unit:'px'});
+      tweak.addSelect(design,'appearance',{label:'Aparência',options:['Sistema','Claro','Escuro']});
+    }
+  });
+})();
+</script>
+

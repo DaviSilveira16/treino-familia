@@ -1,3 +1,5 @@
+import { TextoAcao } from "../componentes/ui/TextoAcao";
+import { corDeTexto } from "../servicos/tema";
 import React, {
   useCallback,
   useEffect,
@@ -1724,7 +1726,7 @@ export default function TreinoAtivo({
       >
         <View ref={conteudoRef} collapsable={false} style={estilos.conteudo}>
         <TouchableOpacity onPress={onVoltar} style={estilos.voltar}>
-          <Text style={[estilos.textoVoltar, { color: corTema }]}>
+          <Text style={[estilos.textoVoltar, { color: corDeTexto(corTema) }]}>
             ‹ Voltar
           </Text>
         </TouchableOpacity>
@@ -1747,7 +1749,7 @@ export default function TreinoAtivo({
             </Text>
           </TouchableOpacity>
         ) : null}
-        <Text style={[estilos.marca, { color: corTema }]}>TREINO FAMÍLIA</Text>
+        <Text style={[estilos.marca, { color: corDeTexto(corTema) }]}>TREINO FAMÍLIA</Text>
         <Text style={estilos.titulo}>{planName}</Text>
         <OrientacoesTreinador usuarioId={usuarioId} planId={planId} cor={corTema} />
         <Text style={estilos.subtitulo}>
@@ -1774,7 +1776,7 @@ export default function TreinoAtivo({
           erroSincronizacao ||
           series.some((s) => s.pendente)) ? (
           <View style={[estilos.cartao, { borderColor: "#547563" }]}>
-            <Text style={[estilos.tituloCartao, { color: corTema }]}>
+            <Text style={[estilos.tituloCartao, { color: corDeTexto(corTema) }]}>
               ↻ {restaurado ? "Treino recuperado" : "Proteção do treino"}
             </Text>
             <Text style={estilos.secundario}>
@@ -1837,11 +1839,11 @@ export default function TreinoAtivo({
                   });
                 }}
               >
-                <Text style={estilos.textoPrimario}>
+                <TextoAcao style={estilos.textoPrimario}>
                   {recuperacaoEmCurso === "local"
                     ? "Enviando..."
                     : "Enviar treino salvo neste aparelho"}
-                </Text>
+                </TextoAcao>
               </TouchableOpacity>
             ) : null}
             {conflitoRemoto && !bloqueioSessao ? (
@@ -1946,7 +1948,7 @@ export default function TreinoAtivo({
             onPress={onVoltar}
             style={[estilos.botaoPrimario, { backgroundColor: corTema }]}
           >
-            <Text style={estilos.textoPrimario}>Voltar aos meus treinos</Text>
+            <TextoAcao style={estilos.textoPrimario}>Voltar aos meus treinos</TextoAcao>
           </TouchableOpacity>
         ) : !sessao ? (
           <View style={estilos.cartao}>
@@ -1961,9 +1963,9 @@ export default function TreinoAtivo({
               disabled={salvando}
               style={[estilos.botaoPrimario, { backgroundColor: corTema }]}
             >
-              <Text style={estilos.textoPrimario}>
+              <TextoAcao style={estilos.textoPrimario}>
                 {salvando ? "Iniciando..." : "▶ Iniciar treino"}
-              </Text>
+              </TextoAcao>
             </TouchableOpacity>
           </View>
         ) : (
@@ -1986,7 +1988,7 @@ export default function TreinoAtivo({
               style={[estilos.botaoSecundario, { borderColor: corTema }]}
               onPress={() => setEditorId("novo")}
             >
-              <Text style={{ color: corTema, fontWeight: "800" }}>
+              <Text style={{ color: corDeTexto(corTema), fontWeight: "700" }}>
                 + Adicionar exercício
               </Text>
             </TouchableOpacity>
@@ -2074,7 +2076,7 @@ export default function TreinoAtivo({
                 onPress={finalizarSessao}
                 style={[estilos.botaoPrimario, { backgroundColor: corTema }]}
               >
-                <Text style={estilos.textoPrimario}>
+                <TextoAcao style={estilos.textoPrimario}>
                   {fotoCarregandoId
                     ? "Aguardando envio da foto…"
                     : salvando
@@ -2082,7 +2084,7 @@ export default function TreinoAtivo({
                       : finalizacao
                         ? "Encerramento aguardando confirmação"
                         : "Finalizar e salvar treino"}
-                </Text>
+                </TextoAcao>
               </TouchableOpacity>
             </View>
           </>
@@ -2136,9 +2138,9 @@ export default function TreinoAtivo({
                       { backgroundColor: corTema },
                     ]}
                   >
-                    <Text style={estilos.textoPrimario}>
+                    <TextoAcao style={estilos.textoPrimario}>
                       Usar cópia em novo treino
-                    </Text>
+                    </TextoAcao>
                   </TouchableOpacity>
                   <TouchableOpacity
                     accessibilityRole="button"

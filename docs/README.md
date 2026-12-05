@@ -2,6 +2,7 @@
 
 ## Guias
 
+- [Identidade visual e personalização](guias/GUIA-IDENTIDADE-VISUAL.md)
 - [Testes automáticos antes do push](guias/GUIA-TESTES-ANTES-DO-PUSH.md)
 - [Comunidade, backup, diagnóstico e abertura offline](guias/GUIA-MELHORIAS-COMUNIDADE-OFFLINE.md)
 

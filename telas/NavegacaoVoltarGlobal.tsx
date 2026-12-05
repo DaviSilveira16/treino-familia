@@ -1,3 +1,4 @@
+import { cores } from "../servicos/tema";
 import React, { ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Animated,
@@ -145,7 +146,7 @@ const estilos = StyleSheet.create({
   container: {
     flex: 1,
     minHeight: 0,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
     shadowColor: "#000000",
     shadowOffset: { width: -3, height: 0 },
     shadowRadius: 12,

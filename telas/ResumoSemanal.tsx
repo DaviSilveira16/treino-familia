@@ -1,3 +1,4 @@
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, { useCallback, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -248,7 +249,7 @@ export default function ResumoSemanal({ corTema = "#35D07F" }: Props) {
           }}
           style={estilos.atualizar}
         >
-          <Text style={[estilos.textoAtualizar, { color: corTema }]}>↻</Text>
+          <Text style={[estilos.textoAtualizar, { color: corDeTexto(corTema) }]}>↻</Text>
         </TouchableOpacity>
       </View>
       {carregando ? (
@@ -259,24 +260,20 @@ export default function ResumoSemanal({ corTema = "#35D07F" }: Props) {
         <>
           <View style={estilos.grade}>
             <View style={estilos.indicador}>
-              <Text style={estilos.emoji}>🏋️</Text>
               <Text style={estilos.numero}>{dados.treinos}</Text>
               <Text style={estilos.rotulo}>Treinos</Text>
             </View>
             <View style={estilos.indicador}>
-              <Text style={estilos.emoji}>🏃</Text>
               <Text style={estilos.numero}>{dados.cardios}</Text>
               <Text style={estilos.rotulo}>Cardios</Text>
             </View>
             <View style={estilos.indicador}>
-              <Text style={estilos.emoji}>⏱️</Text>
               <Text style={estilos.numero}>
                 {formatarMinutos(dados.minutos)}
               </Text>
               <Text style={estilos.rotulo}>Tempo registrado</Text>
             </View>
             <View style={estilos.indicador}>
-              <Text style={estilos.emoji}>🔥</Text>
               <Text style={estilos.numero}>
                 {dados.calorias.toLocaleString("pt-BR")}
               </Text>
@@ -297,13 +294,13 @@ export default function ResumoSemanal({ corTema = "#35D07F" }: Props) {
 
 const estilos = StyleSheet.create({
   container: {
-    backgroundColor: "#151A17",
-    borderColor: "#2B332E",
-    borderWidth: 1,
+    backgroundColor: "transparent",
+    borderColor: cores.borda,
+    borderWidth: 0,
     borderRadius: 15,
-    padding: 14,
+    padding: 0,
     gap: 13,
-    marginBottom: 18,
+    marginVertical: 24,
   },
   topo: {
     flexDirection: "row",
@@ -311,28 +308,28 @@ const estilos = StyleSheet.create({
     justifyContent: "space-between",
     gap: 10,
   },
-  titulo: { color: "#F0F4F1", fontSize: 17, fontWeight: "800" },
-  subtitulo: { color: "#98A39B", fontSize: 12 },
+  titulo: { color: cores.texto, fontSize: 17, fontWeight: "700" },
+  subtitulo: { color: cores.discreto, fontSize: tipografia.legenda },
   atualizar: {
     width: 34,
     height: 34,
     alignItems: "center",
     justifyContent: "center",
   },
-  textoAtualizar: { fontSize: 22, fontWeight: "800" },
+  textoAtualizar: { fontSize: 22, fontWeight: "700" },
   grade: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   indicador: {
     flexGrow: 1,
     flexBasis: "44%",
-    backgroundColor: "#1D241F",
+    backgroundColor: "transparent",
     borderRadius: 11,
-    padding: 11,
+    padding: 14,
     gap: 4,
     minWidth: 105,
   },
   emoji: { fontSize: 18 },
-  numero: { color: "#F0F4F1", fontSize: 20, fontWeight: "900" },
-  rotulo: { color: "#9BA69E", fontSize: 11 },
-  erro: { color: "#F28B82", fontSize: 12 },
-  nota: { color: "#8F9A92", fontSize: 11, lineHeight: 16 },
+  numero: { color: cores.texto, fontSize: 20, fontWeight: "700" },
+  rotulo: { color: cores.discreto, fontSize: tipografia.legenda },
+  erro: { color: cores.perigo, fontSize: tipografia.legenda },
+  nota: { color: "#8F9A92", fontSize: tipografia.legenda, lineHeight: 16 },
 });

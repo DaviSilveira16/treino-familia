@@ -1,3 +1,5 @@
+import { TextoAcao } from "../componentes/ui/TextoAcao";
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -1136,7 +1138,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
   if (!familia)
     return (
       <ScrollView style={estilos.tela} contentContainerStyle={estilos.conteudo}>
-        <Text style={[estilos.marca, { color: corTema }]}>TREINO FAMÍLIA</Text>
+        <Text style={[estilos.marca, { color: corDeTexto(corTema) }]}>TREINO FAMÍLIA</Text>
         <Text style={estilos.titulo}>Sua família, evoluindo junta</Text>
         <Text style={estilos.secundario}>
           Crie um grupo ou entre com o código de convite. O painel e as
@@ -1166,7 +1168,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
             {entrandoFamilia ? (
               <ActivityIndicator color={corTema} />
             ) : (
-              <Text style={{ color: corTema, fontWeight: "800" }}>
+              <Text style={{ color: corDeTexto(corTema), fontWeight: "700" }}>
                 Entrar com código
               </Text>
             )}
@@ -1193,7 +1195,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
           <View style={{ gap: 14 }}>
             <View style={estilos.topo}>
               <View style={{ flex: 1 }}>
-                <Text style={[estilos.marca, { color: corTema }]}>
+                <Text style={[estilos.marca, { color: corDeTexto(corTema) }]}>
                   TREINO FAMÍLIA
                 </Text>
                 <Text style={estilos.titulo}>Família em movimento</Text>
@@ -1210,14 +1212,14 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                 }}
                 style={[estilos.atualizar, { borderColor: corTema }]}
               >
-                <Text style={{ color: corTema, fontSize: 22 }}>↻</Text>
+                <Text style={{ color: corDeTexto(corTema), fontSize: 22 }}>↻</Text>
               </TouchableOpacity>
             </View>
             {gerenciadorFamilias}
             <View style={estilos.cartaoCodigo}>
               <View style={{ flex: 1, gap: 4 }}>
                 <Text style={estilos.rotulo}>CONVITE · {familia.name}</Text>
-                <Text selectable style={[estilos.codigo, { color: corTema }]}>
+                <Text selectable style={[estilos.codigo, { color: corDeTexto(corTema) }]}>
                   {familia.invite_code}
                 </Text>
                 <Text style={estilos.secundario}>
@@ -1251,7 +1253,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                 {entrandoFamilia ? (
                   <ActivityIndicator color={corTema} />
                 ) : (
-                  <Text style={{ color: corTema, fontWeight: "800" }}>
+                  <Text style={{ color: corDeTexto(corTema), fontWeight: "700" }}>
                     Entrar com código
                   </Text>
                 )}
@@ -1280,9 +1282,9 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                   ) : (
                     <Text
                       style={{
-                        color: corTema,
+                        color: corDeTexto(corTema),
                         fontSize: 19,
-                        fontWeight: "900",
+                        fontWeight: "700",
                       }}
                     >
                       {membro.display_name?.charAt(0)?.toUpperCase() || "?"}
@@ -1367,7 +1369,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                         numberOfLines={1}
                         style={[
                           estilos.opcaoTexto,
-                          tipoPublicacao === valor && { color: corTema },
+                          tipoPublicacao === valor && { color: corDeTexto(corTema) },
                         ]}
                       >
                         {rotulo}
@@ -1453,7 +1455,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                       }
                       onPress={escolherFoto}
                     >
-                      <Text style={{ color: corTema, fontWeight: "800" }}>
+                      <Text style={{ color: corDeTexto(corTema), fontWeight: "700" }}>
                         {fotoSelecionada ? "Trocar foto" : "Adicionar foto"}
                       </Text>
                     </TouchableOpacity>
@@ -1471,7 +1473,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                         disabled={publicando}
                         style={estilos.botaoSecundario}
                       >
-                        <Text style={{ color: corTema, fontWeight: "800" }}>
+                        <Text style={{ color: corDeTexto(corTema), fontWeight: "700" }}>
                           Remover foto
                         </Text>
                       </TouchableOpacity>
@@ -1506,7 +1508,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                         <Text
                           style={[
                             estilos.opcaoTexto,
-                            planoSelecionado === plano.id && { color: corTema },
+                            planoSelecionado === plano.id && { color: corDeTexto(corTema) },
                           ]}
                         >
                           {planoSelecionado === plano.id ? "✓ " : ""}
@@ -1541,9 +1543,9 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                 {publicando ? (
                   <ActivityIndicator color="#0C120E" />
                 ) : (
-                  <Text style={estilos.textoBotaoEscuro}>
+                  <TextoAcao style={estilos.textoBotaoEscuro}>
                     Publicar em {familia.name}
-                  </Text>
+                  </TextoAcao>
                 )}
               </TouchableOpacity>
             </View>
@@ -1565,7 +1567,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                     style={estilos.avatarImagem}
                   />
                 ) : (
-                  <Text style={{ color: corTema, fontWeight: "900" }}>
+                  <Text style={{ color: corDeTexto(corTema), fontWeight: "700" }}>
                     {post.author_name?.charAt(0)?.toUpperCase() || "?"}
                   </Text>
                 )}
@@ -1609,7 +1611,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                   { borderColor: `${corTema}70` },
                 ]}
               >
-                <Text style={[estilos.tituloCartao, { color: corTema }]}>
+                <Text style={[estilos.tituloCartao, { color: corDeTexto(corTema) }]}>
                   🏋️ {post.workout_plan_name}
                 </Text>
                 {(post.workout_snapshot ?? []).map((item, indice) => (
@@ -1648,7 +1650,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
                 onPress={() => void carregarMaisPublicacoes()}
                 disabled={carregandoMaisPosts || atualizando}
               >
-                <Text style={{ color: corTema, fontWeight: "700" }}>
+                <Text style={{ color: corDeTexto(corTema), fontWeight: "700" }}>
                   {carregandoMaisPosts
                     ? "Carregando publicações..."
                     : "Ver mais publicações"}
@@ -1669,7 +1671,7 @@ export default function ComunidadeFamilia({ corTema = "#35D07F" }: Props) {
 }
 
 const estilos = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: "#101312" },
+  tela: { flex: 1, backgroundColor: cores.fundo },
   conteudo: {
     paddingHorizontal: 18,
     paddingTop: Platform.OS === "web" ? 8 : 24,
@@ -1680,29 +1682,29 @@ const estilos = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
     gap: 12,
     padding: 24,
   },
   topo: { flexDirection: "row", alignItems: "center", gap: 12 },
-  marca: { fontSize: 11, fontWeight: "900", letterSpacing: 2, marginBottom: 5 },
+  marca: { fontSize: tipografia.legenda, fontWeight: "700", letterSpacing: 2, marginBottom: 5 },
   titulo: {
     color: "#F3F7F4",
     fontSize: 27,
-    fontWeight: "900",
+    fontWeight: "700",
     marginBottom: 4,
   },
-  secundario: { color: "#98A39B", fontSize: 12, lineHeight: 18 },
+  secundario: { color: cores.discreto, fontSize: tipografia.legenda, lineHeight: 18 },
   erro: { color: "#FF9B9B", fontSize: 13, lineHeight: 19 },
   cartao: {
-    backgroundColor: "#171D19",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: "#2C3730",
     borderRadius: 16,
-    padding: 15,
-    gap: 11,
+    padding: 18,
+    gap: 16,
   },
-  tituloCartao: { color: "#F3F7F4", fontSize: 16, fontWeight: "800" },
+  tituloCartao: { color: "#F3F7F4", fontSize: 16, fontWeight: "700" },
   input: {
     borderWidth: 1,
     borderColor: "#354139",
@@ -1710,8 +1712,8 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 12,
     color: "#F3F7F4",
-    backgroundColor: "#111713",
-    fontSize: 14,
+    backgroundColor: cores.fundo,
+    fontSize: 16,
   },
   inputTexto: { minHeight: 90, textAlignVertical: "top" },
   botao: {
@@ -1721,9 +1723,9 @@ const estilos = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: 14,
   },
-  textoBotaoEscuro: { color: "#0C120E", fontWeight: "900", fontSize: 14 },
+  textoBotaoEscuro: { color: "#0C120E", fontWeight: "700", fontSize: 14 },
   botaoSecundario: {
-    minHeight: 43,
+    minHeight: 44,
     borderWidth: 1,
     borderRadius: 11,
     alignItems: "center",
@@ -1732,7 +1734,7 @@ const estilos = StyleSheet.create({
   },
   rodape: {
     color: "#748077",
-    fontSize: 11,
+    fontSize: tipografia.legenda,
     lineHeight: 17,
     textAlign: "center",
     marginTop: 2,
@@ -1743,16 +1745,16 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#2F4735",
     borderRadius: 15,
-    padding: 15,
-    gap: 10,
+    padding: 18,
+    gap: 16,
   },
   cartaoFamilias: {
-    backgroundColor: "#171D19",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: "#2C3730",
     borderRadius: 15,
-    padding: 14,
-    gap: 10,
+    padding: 18,
+    gap: 16,
   },
   gradeFamilias: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   opcaoFamilia: {
@@ -1762,24 +1764,24 @@ const estilos = StyleSheet.create({
     borderRadius: 10,
     borderWidth: 1,
     borderColor: "#354139",
-    backgroundColor: "#111713",
+    backgroundColor: cores.fundo,
   },
-  nomeFamilia: { color: "#D6DED8", fontSize: 12, fontWeight: "800" },
+  nomeFamilia: { color: "#D6DED8", fontSize: tipografia.legenda, fontWeight: "700" },
   cartaoEntrarFamilia: {
-    backgroundColor: "#171D19",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: "#2C3730",
     borderRadius: 15,
-    padding: 14,
-    gap: 10,
+    padding: 18,
+    gap: 16,
   },
   rotulo: {
     color: "#93A097",
-    fontSize: 10,
-    fontWeight: "900",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 1.2,
   },
-  codigo: { fontSize: 26, fontWeight: "900", letterSpacing: 3 },
+  codigo: { fontSize: 26, fontWeight: "700", letterSpacing: 3 },
   atualizar: {
     width: 42,
     height: 42,
@@ -1791,16 +1793,16 @@ const estilos = StyleSheet.create({
   tituloSecao: {
     color: "#F3F7F4",
     fontSize: 19,
-    fontWeight: "900",
+    fontWeight: "700",
     marginTop: 5,
   },
   cartaoMembro: {
     flexDirection: "row",
     alignItems: "flex-start",
-    gap: 12,
-    padding: 13,
+    gap: 16,
+    padding: 18,
     borderRadius: 15,
-    backgroundColor: "#171D19",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: "#2C3730",
   },
@@ -1823,11 +1825,11 @@ const estilos = StyleSheet.create({
     overflow: "hidden",
   },
   avatarImagem: { width: "100%", height: "100%" },
-  nomeMembro: { color: "#F0F4F1", fontSize: 14, fontWeight: "800" },
+  nomeMembro: { color: cores.texto, fontSize: 14, fontWeight: "700" },
   gradeMembro: { flexDirection: "row", flexWrap: "wrap", gap: 7 },
   indicadorMembro: {
     color: "#CDD6D0",
-    fontSize: 11,
+    fontSize: tipografia.legenda,
     backgroundColor: "#222A24",
     paddingHorizontal: 8,
     paddingVertical: 6,
@@ -1835,12 +1837,12 @@ const estilos = StyleSheet.create({
     overflow: "hidden",
   },
   cartaoPublicar: {
-    backgroundColor: "#171D19",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: "#2C3730",
     borderRadius: 16,
-    padding: 15,
-    gap: 12,
+    padding: 18,
+    gap: 16,
   },
   opcoesPublicacao: { flexDirection: "row", flexWrap: "wrap", gap: 7 },
   opcao: {
@@ -1852,7 +1854,7 @@ const estilos = StyleSheet.create({
   },
   conteudoOpcao: { flexDirection: "row", alignItems: "center", gap: 6 },
   iconeOpcao: { fontSize: 13 },
-  opcaoTexto: { color: "#C8D1CB", fontSize: 12, fontWeight: "800" },
+  opcaoTexto: { color: "#C8D1CB", fontSize: tipografia.legenda, fontWeight: "700" },
   fotoArea: { gap: 10 },
   acoesFoto: { flexDirection: "row", alignItems: "stretch", gap: 8 },
   previewFoto: {
@@ -1868,15 +1870,15 @@ const estilos = StyleSheet.create({
     borderRadius: 10,
   },
   cartaoPost: {
-    backgroundColor: "#171D19",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: "#2C3730",
     borderRadius: 16,
-    padding: 14,
-    gap: 12,
+    padding: 18,
+    gap: 16,
   },
   cabecalhoPost: { flexDirection: "row", alignItems: "center", gap: 10 },
-  excluir: { color: "#FF9292", fontSize: 12, fontWeight: "800", padding: 6 },
+  excluir: { color: "#FF9292", fontSize: tipografia.legenda, fontWeight: "700", padding: 6 },
   textoPost: { color: "#E2E9E4", fontSize: 14, lineHeight: 21 },
   imagemPost: {
     width: "100%",
@@ -1889,7 +1891,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 12,
     gap: 10,
-    backgroundColor: "#111713",
+    backgroundColor: cores.fundo,
   },
   exercicioCompartilhado: {
     gap: 3,
@@ -1897,5 +1899,5 @@ const estilos = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: "#2B342E",
   },
-  nomeExercicio: { color: "#F0F4F1", fontSize: 13, fontWeight: "700" },
+  nomeExercicio: { color: cores.texto, fontSize: 13, fontWeight: "700" },
 });

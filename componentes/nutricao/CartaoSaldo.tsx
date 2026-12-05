@@ -1,3 +1,4 @@
+import { cores } from "../../servicos/tema";
 import React from "react";
 import { Text, View } from "react-native";
 import type { ResumoDia } from "../../servicos/nutricaoCalculos";
@@ -43,7 +44,7 @@ export default function CartaoSaldo({
   return (
     <View style={estilos.card} accessibilityLiveRegion="polite">
       <Text style={estilos.titulo}>{titulo}</Text>
-      <Text style={{ color: "#F0F3F1", fontSize: 26, fontWeight: "800" }}>
+      <Text style={{ color: cores.texto, fontSize: 26, fontWeight: "700" }}>
         {saldo === null
           ? "—"
           : `${saldo > 0 ? "+" : saldo < 0 ? "−" : ""}${numeroKcal(Math.abs(saldo))} kcal`}

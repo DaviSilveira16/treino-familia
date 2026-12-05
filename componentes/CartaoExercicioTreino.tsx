@@ -1,3 +1,4 @@
+import { cores, corDeTexto, tipografia } from "../servicos/tema";
 import React, { memo, useEffect, useRef, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import RepetirCarga from "./RepetirCarga";
@@ -135,7 +136,7 @@ const ControleSerie = memo(function ControleSerie({
           <Text
             style={[
               estilos.texto,
-              { color: serie.concluida ? cor : "#101312", textAlign: "center" },
+              { color: serie.concluida ? cor : cores.fundo, textAlign: "center" },
             ]}
           >
             {serie.pendente
@@ -237,7 +238,7 @@ export const CartaoExercicioTreino = memo(function CartaoExercicioTreino({
         }}
       >
         <Text style={[estilos.titulo, { flex: 1 }]}>{exercicio.name}</Text>
-        <Text style={{ color: cor, fontSize: 24 }}>
+        <Text style={{ color: corDeTexto(cor), fontSize: 24 }}>
           {recolhido ? "⌄" : "⌃"}
         </Text>
       </TouchableOpacity>
@@ -249,7 +250,7 @@ export const CartaoExercicioTreino = memo(function CartaoExercicioTreino({
         <>
           {acoesFoto}
           {exercicio.avulso ? (
-            <Text style={[estilos.ajuda, { color: cor }]}>
+            <Text style={[estilos.ajuda, { color: corDeTexto(cor) }]}>
               Adaptado nesta sessão
             </Text>
           ) : null}
@@ -263,7 +264,7 @@ export const CartaoExercicioTreino = memo(function CartaoExercicioTreino({
                   onPress={() => onEditar(exercicio.id)}
                   style={estilos.copiar}
                 >
-                  <Text style={{ color: cor }}>Editar exercício</Text>
+                  <Text style={{ color: corDeTexto(cor) }}>Editar exercício</Text>
                 </TouchableOpacity>
               ) : null}
               {onRetirar ? (
@@ -307,7 +308,7 @@ export const CartaoExercicioTreino = memo(function CartaoExercicioTreino({
                 style={estilos.copiar}
                 onPress={() => { setRepetir(false); cargasAntesDeRepetir.current = {}; onCopiar(exercicio.id); }}
               >
-                <Text style={{ color: cor, fontWeight: "800" }}>
+                <Text style={{ color: corDeTexto(cor), fontWeight: "700" }}>
                   Usar maiores cargas nas séries abertas
                 </Text>
               </TouchableOpacity>
@@ -371,7 +372,7 @@ export const CartaoExercicioTreino = memo(function CartaoExercicioTreino({
               style={estilos.copiar}
               onPress={() => onAdicionarSerie(exercicio.id)}
             >
-              <Text style={{ color: cor, fontWeight: "800" }}>
+              <Text style={{ color: corDeTexto(cor), fontWeight: "700" }}>
                 + Adicionar série
               </Text>
             </TouchableOpacity>
@@ -383,30 +384,30 @@ export const CartaoExercicioTreino = memo(function CartaoExercicioTreino({
 });
 const estilos = StyleSheet.create({
   cartao: {
-    backgroundColor: "#151A17",
-    borderColor: "#2B332E",
+    backgroundColor: cores.superficie,
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 14,
-    padding: 14,
-    gap: 10,
+    padding: 18,
+    gap: 16,
   },
   serie: {
-    backgroundColor: "#191E1B",
-    borderColor: "#2B332E",
+    backgroundColor: cores.superficie,
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 10,
     padding: 12,
     gap: 8,
   },
-  titulo: { color: "#F0F4F1", fontWeight: "800", fontSize: 17 },
-  rotulo: { color: "#A4ADA7", fontWeight: "800", fontSize: 12 },
-  ajuda: { color: "#A4ADA7", fontSize: 12, lineHeight: 19 },
-  texto: { color: "#F0F4F1", fontWeight: "700" },
+  titulo: { color: cores.texto, fontWeight: "700", fontSize: 17 },
+  rotulo: { color: cores.secundario, fontWeight: "700", fontSize: tipografia.legenda },
+  ajuda: { color: cores.secundario, fontSize: tipografia.legenda, lineHeight: 19 },
+  texto: { color: cores.texto, fontWeight: "700" },
   campos: { flexDirection: "row", gap: 10 },
   campo: { flex: 1, minWidth: 0, gap: 6 },
   input: {
-    color: "#F0F4F1",
-    backgroundColor: "#101312",
+    color: cores.texto,
+    backgroundColor: cores.fundo,
     borderColor: "#38423B",
     borderWidth: 1,
     borderRadius: 9,
@@ -417,7 +418,7 @@ const estilos = StyleSheet.create({
     flex: 1,
     minHeight: 44,
     borderWidth: 1,
-    borderColor: "#45544A",
+    borderColor: cores.borda,
     borderRadius: 8,
     alignItems: "center",
     justifyContent: "center",

@@ -1,3 +1,5 @@
+import { Icone } from "../componentes/ui/Icone";
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React from "react";
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import TreinoDoDia from "./TreinoDoDia";
@@ -10,37 +12,37 @@ const telas = [
     id: "treinos",
     titulo: "Meus treinos",
     descricao: "Acesse seus treinos e exercícios",
-    emoji: "🏋️",
+    icone: "treino",
   },
   {
     id: "cardios",
     titulo: "Meus Cardios",
     descricao: "Cadastre e acompanhe seus cardios",
-    emoji: "🏃",
+    icone: "cardio",
   },
   {
     id: "evolucao",
     titulo: "Evolução física",
     descricao: "Acompanhe seu peso e suas medidas",
-    emoji: "📈",
+    icone: "evolucao",
   },
   {
     id: "evolucaoTreinos",
     titulo: "Evolução dos treinos",
     descricao: "Compare cargas, repetições e volume por exercício",
-    emoji: "📊",
+    icone: "grafico",
   },
   {
     id: "historico",
     titulo: "Histórico",
     descricao: "Consulte seus treinos anteriores",
-    emoji: "📋",
+    icone: "historico",
   },
   {
     id: "frequencia",
     titulo: "Frequência",
     descricao: "Veja sua frequência de treinamento",
-    emoji: "📅",
+    icone: "calendario",
   },
 ] as const;
 
@@ -62,7 +64,7 @@ export default function PainelInicial({ nomeUsuario, fotoUrl, corTema, onSair, o
       >
         <View style={estilos.topoHome}>
           <View style={estilos.informacoesUsuario}>
-            <Text style={[estilos.marcaPequena, { color: corTema }]}>
+            <Text style={[estilos.marcaPequena, { color: corDeTexto(corTema) }]}>
               TREINO FAMÍLIA
             </Text>
 
@@ -98,7 +100,7 @@ export default function PainelInicial({ nomeUsuario, fotoUrl, corTema, onSair, o
                 style={estilos.imagemAvatar}
               />
             ) : (
-              <Text style={[estilos.avatarTexto, { color: corTema }]}>
+              <Text style={[estilos.avatarTexto, { color: corDeTexto(corTema) }]}>
                 {nomeUsuario.charAt(0).toUpperCase()}
               </Text>
             )}
@@ -133,7 +135,7 @@ export default function PainelInicial({ nomeUsuario, fotoUrl, corTema, onSair, o
                   { backgroundColor: `${corTema}20` },
                 ]}
               >
-                <Text style={estilos.emojiCartao}>{tela.emoji}</Text>
+                <Icone nome={tela.icone} cor={corDeTexto(corTema)} tamanho={24} />
               </View>
 
               <View style={estilos.textoCartao}>
@@ -146,7 +148,7 @@ export default function PainelInicial({ nomeUsuario, fotoUrl, corTema, onSair, o
                 </Text>
               </View>
 
-              <Text style={[estilos.setaCartao, { color: corTema }]}>
+              <Text style={[estilos.setaCartao, { color: corDeTexto(corTema) }]}>
                 ›
               </Text>
             </TouchableOpacity>
@@ -170,17 +172,17 @@ export default function PainelInicial({ nomeUsuario, fotoUrl, corTema, onSair, o
 }
 
 const estilos = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#101312" },
+  container: { flex: 1, backgroundColor: cores.fundo },
   conteudoHome: {
     paddingHorizontal: 22,
-    paddingTop: 64,
+    paddingTop: 32,
     paddingBottom: 30,
   },
   topoHome: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: 28,
+    marginBottom: 24,
     gap: 12,
   },
   informacoesUsuario: {
@@ -189,18 +191,18 @@ const estilos = StyleSheet.create({
   },
   marcaPequena: {
     color: COR_PADRAO,
-    fontSize: 11,
-    fontWeight: "800",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 2,
     marginBottom: 8,
   },
   tituloHome: {
-    color: "#F0F3F1",
+    color: cores.texto,
     fontSize: 27,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   subtituloHome: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     fontSize: 14,
     marginTop: 7,
   },
@@ -208,7 +210,7 @@ const estilos = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: "#244C36",
+    backgroundColor: cores.superficieElevada,
     borderWidth: 1,
     borderColor: COR_PADRAO,
     alignItems: "center",
@@ -224,31 +226,30 @@ const estilos = StyleSheet.create({
   avatarTexto: {
     color: COR_PADRAO,
     fontSize: 22,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   tituloSecao: {
-    color: "#F0F3F1",
+    color: cores.texto,
     fontSize: 19,
-    fontWeight: "800",
+    fontWeight: "700",
     marginBottom: 16,
   },
   listaCartoes: {
-    gap: 12,
+    gap: 0,
   },
   cartaoHome: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#191E1B",
-    borderWidth: 1,
-    borderColor: "#2B332E",
-    borderRadius: 16,
-    padding: 16,
+    backgroundColor: "transparent",
+    borderBottomWidth: 1,
+    borderBottomColor: cores.borda,
+    paddingVertical: 18,
   },
   iconeCartao: {
     width: 48,
     height: 48,
     borderRadius: 14,
-    backgroundColor: "#25382C",
+    backgroundColor: cores.superficieElevada,
     alignItems: "center",
     justifyContent: "center",
     marginRight: 14,
@@ -260,13 +261,13 @@ const estilos = StyleSheet.create({
     flex: 1,
   },
   tituloCartao: {
-    color: "#F0F3F1",
-    fontSize: 15,
+    color: cores.texto,
+    fontSize: tipografia.campo,
     fontWeight: "700",
   },
   descricaoCartao: {
-    color: "#A4ADA7",
-    fontSize: 12,
+    color: cores.secundario,
+    fontSize: tipografia.legenda,
     marginTop: 5,
     lineHeight: 17,
   },
@@ -289,8 +290,8 @@ const estilos = StyleSheet.create({
     fontSize: 14,
   },
   rodapeHome: {
-    color: "#6F7972",
-    fontSize: 12,
+    color: cores.discreto,
+    fontSize: tipografia.legenda,
     textAlign: "center",
     marginTop: 22,
   },

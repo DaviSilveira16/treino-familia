@@ -1,3 +1,4 @@
+import { corDeTexto, cores } from "../servicos/tema";
 import React, { useEffect, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -38,10 +39,10 @@ function Orientacoes({ usuarioId, planId, cor }: { usuarioId: string; planId: st
   }, [usuarioId, planId]);
   if (!entrega) return null;
   return <View style={e.card}>
-    <Text style={[e.titulo, { color: cor }]}>Preparado por {entrega.coach_name} · revisão {entrega.revision}</Text>
+    <Text style={[e.titulo, { color: corDeTexto(cor) }]}>Preparado por {entrega.coach_name} · revisão {entrega.revision}</Text>
     <Text style={e.texto}>Esta ficha é sua, mesmo após encerrar o vínculo.{local ? " Orientações salvas neste aparelho." : ""}</Text>
     <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded: aberto }} style={e.botao} onPress={() => setAberto(!aberto)}>
-      <Text style={[e.titulo, { color: cor }]}>{aberto ? "Ocultar orientações" : "Ver orientações do treinador"}</Text>
+      <Text style={[e.titulo, { color: corDeTexto(cor) }]}>{aberto ? "Ocultar orientações" : "Ver orientações do treinador"}</Text>
     </TouchableOpacity>
     {aberto && <>
       <Text style={e.texto}>Prescrição original. Suas cargas e adaptações atuais podem ser diferentes.</Text>
@@ -55,7 +56,7 @@ function Orientacoes({ usuarioId, planId, cor }: { usuarioId: string; planId: st
   </View>;
 }
 const e = StyleSheet.create({
-  card: { backgroundColor: "#191E1B", borderColor: "#354039", borderWidth: 1, borderRadius: 12, padding: 14, marginVertical: 12, gap: 8 },
+  card: { backgroundColor: cores.superficie, borderColor: cores.borda, borderWidth: 1, borderRadius: 12, padding: 18, marginVertical: 12, gap: 16 },
   titulo: { color: "#F1F5F2", fontSize: 14, fontWeight: "700" },
   texto: { color: "#BCC7C0", fontSize: 14, lineHeight: 21 },
   botao: { minHeight: 44, justifyContent: "center" },

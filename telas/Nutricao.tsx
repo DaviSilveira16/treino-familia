@@ -1,3 +1,4 @@
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, AppState, Platform, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from "react-native";
 import { useIsFocused } from "@react-navigation/native";
@@ -281,7 +282,7 @@ export default function Nutricao({ usuarioId, metadados, corTema = "#35D07F", on
   }
   return <View style={estilos.container}><ScrollView key={aba} keyboardShouldPersistTaps="handled" contentContainerStyle={estilos.conteudo}>
     {aba !== "inicio" ? <View style={{ alignItems: "flex-start" }}><Botao titulo={aba === "hoje" && origemDiario === "historico" ? "‹ Histórico alimentar" : "‹ Nutrição"} disabled={ocupado} cor={corTema} onPress={voltarArea} /></View> : null}
-    <View><Text style={[estilos.marca, { color: corTema }]}>TREINO FAMÍLIA</Text><Text style={estilos.titulo}>{tituloArea}</Text></View>
+    <View><Text style={[estilos.marca, { color: corDeTexto(corTema) }]}>TREINO FAMÍLIA</Text><Text style={estilos.titulo}>{tituloArea}</Text></View>
     {aba === "inicio" ? <Text style={e.texto}>Seu espaço de alimentação. Escolha o que quer fazer agora.</Text> : null}
     {periodoPronto !== contexto && aba !== "inicio" ? <Text style={e.pequeno}>Atualizando os registros desta semana…</Text> : null}
     {aba === "hoje" || aba === "analise" ? <View style={e.card}><View style={e.linha}><Botao titulo="‹ Dia anterior" disabled={ocupado} cor={corTema} onPress={() => { const nova = deslocarDia(data, -1); selecionarData(nova); }} /><Text style={[e.titulo, { flex: 1, textAlign: "center" }]}>{dataBonita(data)}</Text><Botao titulo="Próximo dia ›" disabled={ocupado} cor={corTema} onPress={() => { const nova = deslocarDia(data, 1); selecionarData(nova); }} /></View><View style={e.linha}><Campo titulo="Consultar data (DD/MM/AAAA)" valor={dataTexto} onChange={(valor) => setDataTexto(mascararDataBrasileira(valor))} /><Botao titulo="Ir para data" disabled={ocupado} cor={corTema} onPress={() => { try { const iso = dataBrasileiraParaIso(dataTexto); if (!iso) throw new Error(); selecionarData(deslocarDia(iso, 0)); setAviso(""); } catch { setAviso("Confira a data no formato DD/MM/AAAA."); } }} /><Botao titulo="Hoje" disabled={ocupado} cor={corTema} onPress={() => { selecionarData(hoje); }} /></View></View> : null}
@@ -292,7 +293,7 @@ export default function Nutricao({ usuarioId, metadados, corTema = "#35D07F", on
       {areasNutricao.map((area) => <TouchableOpacity key={area.id} accessibilityRole="button" accessibilityLabel={`Abrir ${area.titulo}`} disabled={ocupado} activeOpacity={0.8} onPress={() => abrirArea(area.id)} style={estilos.cartaoArea}>
         <View style={[estilos.iconeArea, { backgroundColor: `${corTema}20` }]}><Text style={estilos.emojiArea}>{area.icone}</Text></View>
         <View style={estilos.textoArea}><Text style={estilos.tituloArea}>{area.titulo}</Text><Text style={estilos.descricaoArea}>{area.descricao}</Text></View>
-        <Text style={[estilos.setaArea, { color: corTema }]}>›</Text>
+        <Text style={[estilos.setaArea, { color: corDeTexto(corTema) }]}>›</Text>
       </TouchableOpacity>)}
     </View> : aba === "historico" ? <>
       <Text style={e.texto}>Escolha uma data para ver e corrigir sua alimentação. Os dias sem consumo confirmado continuam identificados.</Text>
@@ -301,7 +302,7 @@ export default function Nutricao({ usuarioId, metadados, corTema = "#35D07F", on
       </View>
       {[...resumosSemana].reverse().filter((registro) => registro.data <= hoje).map((registro) => <TouchableOpacity key={registro.data} accessibilityRole="button" accessibilityLabel={`Abrir diário de ${dataBonita(registro.data)}`} disabled={bloqueioDia} activeOpacity={0.8} style={estilos.cartaoArea} onPress={() => { selecionarData(registro.data); setOrigemDiario("historico"); setAba("hoje"); }}>
         <View style={[estilos.iconeArea, { backgroundColor: `${corTema}20` }]}><Text style={estilos.emojiArea}>📅</Text></View>
-        <View style={estilos.textoArea}><Text style={estilos.tituloArea}>{dataBonita(registro.data)}</Text><Text style={estilos.descricaoArea}>{registro.itensConsumidos ? `${kcal(registro.consumido.kcal)} kcal confirmadas · ${estado.dias.find((d) => d.data === registro.data)?.concluido ? "registros concluídos" : "registros abertos"}` : registro.planejado.kcal > 0 ? "Somente planejamento · consumo a confirmar" : "Sem alimentação registrada"}</Text></View><Text style={[estilos.setaArea, { color: corTema }]}>›</Text>
+        <View style={estilos.textoArea}><Text style={estilos.tituloArea}>{dataBonita(registro.data)}</Text><Text style={estilos.descricaoArea}>{registro.itensConsumidos ? `${kcal(registro.consumido.kcal)} kcal confirmadas · ${estado.dias.find((d) => d.data === registro.data)?.concluido ? "registros concluídos" : "registros abertos"}` : registro.planejado.kcal > 0 ? "Somente planejamento · consumo a confirmar" : "Sem alimentação registrada"}</Text></View><Text style={[estilos.setaArea, { color: corDeTexto(corTema) }]}>›</Text>
       </TouchableOpacity>)}
       {inicio > hoje ? <Text style={e.texto}>Esta semana ainda não tem dias passados. O planejamento futuro fica em Alimentação de hoje.</Text> : null}
     </> : aba === "metas" ? <MetasNutricao usuarioId={usuarioId} hoje={hoje} perfil={perfil} atual={configuracaoNaData(estado.configuracoes, hoje)} cor={corTema} onAbrirPerfil={() => { if (!mutacaoRef.current) onAbrirPerfil(); }} onSalvar={salvarMetas} /> : aba === "hoje" ? <>
@@ -343,12 +344,12 @@ export default function Nutricao({ usuarioId, metadados, corTema = "#35D07F", on
 }
 const estilos = StyleSheet.create({
   listaAreas: { gap: 14 },
-  cartaoArea: { backgroundColor: "#191E1B", borderRadius: 16, padding: 14, flexDirection: "row", alignItems: "center", gap: 12, borderWidth: 1, borderColor: "#303A33", minHeight: 86 },
+  cartaoArea: { backgroundColor: cores.superficie, borderRadius: 16, padding: 18, flexDirection: "row", alignItems: "center", gap: 16, borderWidth: 1, borderColor: cores.borda, minHeight: 86 },
   iconeArea: { width: 42, height: 42, borderRadius: 13, alignItems: "center", justifyContent: "center" },
   emojiArea: { fontSize: 21 },
   textoArea: { flex: 1, gap: 6 },
-  tituloArea: { fontSize: 18, fontWeight: "800", color: "#F0F3F1" },
-  descricaoArea: { fontSize: 13, lineHeight: 19, color: "#A9B6AD" },
+  tituloArea: { fontSize: 18, fontWeight: "700", color: cores.texto },
+  descricaoArea: { fontSize: 13, lineHeight: 19, color: cores.secundario },
   setaArea: { fontSize: 29, fontWeight: "700" },
-  rodapeSincronizacao: { gap: 12, marginTop: 12, paddingTop: 14, borderTopWidth: 1, borderTopColor: "#303A33" },
-  container: { flex: 1, backgroundColor: "#101312", minHeight: 0 }, conteudo: { width: "100%", maxWidth: 860, alignSelf: "center", padding: 18, paddingBottom: 42, gap: 16 }, centro: { flex: 1, backgroundColor: "#101312", alignItems: "center", justifyContent: "center", gap: 12 }, titulo: { fontSize: 30, color: "#F0F3F1", fontWeight: "800", marginTop: 5 }, marca: { fontSize: 11, letterSpacing: 2, fontWeight: "800" }, numero: { color: "#F0F3F1", fontSize: 30, fontWeight: "800" }, trilho: { height: 7, backgroundColor: "#333E36", borderRadius: 5, overflow: "hidden" }, aviso: { color: "#FFD090", lineHeight: 21, fontSize: 14 } });
+  rodapeSincronizacao: { gap: 12, marginTop: 12, paddingTop: 14, borderTopWidth: 1, borderTopColor: cores.borda },
+  container: { flex: 1, backgroundColor: cores.fundo, minHeight: 0 }, conteudo: { width: "100%", maxWidth: 860, alignSelf: "center", padding: 18, paddingBottom: 42, gap: 16 }, centro: { flex: 1, backgroundColor: cores.fundo, alignItems: "center", justifyContent: "center", gap: 12 }, titulo: { fontSize: 30, color: cores.texto, fontWeight: "700", marginTop: 5 }, marca: { fontSize: tipografia.legenda, letterSpacing: 2, fontWeight: "700" }, numero: { color: cores.texto, fontSize: 30, fontWeight: "700" }, trilho: { height: 7, backgroundColor: "#333E36", borderRadius: 5, overflow: "hidden" }, aviso: { color: "#FFD090", lineHeight: 21, fontSize: 14 } });

@@ -1,3 +1,5 @@
+import { TextoAcao } from "../ui/TextoAcao";
+import { cores, corDeTexto } from "../../servicos/tema";
 import React, { useRef } from "react";
 import { Image, Modal, Platform, Text, TouchableOpacity, View } from "react-native";
 import type { ExercicioComFoto } from "./useFotoExercicio";
@@ -35,19 +37,19 @@ export default function ModalFotoExercicio({ origemFotoAberta, focoOrigemRef, fo
               width: "100%",
               maxWidth: 480,
               alignSelf: "center",
-              backgroundColor: "#191E1B",
+              backgroundColor: cores.superficie,
               borderRadius: 18,
               padding: 16,
               gap: 14,
               borderWidth: 1,
-              borderColor: "#303A33",
+              borderColor: cores.borda,
             }}
           >
             <Text
               style={{
-                color: "#F0F3F1",
+                color: cores.texto,
                 fontSize: 20,
-                fontWeight: "800",
+                fontWeight: "700",
                 textAlign: "center",
               }}
             >
@@ -55,7 +57,7 @@ export default function ModalFotoExercicio({ origemFotoAberta, focoOrigemRef, fo
             </Text>
             <Text
               style={{
-                color: "#A4ADA7",
+                color: cores.secundario,
                 fontSize: 14,
                 textAlign: "center",
               }}
@@ -84,7 +86,7 @@ export default function ModalFotoExercicio({ origemFotoAberta, focoOrigemRef, fo
                   borderRadius: 12,
                   backgroundColor: "#0D110F",
                   borderWidth: 1,
-                  borderColor: "#303A33",
+                  borderColor: cores.borda,
                   alignItems: "center",
                   justifyContent: "center",
                   padding: 18,
@@ -92,7 +94,7 @@ export default function ModalFotoExercicio({ origemFotoAberta, focoOrigemRef, fo
               >
                 <Text
                   style={{
-                    color: "#A4ADA7",
+                    color: cores.secundario,
                     textAlign: "center",
                     lineHeight: 21,
                   }}
@@ -118,9 +120,9 @@ export default function ModalFotoExercicio({ origemFotoAberta, focoOrigemRef, fo
                   disabled={Boolean(fotoCarregandoId)}
                   onPress={() => escolherFonteFoto("biblioteca")}
                 >
-                  <Text style={{ color: "#101312", fontWeight: "800" }}>
+                  <TextoAcao style={{ color: cores.fundo, fontWeight: "700" }}>
                     Escolher foto da galeria
-                  </Text>
+                  </TextoAcao>
                 </TouchableOpacity>
                 <TouchableOpacity
                   accessibilityRole="button"
@@ -137,8 +139,8 @@ export default function ModalFotoExercicio({ origemFotoAberta, focoOrigemRef, fo
                 >
                   <Text
                     style={{
-                      color: corTema,
-                      fontWeight: "800",
+                      color: corDeTexto(corTema),
+                      fontWeight: "700",
                       textAlign: "center",
                     }}
                   >
@@ -154,7 +156,7 @@ export default function ModalFotoExercicio({ origemFotoAberta, focoOrigemRef, fo
                 onPress={onExcluir}
                 style={{ minHeight: 44, justifyContent: "center" }}
               >
-                <Text style={{ color: "#F29B9B", fontWeight: "800", textAlign: "center" }}>Excluir foto</Text>
+                <Text style={{ color: "#F29B9B", fontWeight: "700", textAlign: "center" }}>Excluir foto</Text>
               </TouchableOpacity>
             ) : null}
             <TouchableOpacity
@@ -162,7 +164,7 @@ export default function ModalFotoExercicio({ origemFotoAberta, focoOrigemRef, fo
               onPress={onFechar}
               style={{ minHeight: 44, justifyContent: "center" }}
             >
-              <Text style={{ color: "#A4ADA7", textAlign: "center" }}>
+              <Text style={{ color: cores.secundario, textAlign: "center" }}>
                 Fechar visualização
               </Text>
             </TouchableOpacity>

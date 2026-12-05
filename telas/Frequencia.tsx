@@ -1,3 +1,5 @@
+import { TextoAcao } from "../componentes/ui/TextoAcao";
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, {
   useCallback,
   useEffect,
@@ -821,18 +823,18 @@ export default function Frequencia({
         showsVerticalScrollIndicator={false}
       >
         <TouchableOpacity style={estilos.botaoVoltar} onPress={onVoltar}>
-          <Text style={[estilos.textoVoltar, { color: corTema }]}>
+          <Text style={[estilos.textoVoltar, { color: corDeTexto(corTema) }]}>
             ‹ Voltar
           </Text>
         </TouchableOpacity>
-        <Text style={[estilos.marca, { color: corTema }]}>TREINO FAMÍLIA</Text>
+        <Text style={[estilos.marca, { color: corDeTexto(corTema) }]}>TREINO FAMÍLIA</Text>
         <Text style={estilos.titulo}>Frequência</Text>
         <Text style={estilos.subtitulo}>
           Registre a musculação e o cardio que realmente realizou em cada data.
           Você pode registrar os dois no mesmo dia.
         </Text>
         <View style={estilos.cartaoResumo}>
-          <Text style={[estilos.resumoNumero, { color: corTema }]}>
+          <Text style={[estilos.resumoNumero, { color: corDeTexto(corTema) }]}>
             {frequenciaMensal}
           </Text>
           <Text style={estilos.resumoTexto}>
@@ -847,7 +849,7 @@ export default function Frequencia({
               style={estilos.botaoMes}
               onPress={() => mudarMes(-1)}
             >
-              <Text style={[estilos.textoBotaoMes, { color: corTema }]}>‹</Text>
+              <Text style={[estilos.textoBotaoMes, { color: corDeTexto(corTema) }]}>‹</Text>
             </TouchableOpacity>
             <Text style={estilos.tituloMes}>
               {nomesMeses[mes]} {ano}
@@ -934,7 +936,7 @@ export default function Frequencia({
         </View>
         <View style={estilos.cartaoRegistro} onLayout={evento => { registroYRef.current = evento.nativeEvent.layout.y; }}>
           <Text style={estilos.tituloRegistro}>Registrar treino</Text>
-          <Text style={[estilos.dataRegistro, { color: corTema }]}>
+          <Text style={[estilos.dataRegistro, { color: corDeTexto(corTema) }]}>
             {new Date(`${dataSelecionada}T12:00:00`).toLocaleDateString(
               "pt-BR",
               {
@@ -1034,7 +1036,7 @@ export default function Frequencia({
                     <View style={estilos.linhaRegistroSalvo}>
                       <View style={estilos.conteudoRegistroSalvo}>
                         <Text
-                          style={[estilos.textoTreinoDoDia, { color: corTema }]}
+                          style={[estilos.textoTreinoDoDia, { color: corDeTexto(corTema) }]}
                         >
                           ✓ {nomeTreino}
                         </Text>
@@ -1116,7 +1118,7 @@ export default function Frequencia({
         ) : null}
         <View style={estilos.cartaoRegistro}>
           <Text style={estilos.tituloRegistro}>Registrar cardio</Text>
-          <Text style={[estilos.dataRegistro, { color: corTema }]}>
+          <Text style={[estilos.dataRegistro, { color: corDeTexto(corTema) }]}>
             {new Date(`${dataSelecionada}T12:00:00`).toLocaleDateString(
               "pt-BR",
               {
@@ -1178,7 +1180,7 @@ export default function Frequencia({
                     value={duracaoCardio}
                     onChangeText={setDuracaoCardio}
                     placeholder="Ex.: 25"
-                    placeholderTextColor="#828A85"
+                    placeholderTextColor={cores.discreto}
                     keyboardType="decimal-pad"
                   />
                   <Text style={estilos.rotulo}>Intensidade</Text>
@@ -1204,7 +1206,7 @@ export default function Frequencia({
                         <Text
                           style={[
                             estilos.textoIntensidade,
-                            intensidadeCardio === valor && { color: corTema },
+                            intensidadeCardio === valor && { color: corDeTexto(corTema) },
                           ]}
                         >
                           {rotulo}
@@ -1234,7 +1236,7 @@ export default function Frequencia({
                         value={andaresSubidos}
                         onChangeText={setAndaresSubidos}
                         placeholder="Ex.: 12"
-                        placeholderTextColor="#828A85"
+                        placeholderTextColor={cores.discreto}
                         keyboardType="number-pad"
                       />
                       <Text style={estilos.textoSecundario}>
@@ -1261,7 +1263,7 @@ export default function Frequencia({
                         value={distanciaCardio}
                         onChangeText={setDistanciaCardio}
                         placeholder="Ex.: 3,5"
-                        placeholderTextColor="#828A85"
+                        placeholderTextColor={cores.discreto}
                         keyboardType="decimal-pad"
                       />
                       <Text style={estilos.textoSecundario}>
@@ -1283,7 +1285,7 @@ export default function Frequencia({
                         value={inclinacaoCardio}
                         onChangeText={setInclinacaoCardio}
                         placeholder="0 a 15"
-                        placeholderTextColor="#828A85"
+                        placeholderTextColor={cores.discreto}
                         keyboardType="decimal-pad"
                       />
                     </>
@@ -1297,7 +1299,7 @@ export default function Frequencia({
                     <Text style={estilos.textoResumoCalorias}>
                       Calorias ativas estimadas
                     </Text>
-                    <Text style={[estilos.valorCalorias, { color: corTema }]}>
+                    <Text style={[estilos.valorCalorias, { color: corDeTexto(corTema) }]}>
                       {estimativaCalorias
                         ? `${estimativaCalorias.caloriasAtivas} kcal`
                         : !perfilCaloriasCompleto
@@ -1358,13 +1360,13 @@ export default function Frequencia({
                 disabled={salvando || !cardioSelecionado}
               >
                 {salvando ? (
-                  <ActivityIndicator color="#101312" />
+                  <ActivityIndicator color={cores.fundo} />
                 ) : (
-                  <Text style={estilos.textoBotaoSalvar}>
+                  <TextoAcao style={estilos.textoBotaoSalvar}>
                     {estimativaCalorias
                       ? `Confirmar cardio · ${estimativaCalorias.caloriasAtivas} kcal`
                       : "Confirmar cardio"}
-                  </Text>
+                  </TextoAcao>
                 )}
               </TouchableOpacity>
             </>
@@ -1380,7 +1382,7 @@ export default function Frequencia({
                 <View style={estilos.linhaRegistroSalvo}>
                   <View style={estilos.conteudoRegistroSalvo}>
                     <Text
-                      style={[estilos.textoTreinoDoDia, { color: corTema }]}
+                      style={[estilos.textoTreinoDoDia, { color: corDeTexto(corTema) }]}
                     >
                       ✓ {cardio.activity_name}
                     </Text>
@@ -1488,7 +1490,7 @@ const estilos = StyleSheet.create({
   container: {
     flex: 1,
     minHeight: 0,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
   },
   conteudo: {
     padding: 22,
@@ -1497,25 +1499,25 @@ const estilos = StyleSheet.create({
   },
   centralizado: {
     flex: 1,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
     alignItems: "center",
     justifyContent: "center",
     gap: 12,
   },
   marca: {
-    fontSize: 12,
-    fontWeight: "800",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 2,
     marginBottom: 8,
   },
   titulo: {
-    color: "#F3F5F3",
+    color: cores.texto,
     fontSize: 28,
-    fontWeight: "800",
+    fontWeight: "700",
     marginBottom: 8,
   },
   subtitulo: {
-    color: "#A9B2AC",
+    color: cores.secundario,
     fontSize: 14,
     lineHeight: 21,
     marginBottom: 20,
@@ -1540,7 +1542,7 @@ const estilos = StyleSheet.create({
   },
   resumoNumero: {
     fontSize: 36,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   resumoTexto: {
     color: "#D0D7E0",
@@ -1548,11 +1550,11 @@ const estilos = StyleSheet.create({
     marginTop: 4,
   },
   cartaoCalendario: {
-    backgroundColor: "#191E1B",
-    borderColor: "#2B332E",
+    backgroundColor: cores.superficie,
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 18,
-    padding: 14,
+    padding: 18,
     marginBottom: 18,
   },
   navegacaoMes: {
@@ -1562,9 +1564,9 @@ const estilos = StyleSheet.create({
     marginBottom: 16,
   },
   tituloMes: {
-    color: "#F3F5F3",
+    color: cores.texto,
     fontSize: 18,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   botaoMes: {
     width: 42,
@@ -1586,8 +1588,8 @@ const estilos = StyleSheet.create({
     paddingVertical: 4,
   },
   nomeDiaSemana: {
-    color: "#A9B2AC",
-    fontSize: 12,
+    color: cores.secundario,
+    fontSize: tipografia.legenda,
     fontWeight: "700",
     paddingVertical: 8,
   },
@@ -1626,12 +1628,12 @@ const estilos = StyleSheet.create({
     marginTop: 12,
   },
   textoLegenda: {
-    color: "#A9B2AC",
-    fontSize: 12,
+    color: cores.secundario,
+    fontSize: tipografia.legenda,
   },
   cartaoRegistro: {
-    backgroundColor: "#191E1B",
-    borderColor: "#2B332E",
+    backgroundColor: cores.superficie,
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 18,
     padding: 16,
@@ -1639,16 +1641,16 @@ const estilos = StyleSheet.create({
   },
   cartaoHistorico: {
     backgroundColor: "#171C19",
-    borderColor: "#2B332E",
+    borderColor: cores.borda,
     borderWidth: 1,
     borderRadius: 18,
     padding: 16,
     marginBottom: 18,
-    gap: 10,
+    gap: 16,
   },
   itemHistorico: {
     borderWidth: 1,
-    borderColor: "#303832",
+    borderColor: cores.borda,
     borderRadius: 12,
     padding: 12,
     gap: 10,
@@ -1674,9 +1676,9 @@ const estilos = StyleSheet.create({
     alignSelf: "center",
   },
   tituloRegistro: {
-    color: "#F3F5F3",
+    color: cores.texto,
     fontSize: 20,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   dataRegistro: {
     fontSize: 13,
@@ -1685,7 +1687,7 @@ const estilos = StyleSheet.create({
     textTransform: "capitalize",
   },
   rotulo: {
-    color: "#E5EAE6",
+    color: cores.texto,
     fontSize: 14,
     fontWeight: "700",
     marginBottom: 10,
@@ -1706,14 +1708,14 @@ const estilos = StyleSheet.create({
     fontWeight: "700",
   },
   inputCardio: {
-    backgroundColor: "#101512",
+    backgroundColor: cores.fundo,
     borderWidth: 1,
-    borderColor: "#354039",
+    borderColor: cores.borda,
     borderRadius: 11,
     paddingHorizontal: 13,
     paddingVertical: 12,
-    fontSize: 15,
-    color: "#F0F3F1",
+    fontSize: tipografia.campo,
+    color: cores.texto,
     marginBottom: 12,
   },
   opcoesIntensidade: {
@@ -1736,27 +1738,27 @@ const estilos = StyleSheet.create({
     fontWeight: "700",
   },
   resumoCalorias: {
-    backgroundColor: "#101512",
+    backgroundColor: cores.fundo,
     borderWidth: 1,
-    borderColor: "#354039",
+    borderColor: cores.borda,
     borderRadius: 12,
     padding: 14,
     marginTop: 10,
     marginBottom: 8,
   },
   textoResumoCalorias: {
-    color: "#A9B2AC",
+    color: cores.secundario,
     fontSize: 13,
     fontWeight: "600",
   },
   valorCalorias: {
     fontSize: 26,
-    fontWeight: "900",
+    fontWeight: "700",
     marginTop: 4,
   },
   detalheCalorias: {
-    color: "#A9B2AC",
-    fontSize: 12,
+    color: cores.secundario,
+    fontSize: tipografia.legenda,
     lineHeight: 17,
     marginTop: 5,
   },
@@ -1778,9 +1780,9 @@ const estilos = StyleSheet.create({
     opacity: 0.55,
   },
   textoBotaoSalvar: {
-    color: "#101312",
-    fontSize: 15,
-    fontWeight: "800",
+    color: cores.fundo,
+    fontSize: tipografia.campo,
+    fontWeight: "700",
   },
   treinosDoDia: {
     borderTopWidth: 1,
@@ -1842,7 +1844,7 @@ const estilos = StyleSheet.create({
     fontSize: 14,
   },
   textoSecundario: {
-    color: "#A9B2AC",
+    color: cores.secundario,
     fontSize: 14,
     lineHeight: 21,
   },

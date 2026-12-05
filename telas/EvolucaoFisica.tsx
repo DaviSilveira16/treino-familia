@@ -1,3 +1,5 @@
+import { TextoAcao } from "../componentes/ui/TextoAcao";
+import { cores, corDeTexto, tipografia } from "../servicos/tema";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ActivityIndicator,
@@ -349,7 +351,7 @@ export default function EvolucaoFisica({
             onChangeText={(valor) => atualizarCampo(campo, valor)}
             keyboardType={campo === "notes" ? "default" : "decimal-pad"}
             placeholder="—"
-            placeholderTextColor="#6F7972"
+            placeholderTextColor={cores.discreto}
             accessibilityLabel={rotulo}
           />
 
@@ -376,7 +378,7 @@ export default function EvolucaoFisica({
     >
       <View style={styles.cabecalho}>
         <TouchableOpacity onPress={onVoltar} style={styles.botaoVoltar}>
-          <Text style={[styles.botaoVoltarTexto, { color: corTema }]}>
+          <Text style={[styles.botaoVoltarTexto, { color: corDeTexto(corTema) }]}>
             ‹ Voltar
           </Text>
         </TouchableOpacity>
@@ -392,7 +394,7 @@ export default function EvolucaoFisica({
         <View style={styles.cartaoResumo}>
           <Text style={styles.rotuloPequeno}>ÚLTIMO PESO REGISTRADO</Text>
 
-          <Text style={[styles.pesoDestaque, { color: corTema }]}>
+          <Text style={[styles.pesoDestaque, { color: corDeTexto(corTema) }]}>
             {formatarValor(resumoPeso.atual, "kg")}
           </Text>
 
@@ -407,7 +409,7 @@ export default function EvolucaoFisica({
                 resumoPeso.diferenca > 0
                   ? styles.variacaoAlta
                   : resumoPeso.diferenca < 0
-                    ? { color: corTema }
+                    ? { color: corDeTexto(corTema) }
                     : null,
               ]}
             >
@@ -431,7 +433,7 @@ export default function EvolucaoFisica({
           value={dataMedicao}
           onChangeText={(valor) => setDataMedicao(mascararDataBrasileira(valor))}
           placeholder="DD/MM/AAAA"
-          placeholderTextColor="#6F7972"
+          placeholderTextColor={cores.discreto}
           keyboardType="numbers-and-punctuation"
           maxLength={10}
         />
@@ -453,7 +455,7 @@ export default function EvolucaoFisica({
           value={campos.notes}
           onChangeText={(valor) => atualizarCampo("notes", valor)}
           placeholder="Ex.: medição feita pela manhã"
-          placeholderTextColor="#6F7972"
+          placeholderTextColor={cores.discreto}
           multiline
           maxLength={500}
         />
@@ -468,9 +470,9 @@ export default function EvolucaoFisica({
           disabled={salvando}
         >
           {salvando ? (
-            <ActivityIndicator color="#101312" />
+            <ActivityIndicator color={cores.fundo} />
           ) : (
-            <Text style={styles.botaoSalvarTexto}>Salvar medição</Text>
+            <TextoAcao style={styles.botaoSalvarTexto}>Salvar medição</TextoAcao>
           )}
         </TouchableOpacity>
       </View>
@@ -542,7 +544,7 @@ export default function EvolucaoFisica({
                   {formatarData(item.measured_at)}
                 </Text>
 
-                <Text style={[styles.pesoHistorico, { color: corTema }]}>
+                <Text style={[styles.pesoHistorico, { color: corDeTexto(corTema) }]}>
                   {formatarValor(item.weight_kg, "kg")}
                 </Text>
               </View>
@@ -597,7 +599,7 @@ export default function EvolucaoFisica({
 }
 
 const styles = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: "#101312" },
+  tela: { flex: 1, backgroundColor: cores.fundo },
   conteudo: {
     padding: 20,
     paddingTop: Platform.OS === "web" ? 8 : 20,
@@ -606,7 +608,7 @@ const styles = StyleSheet.create({
   },
   carregando: {
     flex: 1,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
     alignItems: "center",
     justifyContent: "center",
     gap: 12,
@@ -621,32 +623,32 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "700",
   },
-  titulo: { color: "#F0F3F1", fontSize: 28, fontWeight: "800" },
-  subtitulo: { color: "#A4ADA7", fontSize: 14, lineHeight: 20 },
+  titulo: { color: cores.texto, fontSize: 28, fontWeight: "700" },
+  subtitulo: { color: cores.secundario, fontSize: 14, lineHeight: 20 },
   cartao: {
-    backgroundColor: "#191E1B",
+    backgroundColor: cores.superficie,
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "#303832",
+    borderColor: cores.borda,
     padding: 16,
-    gap: 12,
+    gap: 16,
   },
   cartaoResumo: {
     backgroundColor: "#1B3024",
     borderRadius: 18,
     borderWidth: 1,
-    borderColor: "#244C36",
+    borderColor: cores.superficieElevada,
     padding: 18,
-    gap: 6,
+    gap: 16,
   },
   rotuloPequeno: {
     color: "#B4C5B9",
-    fontSize: 11,
-    fontWeight: "800",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 1,
   },
-  pesoDestaque: { fontSize: 34, fontWeight: "800" },
-  textoSecundario: { color: "#A4ADA7", fontSize: 13, lineHeight: 19 },
+  pesoDestaque: { fontSize: 34, fontWeight: "700" },
+  textoSecundario: { color: cores.secundario, fontSize: 13, lineHeight: 19 },
   variacao: {
     color: "#D6DDD8",
     fontSize: 13,
@@ -654,7 +656,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   variacaoAlta: { color: "#FFB4A8" },
-  tituloCartao: { color: "#F0F3F1", fontSize: 18, fontWeight: "800" },
+  tituloCartao: { color: cores.texto, fontSize: 18, fontWeight: "700" },
   rotulo: {
     color: "#D6DDD8",
     fontSize: 13,
@@ -662,34 +664,34 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   inputData: {
-    backgroundColor: "#101512",
+    backgroundColor: cores.fundo,
     borderWidth: 1,
-    borderColor: "#303832",
+    borderColor: cores.borda,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 11,
-    color: "#F0F3F1",
-    fontSize: 15,
+    color: cores.texto,
+    fontSize: tipografia.campo,
   },
   gradeCampos: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   campoContainer: { width: "48%", flexGrow: 1, minWidth: 125 },
   inputLinha: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#101512",
+    backgroundColor: cores.fundo,
     borderWidth: 1,
-    borderColor: "#303832",
+    borderColor: cores.borda,
     borderRadius: 10,
     paddingHorizontal: 10,
   },
   input: {
     flex: 1,
-    color: "#F0F3F1",
+    color: cores.texto,
     paddingVertical: 10,
-    fontSize: 15,
+    fontSize: tipografia.campo,
     minWidth: 0,
   },
-  unidade: { color: "#A4ADA7", fontSize: 12, marginLeft: 4 },
+  unidade: { color: cores.secundario, fontSize: tipografia.legenda, marginLeft: 4 },
   inputObservacoes: { minHeight: 70, textAlignVertical: "top" },
   botaoSalvar: {
     borderRadius: 12,
@@ -699,9 +701,9 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   botaoDesabilitado: { opacity: 0.65 },
-  botaoSalvarTexto: { color: "#101312", fontSize: 15, fontWeight: "800" },
+  botaoSalvarTexto: { color: cores.fundo, fontSize: tipografia.campo, fontWeight: "700" },
   filtrosGrafico: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
-  filtroGrafico: { minHeight: 44, justifyContent: "center", paddingHorizontal: 8, borderWidth: 1, borderColor: "#303832", borderRadius: 10 },
+  filtroGrafico: { minHeight: 44, justifyContent: "center", paddingHorizontal: 8, borderWidth: 1, borderColor: cores.borda, borderRadius: 10 },
   grafico: {
     flexDirection: "row",
     alignItems: "flex-end",
@@ -716,7 +718,7 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     gap: 5,
   },
-  valorGrafico: { color: "#D6DDD8", fontSize: 10, fontWeight: "700" },
+  valorGrafico: { color: "#D6DDD8", fontSize: tipografia.legenda, fontWeight: "700" },
   baseBarra: {
     height: 122,
     justifyContent: "flex-end",
@@ -728,10 +730,10 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 5,
     width: "100%",
   },
-  dataGrafico: { color: "#A4ADA7", fontSize: 10 },
+  dataGrafico: { color: cores.secundario, fontSize: tipografia.legenda },
   itemHistorico: {
     borderTopWidth: 1,
-    borderTopColor: "#303832",
+    borderTopColor: cores.borda,
     paddingTop: 12,
     paddingBottom: 4,
     gap: 7,
@@ -743,9 +745,9 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   dataHistorico: { color: "#D6DDD8", fontSize: 14, fontWeight: "700" },
-  pesoHistorico: { fontSize: 16, fontWeight: "800" },
+  pesoHistorico: { fontSize: 16, fontWeight: "700" },
   medidasHistorico: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  medidaTexto: { color: "#A4ADA7", fontSize: 12 },
+  medidaTexto: { color: cores.secundario, fontSize: tipografia.legenda },
   observacaoHistorico: {
     color: "#D6DDD8",
     fontSize: 13,

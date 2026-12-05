@@ -1,3 +1,4 @@
+import { corDeTexto, cores } from "../../servicos/tema";
 import React, { useRef, useState } from "react";
 import { ActivityIndicator, Modal, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import type { AlimentoNutricao, ItemRefeicao, PreferenciasNutricao, RefeicaoNutricao } from "../../servicos/nutricaoTipos";
@@ -112,7 +113,7 @@ export default function EditorRefeicoesNutricao({ usuarioId, refeicoes, onAltera
       <Text style={n.subtitulo}>{modo === "modelo" ? "Total planejado da dieta" : "Refeições deste dia"}</Text>
       <Text style={n.texto}>Previsto: {numeroNutricao(previsto.kcal, 0)} kcal · P {numeroNutricao(previsto.proteinas)} g · C {numeroNutricao(previsto.carboidratos)} g · G {numeroNutricao(previsto.gorduras)} g</Text>
       {modo === "dia" && <>
-        <Text style={[n.texto, { color: corTema }]}>Confirmado: {numeroNutricao(consumido.kcal, 0)} kcal · P {numeroNutricao(consumido.proteinas)} g · C {numeroNutricao(consumido.carboidratos)} g · G {numeroNutricao(consumido.gorduras)} g</Text>
+        <Text style={[n.texto, { color: corDeTexto(corTema) }]}>Confirmado: {numeroNutricao(consumido.kcal, 0)} kcal · P {numeroNutricao(consumido.proteinas)} g · C {numeroNutricao(consumido.carboidratos)} g · G {numeroNutricao(consumido.gorduras)} g</Text>
         <Text style={n.secundario}>Ajuste o que comeu diferente e confirme os alimentos consumidos. As mudanças valem somente para este dia.</Text>
       </>}
       {modo === "modelo" && <Text style={n.secundario}>Este é o planejamento. Cada dia receberá uma cópia independente, com consumo a confirmar.</Text>}
@@ -136,7 +137,7 @@ export default function EditorRefeicoesNutricao({ usuarioId, refeicoes, onAltera
         {refeicao.itens.length === 0 && <Text style={n.secundario}>Adicione os alimentos desta refeição.</Text>}
         {refeicao.itens.map((item, indiceItem) => {
           const nutrientes = nutrientesItem(item);
-          return <View key={item.id} style={{ borderTopWidth: 1, borderTopColor: "#303B33", paddingTop: 12, gap: 8 }}>
+          return <View key={item.id} style={{ borderTopWidth: 1, borderTopColor: cores.borda, paddingTop: 12, gap: 8 }}>
             <View style={n.linha}>
               <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Editar ${item.nome}`} disabled={desabilitado} onPress={() => setSeletor({ refeicaoId: refeicao.id, item })} style={n.crescer}>
                 <Text style={n.subtitulo}>{indiceItem + 1}.{item.nome}</Text>
@@ -147,8 +148,8 @@ export default function EditorRefeicoesNutricao({ usuarioId, refeicoes, onAltera
               {modo === "dia" && <TouchableOpacity accessibilityRole="checkbox" accessibilityLabel={`Confirmar consumo de ${item.nome}`} accessibilityState={{ checked: item.consumido, disabled: desabilitado }} disabled={desabilitado}
                 onPress={() => void acao((atuais) => atuais.map((atual) => atual.id !== refeicao.id ? atual : { ...atual, itens: atual.itens.map((alimento) => alimento.id === item.id ? { ...alimento, consumido: !alimento.consumido } : alimento) }))}
                 style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 7, paddingVertical: 8 }}>
-                <View style={{ width: 24, height: 24, borderWidth: 2, borderColor: corTema, borderRadius: 5, backgroundColor: item.consumido ? corTema : "transparent", alignItems: "center", justifyContent: "center" }}><Text style={{ color: "#101312", fontWeight: "900" }}>{item.consumido ? "✓" : ""}</Text></View>
-                <Text style={[n.secundario, item.consumido && { color: corTema }]}>{item.consumido ? "Consumido" : "Planejado"}</Text>
+                <View style={{ width: 24, height: 24, borderWidth: 2, borderColor: corTema, borderRadius: 5, backgroundColor: item.consumido ? corTema : "transparent", alignItems: "center", justifyContent: "center" }}><Text style={{ color: cores.fundo, fontWeight: "700" }}>{item.consumido ? "✓" : ""}</Text></View>
+                <Text style={[n.secundario, item.consumido && { color: corDeTexto(corTema) }]}>{item.consumido ? "Consumido" : "Planejado"}</Text>
               </TouchableOpacity>}
             </View>
             <View style={n.linha}>

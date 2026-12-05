@@ -1,3 +1,4 @@
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, AppState, KeyboardAvoidingView, Modal, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { supabase } from "../supabase";
@@ -25,7 +26,7 @@ function confirmar(titulo: string, texto: string): Promise<boolean> {
 }
 function Botao({ titulo, onPress, disabled = false, cor = "#35D07F" }: { titulo: string; onPress: () => void; disabled?: boolean; cor?: string }) {
   return <TouchableOpacity accessibilityRole="button" accessibilityState={{ disabled }} disabled={disabled}
-    onPress={onPress} style={[e.botao, { borderColor: cor, opacity: disabled ? 0.45 : 1 }]}><Text style={[e.botaoTexto, { color: cor }]}>{titulo}</Text></TouchableOpacity>;
+    onPress={onPress} style={[e.botao, { borderColor: cor, opacity: disabled ? 0.45 : 1 }]}><Text style={[e.botaoTexto, { color: corDeTexto(cor) }]}>{titulo}</Text></TouchableOpacity>;
 }
 function Campo({ titulo, value, onChangeText, maxLength = 100, numero = false, multiline = false, disabled = false }: {
   titulo: string; value: string; onChangeText: (s: string) => void; maxLength?: number; numero?: boolean; multiline?: boolean; disabled?: boolean;
@@ -183,8 +184,8 @@ function Painel({ usuarioId, cor, onFechar, voltarRef }: { usuarioId: string; co
     <ScrollView key={`${selecionado?.id ?? "inicio"}:${areaAluno}:${editor?.id ?? "sem-editor"}:${meuHistorico}`} keyboardShouldPersistTaps="handled" contentContainerStyle={e.conteudo}>
       <Botao titulo="‹ Voltar" cor={cor} disabled={ocupado} onPress={voltar} />
       {selecionado && <View style={e.identidade}>
-        <View style={[e.avatarAluno, { backgroundColor: `${cor}20` }]}><Text style={[e.inicialAluno, { color: cor }]}>{selecionado.student_name.charAt(0).toUpperCase()}</Text></View>
-        <View style={e.textoBloco}><Text style={[e.rotuloAluno, { color: cor }]}>{souTreinador ? "ACOMPANHANDO" : "SEU ACOMPANHAMENTO"}</Text>
+        <View style={[e.avatarAluno, { backgroundColor: `${cor}20` }]}><Text style={[e.inicialAluno, { color: corDeTexto(cor) }]}>{selecionado.student_name.charAt(0).toUpperCase()}</Text></View>
+        <View style={e.textoBloco}><Text style={[e.rotuloAluno, { color: corDeTexto(cor) }]}>{souTreinador ? "ACOMPANHANDO" : "SEU ACOMPANHAMENTO"}</Text>
           <Text style={e.nomeAluno}>{selecionado.student_name}</Text><Text style={e.texto}>Treinador: {selecionado.coach_name}</Text></View>
       </View>}
       <Text style={e.titulo}>{editor ? "Montar ficha" : selecionado ? (tituloArea ?? "Espaço de treino") : meuHistorico ? "Minhas observações" : "Treinar com acompanhamento"}</Text>
@@ -200,8 +201,8 @@ function Painel({ usuarioId, cor, onFechar, voltarRef }: { usuarioId: string; co
         {selecionado && areaAluno === "inicio" && <>
           <Text style={e.texto}>{souTreinador ? "Escolha o que deseja acompanhar desta pessoa." : "Consulte seus treinos e o acompanhamento recebido."}</Text>
           {historico && <View style={e.resumoAluno}>
-            <View style={e.indicadorAluno}><Text style={[e.numeroAluno, { color: cor }]}>{historico.last30}</Text><Text style={e.texto}>treinos em 30 dias</Text></View>
-            <View style={e.indicadorAluno}><Text style={[e.numeroAluno, { color: cor }]}>{historico.total}</Text><Text style={e.texto}>treinos no histórico</Text></View>
+            <View style={e.indicadorAluno}><Text style={[e.numeroAluno, { color: corDeTexto(cor) }]}>{historico.last30}</Text><Text style={e.texto}>treinos em 30 dias</Text></View>
+            <View style={e.indicadorAluno}><Text style={[e.numeroAluno, { color: corDeTexto(cor) }]}>{historico.total}</Text><Text style={e.texto}>treinos no histórico</Text></View>
           </View>}
           {blocosAluno.map(bloco => <TouchableOpacity key={bloco.id} accessibilityRole="button" accessibilityLabel={`Abrir ${bloco.titulo} do aluno`}
             accessibilityState={{ disabled: ocupado }} disabled={ocupado} activeOpacity={0.8}
@@ -209,7 +210,7 @@ function Painel({ usuarioId, cor, onFechar, voltarRef }: { usuarioId: string; co
             <View style={[e.iconeBloco, { backgroundColor: `${cor}20` }]}><Text style={e.emojiBloco}>{bloco.emoji}</Text></View>
             <View style={e.textoBloco}><Text style={e.subtitulo}>{bloco.titulo}</Text>
               <Text style={e.texto}>{bloco.id === "treinos" && !souTreinador ? "Consulte suas fichas e exercícios" : bloco.descricao}</Text></View>
-            <Text style={[e.setaBloco, { color: cor }]}>›</Text>
+            <Text style={[e.setaBloco, { color: corDeTexto(cor) }]}>›</Text>
           </TouchableOpacity>)}
           <Botao titulo="Sobre o vínculo" cor={cor} disabled={ocupado} onPress={() => setAreaAluno("vinculo")} />
           {souTreinador && <Botao titulo="Fichas em rascunho" cor={cor} disabled={ocupado} onPress={() => void abrirAreaAluno("fichas")} />}
@@ -387,28 +388,28 @@ function EditorFicha({ ficha, usuarioId, cor, ocupado, executar, onSalvo, onPubl
 }
 
 const e = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: "#101312" },
+  tela: { flex: 1, backgroundColor: cores.fundo },
   conteudo: { padding: 20, paddingTop: 48, paddingBottom: 50, gap: 14, width: "100%", maxWidth: 760, alignSelf: "center" },
-  titulo: { fontSize: 25, fontWeight: "800", color: "#F1F5F2" },
+  titulo: { fontSize: 25, fontWeight: "700", color: "#F1F5F2" },
   subtitulo: { fontSize: 18, fontWeight: "700", color: "#F1F5F2" },
   texto: { fontSize: 14, lineHeight: 21, color: "#BCC7C0" },
   erro: { fontSize: 14, lineHeight: 21, color: "#FFB4AB" },
-  card: { padding: 15, backgroundColor: "#191E1B", borderRadius: 14, borderWidth: 1, borderColor: "#354039", gap: 12 },
+  card: { padding: 18, backgroundColor: cores.superficie, borderRadius: 14, borderWidth: 1, borderColor: cores.borda, gap: 16 },
   botao: { padding: 12, minHeight: 46, justifyContent: "center", borderRadius: 10, borderWidth: 1 },
   botaoTexto: { fontSize: 14, fontWeight: "700", textAlign: "center" },
   campo: { flexGrow: 1, minWidth: 120, gap: 6 },
-  input: { color: "#F1F5F2", backgroundColor: "#101312", borderColor: "#526057", borderWidth: 1, padding: 12, minHeight: 46, borderRadius: 10 },
+  input: { color: "#F1F5F2", backgroundColor: cores.fundo, borderColor: "#526057", borderWidth: 1, padding: 12, minHeight: 46, borderRadius: 10 },
   linha: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  codigo: { color: "#F1F5F2", fontSize: 15, lineHeight: 24 },
+  codigo: { color: "#F1F5F2", fontSize: tipografia.campo, lineHeight: 24 },
   identidade: { flexDirection: "row", alignItems: "center", gap: 14, marginVertical: 4 },
   avatarAluno: { width: 58, height: 58, borderRadius: 18, alignItems: "center", justifyContent: "center" },
-  inicialAluno: { fontSize: 26, fontWeight: "800" },
-  rotuloAluno: { fontSize: 10, fontWeight: "800", letterSpacing: 1.4, marginBottom: 4 },
-  nomeAluno: { color: "#F1F5F2", fontSize: 22, fontWeight: "800" },
+  inicialAluno: { fontSize: 26, fontWeight: "700" },
+  rotuloAluno: { fontSize: tipografia.legenda, fontWeight: "700", letterSpacing: 1.4, marginBottom: 4 },
+  nomeAluno: { color: "#F1F5F2", fontSize: 22, fontWeight: "700" },
   resumoAluno: { flexDirection: "row", gap: 10 },
-  indicadorAluno: { flex: 1, borderRadius: 14, backgroundColor: "#191E1B", padding: 14, gap: 5 },
-  numeroAluno: { fontSize: 28, fontWeight: "800" },
-  blocoAluno: { flexDirection: "row", alignItems: "center", backgroundColor: "#191E1B", borderWidth: 1, borderColor: "#354039", borderRadius: 18, padding: 16, gap: 14, minHeight: 104 },
+  indicadorAluno: { flex: 1, borderRadius: 14, backgroundColor: cores.superficie, padding: 14, gap: 5 },
+  numeroAluno: { fontSize: 28, fontWeight: "700" },
+  blocoAluno: { flexDirection: "row", alignItems: "center", backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.borda, borderRadius: 18, padding: 16, gap: 14, minHeight: 104 },
   iconeBloco: { width: 48, height: 48, borderRadius: 14, alignItems: "center", justifyContent: "center" },
   emojiBloco: { fontSize: 24 },
   textoBloco: { flex: 1, gap: 4, minWidth: 0 },

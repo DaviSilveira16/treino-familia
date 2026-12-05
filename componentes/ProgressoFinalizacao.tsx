@@ -1,3 +1,4 @@
+import { cores } from "../servicos/tema";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Text, View } from "react-native";
 import { formatarTempo } from "./ContadoresTreino";
@@ -33,14 +34,14 @@ export default function ProgressoFinalizacao({
         borderRadius: 14,
         borderWidth: 1,
         borderColor: cor,
-        backgroundColor: "#191E1B",
+        backgroundColor: cores.superficie,
       }}
     >
       <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
         {!aguardando ? <ActivityIndicator color={cor} /> : null}
         <Text
           accessibilityLiveRegion="polite"
-          style={{ color: "#F0F4F1", fontWeight: "800", fontSize: 17 }}
+          style={{ color: cores.texto, fontWeight: "700", fontSize: 17 }}
         >
           {salvando
             ? "Salvando neste aparelho…"
@@ -55,7 +56,7 @@ export default function ProgressoFinalizacao({
       >
         Tempo decorrido: {formatarTempo(segundos)}
       </Text>
-      <Text style={{ color: "#A4ADA7", lineHeight: 20 }}>
+      <Text style={{ color: cores.secundario, lineHeight: 20 }}>
         {aguardando
           ? "Sem previsão de término enquanto aguardamos conexão ou uma nova tentativa. Sua conclusão está guardada neste aparelho."
           : estimativa === null
@@ -65,7 +66,7 @@ export default function ProgressoFinalizacao({
               : "Está levando mais tempo que nos envios anteriores. A confirmação depende da conexão e do servidor."}
       </Text>
       {!salvando ? (
-        <Text style={{ color: "#A4ADA7", lineHeight: 20 }}>
+        <Text style={{ color: cores.secundario, lineHeight: 20 }}>
           Você pode sair desta tela. O envio continuará quando o app tiver
           conexão.
         </Text>

@@ -1,3 +1,4 @@
+import { cores } from "../servicos/tema";
 import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 
@@ -40,7 +41,7 @@ export default function RepetirCarga({
           justifyContent: "center",
         }}
       >
-        <Text style={{ color: "#101312", fontWeight: "900" }}>
+        <Text style={{ color: cores.fundo, fontWeight: "700" }}>
           {marcado ? "✓" : ""}
         </Text>
       </View>

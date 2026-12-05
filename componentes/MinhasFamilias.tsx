@@ -1,3 +1,4 @@
+import { corDeTexto, cores, tipografia } from "../servicos/tema";
 import React, { useState } from "react";
 import {
   ActivityIndicator,
@@ -99,7 +100,7 @@ export default function MinhasFamilias({
               onPress={() => onSelecionar(familia.id)}
               activeOpacity={0.8}
             >
-              <Text style={[s.nome, ativa && { color: cor }]}>
+              <Text style={[s.nome, ativa && { color: corDeTexto(cor) }]}>
                 {ativa ? "✓ " : ""}
                 {familia.name}
               </Text>
@@ -232,7 +233,7 @@ export default function MinhasFamilias({
                       }}
                       style={[s.botaoAcao, { borderColor: cor }]}
                     >
-                      <Text style={{ color: cor, fontWeight: "800" }}>
+                      <Text style={{ color: corDeTexto(cor), fontWeight: "700" }}>
                         Renomear
                       </Text>
                     </TouchableOpacity>
@@ -318,7 +319,7 @@ export default function MinhasFamilias({
           onPress={() => setFormulario(true)}
           style={[s.botao, { borderWidth: 1, borderColor: cor }]}
         >
-          <Text style={{ color: cor, fontWeight: "800" }}>
+          <Text style={{ color: corDeTexto(cor), fontWeight: "700" }}>
             + Criar outra família
           </Text>
         </TouchableOpacity>
@@ -329,16 +330,16 @@ export default function MinhasFamilias({
 
 const s = StyleSheet.create({
   cartao: {
-    backgroundColor: "#171D19",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
     borderColor: "#2C3730",
     borderRadius: 15,
-    padding: 14,
-    gap: 12,
+    padding: 18,
+    gap: 16,
   },
-  titulo: { color: "#F0F4F1", fontSize: 18, fontWeight: "800" },
-  ajuda: { color: "#A4ADA7", fontSize: 12, lineHeight: 19 },
-  nome: { color: "#E1E8E3", fontWeight: "800", fontSize: 14 },
+  titulo: { color: cores.texto, fontSize: 18, fontWeight: "700" },
+  ajuda: { color: cores.secundario, fontSize: tipografia.legenda, lineHeight: 19 },
+  nome: { color: "#E1E8E3", fontWeight: "700", fontSize: 14 },
   grupo: { gap: 10 },
   grupoAcao: { gap: 9, marginTop: 8 },
   opcao: {
@@ -350,10 +351,10 @@ const s = StyleSheet.create({
     gap: 10,
   },
   input: {
-    color: "#F0F4F1",
-    backgroundColor: "#101312",
+    color: cores.texto,
+    backgroundColor: cores.fundo,
     borderWidth: 1,
-    borderColor: "#45544A",
+    borderColor: cores.borda,
     borderRadius: 10,
     padding: 12,
   },
@@ -373,27 +374,27 @@ const s = StyleSheet.create({
   },
   botaoAcao: {
     borderWidth: 1,
-    borderColor: "#45544A",
+    borderColor: cores.borda,
     borderRadius: 9,
     paddingVertical: 8,
     paddingHorizontal: 11,
     alignItems: "center",
     justifyContent: "center",
-    minHeight: 36,
+    minHeight: 44,
   },
   botaoPequeno: {
     borderWidth: 1,
-    borderColor: "#45544A",
+    borderColor: cores.borda,
     borderRadius: 9,
     paddingVertical: 9,
     paddingHorizontal: 11,
     alignItems: "center",
     justifyContent: "center",
-    minHeight: 38,
+    minHeight: 44,
   },
-  escuro: { color: "#101312", fontWeight: "800" },
+  escuro: { color: cores.fundo, fontWeight: "700" },
   botaoPerigo: { backgroundColor: "#351C1C", borderColor: "#713737" },
-  textoPerigo: { color: "#FF9292", fontWeight: "800", fontSize: 12 },
+  textoPerigo: { color: "#FF9292", fontWeight: "700", fontSize: tipografia.legenda },
   confirmacaoExclusao: {
     marginTop: 6,
     padding: 11,
@@ -403,6 +404,6 @@ const s = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: "#211717",
   },
-  alertaTitulo: { color: "#FF9292", fontSize: 14, fontWeight: "900" },
-  alertaTexto: { color: "#D8C5C5", fontSize: 12, lineHeight: 18 },
+  alertaTitulo: { color: "#FF9292", fontSize: 14, fontWeight: "700" },
+  alertaTexto: { color: "#D8C5C5", fontSize: tipografia.legenda, lineHeight: 18 },
 });

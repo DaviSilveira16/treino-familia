@@ -1,3 +1,6 @@
+import { ProvedorTema } from "../componentes/ui/Tema";
+import { TextoAcao } from "../componentes/ui/TextoAcao";
+import { TEMAS , corDeTexto, cores, textoSobreCor, tipografia } from "../servicos/tema";
 import React, { useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -37,16 +40,7 @@ const estiloRolagemWeb =
       } as any)
     : { flex: 1, minHeight: 0 };
 
-const TEMAS = [
-  { nome: "Verde", cor: "#35D07F" },
-  { nome: "Azul escuro", cor: "#0878D1" },
-  { nome: "Rosa", cor: "#FF5CA8" },
-  { nome: "Roxo", cor: "#A78BFA" },
-  { nome: "Vermelho", cor: "#F05252" },
-  { nome: "Laranja", cor: "#FB923C" },
-  { nome: "Ciano", cor: "#22D3EE" },
-  { nome: "Amarelo", cor: "#FACC15" },
-];
+
 
 type RegistroExportacao = Record<string, any>;
 
@@ -372,6 +366,8 @@ type Props = {
 };
 
 export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
+  const rolagemPerfil = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const posicoesSecoes = useRef<Record<string, number>>({});
   const nomeAtual =
     typeof usuario.user_metadata?.nome === "string"
       ? usuario.user_metadata.nome
@@ -983,28 +979,34 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
   }
 
   return (
+    <ProvedorTema cor={corTema}>
     <KeyboardAvoidingView
       style={estilos.container}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
+        ref={rolagemPerfil}
         style={estiloRolagemWeb}
         contentContainerStyle={[estilos.conteudo, { flexGrow: 1 }]}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
         <TouchableOpacity style={estilos.botaoVoltar} onPress={onVoltar}>
-          <Text style={[estilos.textoVoltar, { color: corTema }]}>
+          <Text style={[estilos.textoVoltar, { color: corDeTexto(corTema) }]}>
             ‹ Voltar
           </Text>
         </TouchableOpacity>
 
-        <Text style={[estilos.marca, { color: corTema }]}>TREINO FAMÍLIA</Text>
+        <Text style={[estilos.marca, { color: corDeTexto(corTema) }]}>TREINO FAMÍLIA</Text>
         <Text style={estilos.titulo}>Meu perfil</Text>
         <Text style={estilos.subtitulo}>
           Gerencie suas informações pessoais.
         </Text>
 
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 12, marginVertical: 20 }}>
+          {[["conta", "Conta"], ["acompanhamento", "Acompanhamento"], ["dados", "Dados e suporte"]].map(([id, nome]) => <TouchableOpacity key={id} accessibilityRole="button" accessibilityLabel={"Ir para " + nome} onPress={() => rolagemPerfil.current?.scrollTo({ y: Math.max(0, (posicoesSecoes.current[id] ?? 0) - 12), animated: false })} style={{ minHeight: 44, paddingHorizontal: 12, justifyContent: "center", borderWidth: 1, borderColor: cores.borda, borderRadius: 12 }}><Text style={{ color: corDeTexto(corTema), fontWeight: "600" }}>{nome}</Text></TouchableOpacity>)}
+        </View>
+        <Text accessibilityRole="header" onLayout={e => { posicoesSecoes.current.conta = e.nativeEvent.layout.y; }} style={estilos.tituloSecao}>Conta e personalização</Text>
         <View style={estilos.cartaoFoto}>
           <TouchableOpacity
             style={estilos.areaFoto}
@@ -1026,7 +1028,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
                   },
                 ]}
               >
-                <Text style={[estilos.letraAvatar, { color: corTema }]}>
+                <Text style={[estilos.letraAvatar, { color: corDeTexto(corTema) }]}>
                   {(nome.trim() || usuario.email || "A")
                     .charAt(0)
                     .toUpperCase()}
@@ -1039,11 +1041,11 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
                 estilos.botaoCamera,
                 {
                   backgroundColor: corTema,
-                  borderColor: "#191E1B",
+                  borderColor: cores.superficie,
                 },
               ]}
             >
-              <Text style={estilos.iconeCamera}>✎</Text>
+              <TextoAcao style={estilos.iconeCamera}>✎</TextoAcao>
             </View>
           </TouchableOpacity>
 
@@ -1051,7 +1053,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             <ActivityIndicator color={corTema} style={estilos.carregandoFoto} />
           ) : (
             <TouchableOpacity onPress={escolherFoto}>
-              <Text style={[estilos.linkFoto, { color: corTema }]}>
+              <Text style={[estilos.linkFoto, { color: corDeTexto(corTema) }]}>
                 Alterar foto
               </Text>
             </TouchableOpacity>
@@ -1060,6 +1062,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
           <Text style={estilos.email}>{usuario.email}</Text>
         </View>
 
+        <Text accessibilityRole="header" onLayout={e => { posicoesSecoes.current.acompanhamento = e.nativeEvent.layout.y; }} style={estilos.tituloSecao}>Acompanhamento</Text>
         <View style={estilos.cartao}>
           <Text style={estilos.tituloSecao}>Acompanhamento de treinos</Text>
           <Text style={estilos.descricaoSecao}>Receba fichas de um treinador ou monte treinos para outras pessoas. Seus treinos e registros continuam seus ao encerrar o vínculo.</Text>
@@ -1069,7 +1072,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
         <View style={estilos.cartao}>
           <Text style={estilos.tituloSecao}>Personalizar tema</Text>
           <Text style={estilos.descricaoSecao}>
-            Escolha sua cor favorita. O fundo do aplicativo continuará preto.
+            Escolha sua cor favorita para os botões e destaques. O fundo continua escuro e o texto se adapta para manter a leitura.
           </Text>
 
           <View style={estilos.gradeTemas}>
@@ -1096,18 +1099,18 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
                       estilos.amostraCor,
                       {
                         backgroundColor: tema.cor,
-                        borderColor: selecionado ? "#F0F3F1" : tema.cor,
+                        borderColor: selecionado ? cores.texto : tema.cor,
                       },
                     ]}
                   >
                     {selecionado && (
-                      <Text style={estilos.marcaSelecionado}>✓</Text>
+                      <Text style={[estilos.marcaSelecionado, { color: textoSobreCor(tema.cor) }]}>✓</Text>
                     )}
                   </View>
                   <Text
                     style={[
                       estilos.nomeTema,
-                      selecionado && { color: tema.cor },
+                      selecionado && { color: corDeTexto(tema.cor) },
                     ]}
                   >
                     {tema.nome}
@@ -1121,7 +1124,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             <View style={[estilos.pontoPrevia, { backgroundColor: corTema }]} />
             <Text style={estilos.textoPrevia}>
               Tema selecionado:{" "}
-              <Text style={{ color: corTema, fontWeight: "800" }}>
+              <Text style={{ color: corDeTexto(corTema), fontWeight: "700" }}>
                 {TEMAS.find((tema) => tema.cor === corTema)?.nome}
               </Text>
             </Text>
@@ -1134,12 +1137,14 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
               salvandoTema && estilos.botaoDesabilitado,
             ]}
             onPress={salvarTema}
+            accessibilityRole="button"
+            accessibilityLabel="Salvar tema"
             disabled={salvandoTema}
           >
             {salvandoTema ? (
-              <ActivityIndicator color="#101312" />
+              <ActivityIndicator color={cores.fundo} />
             ) : (
-              <Text style={estilos.textoBotaoPrincipal}>Salvar tema</Text>
+              <TextoAcao style={estilos.textoBotaoPrincipal}>Salvar tema</TextoAcao>
             )}
           </TouchableOpacity>
         </View>
@@ -1153,7 +1158,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             value={nome}
             onChangeText={setNome}
             placeholder="Seu nome"
-            placeholderTextColor="#828A85"
+            placeholderTextColor={cores.discreto}
             autoCapitalize="words"
             editable={!salvandoNome}
           />
@@ -1168,9 +1173,9 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             disabled={salvandoNome}
           >
             {salvandoNome ? (
-              <ActivityIndicator color="#101312" />
+              <ActivityIndicator color={cores.fundo} />
             ) : (
-              <Text style={estilos.textoBotaoPrincipal}>Salvar nome</Text>
+              <TextoAcao style={estilos.textoBotaoPrincipal}>Salvar nome</TextoAcao>
             )}
           </TouchableOpacity>
         </View>
@@ -1189,7 +1194,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             value={pesoKg}
             onChangeText={setPesoKg}
             placeholder="Ex.: 80,5"
-            placeholderTextColor="#828A85"
+            placeholderTextColor={cores.discreto}
             keyboardType="decimal-pad"
             editable={!salvandoDadosCalorias}
           />
@@ -1199,7 +1204,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             value={alturaCm}
             onChangeText={setAlturaCm}
             placeholder="Ex.: 174"
-            placeholderTextColor="#828A85"
+            placeholderTextColor={cores.discreto}
             keyboardType="number-pad"
             editable={!salvandoDadosCalorias}
           />
@@ -1209,7 +1214,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             value={idade}
             onChangeText={setIdade}
             placeholder="Ex.: 30"
-            placeholderTextColor="#828A85"
+            placeholderTextColor={cores.discreto}
             keyboardType="number-pad"
             editable={!salvandoDadosCalorias}
           />
@@ -1264,11 +1269,11 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             disabled={salvandoDadosCalorias}
           >
             {salvandoDadosCalorias ? (
-              <ActivityIndicator color="#101312" />
+              <ActivityIndicator color={cores.fundo} />
             ) : (
-              <Text style={estilos.textoBotaoPrincipal}>
+              <TextoAcao style={estilos.textoBotaoPrincipal}>
                 Salvar dados para calorias
-              </Text>
+              </TextoAcao>
             )}
           </TouchableOpacity>
         </View>
@@ -1285,7 +1290,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             value={senhaAtualizada}
             onChangeText={setSenhaAtualizada}
             placeholder="Mínimo de 6 caracteres"
-            placeholderTextColor="#828A85"
+            placeholderTextColor={cores.discreto}
             secureTextEntry
             autoCapitalize="none"
             editable={!alterandoSenha}
@@ -1297,7 +1302,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             value={confirmacaoSenha}
             onChangeText={setConfirmacaoSenha}
             placeholder="Digite a senha novamente"
-            placeholderTextColor="#828A85"
+            placeholderTextColor={cores.discreto}
             secureTextEntry
             autoCapitalize="none"
             editable={!alterandoSenha}
@@ -1313,13 +1318,14 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             disabled={alterandoSenha}
           >
             {alterandoSenha ? (
-              <ActivityIndicator color="#101312" />
+              <ActivityIndicator color={cores.fundo} />
             ) : (
-              <Text style={estilos.textoBotaoPrincipal}>Alterar senha</Text>
+              <TextoAcao style={estilos.textoBotaoPrincipal}>Alterar senha</TextoAcao>
             )}
           </TouchableOpacity>
         </View>
 
+        <Text accessibilityRole="header" onLayout={e => { posicoesSecoes.current.dados = e.nativeEvent.layout.y; }} style={estilos.tituloSecao}>Dados e suporte</Text>
         <View style={estilos.cartao}>
           <Diagnostico key={`diagnostico:${usuario.id}`} usuarioId={usuario.id} />
           <Sincronizacao key={`sincronizacao:${usuario.id}`} usuarioId={usuario.id} />
@@ -1367,8 +1373,8 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
                     WebkitAppearance: "none",
                     borderRadius: 10,
                     border: "1px solid #354039",
-                    backgroundColor: "#101512",
-                    color: "#E5EAE6",
+                    backgroundColor: cores.fundo,
+                    color: cores.texto,
                     fontSize: 14,
                     fontFamily: "inherit",
                   },
@@ -1381,7 +1387,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
                     setDataInicioRelatorio(formatarEntradaData(valor))
                   }
                   placeholder="DD/MM/AAAA"
-                  placeholderTextColor="#828A85"
+                  placeholderTextColor={cores.discreto}
                   keyboardType="numbers-and-punctuation"
                   maxLength={10}
                   accessibilityLabel="Data inicial do relatório"
@@ -1414,8 +1420,8 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
                     WebkitAppearance: "none",
                     borderRadius: 10,
                     border: "1px solid #354039",
-                    backgroundColor: "#101512",
-                    color: "#E5EAE6",
+                    backgroundColor: cores.fundo,
+                    color: cores.texto,
                     fontSize: 14,
                     fontFamily: "inherit",
                   },
@@ -1428,7 +1434,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
                     setDataFimRelatorio(formatarEntradaData(valor))
                   }
                   placeholder="DD/MM/AAAA"
-                  placeholderTextColor="#828A85"
+                  placeholderTextColor={cores.discreto}
                   keyboardType="numbers-and-punctuation"
                   maxLength={10}
                   accessibilityLabel="Data final do relatório"
@@ -1446,11 +1452,11 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             disabled={exportandoRelatorio || exportandoBackup}
           >
             {exportandoRelatorio ? (
-              <ActivityIndicator color="#101312" />
+              <ActivityIndicator color={cores.fundo} />
             ) : (
-              <Text style={estilos.textoBotaoPrincipal}>
+              <TextoAcao style={estilos.textoBotaoPrincipal}>
                 Abrir relatório e opções do PDF
-              </Text>
+              </TextoAcao>
             )}
           </TouchableOpacity>
           <Text
@@ -1467,7 +1473,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
               {([["historico", "Histórico"], ["frequencia", "Frequência"], ["series", "Séries e cargas"], ["medidas", "Evolução física"]] as const).map(([tipo, rotulo]) => (
                 <TouchableOpacity key={tipo} accessibilityRole="button" disabled={exportandoRelatorio || exportandoBackup}
                   onPress={() => void exportarCsv(tipo)} style={[estilos.botaoPrincipal, { backgroundColor: corTema }]}>
-                  <Text style={estilos.textoBotaoPrincipal}>Baixar CSV · {rotulo}</Text>
+                  <TextoAcao style={estilos.textoBotaoPrincipal}>Baixar CSV · {rotulo}</TextoAcao>
                 </TouchableOpacity>
               ))}
             </View>
@@ -1494,7 +1500,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
             {exportandoBackup ? (
               <ActivityIndicator color={corTema} />
             ) : (
-              <Text style={[estilos.textoBotaoSecundario, { color: corTema }]}>
+              <Text style={[estilos.textoBotaoSecundario, { color: corDeTexto(corTema) }]}>
                 Fazer backup completo (.json)
               </Text>
             )}
@@ -1510,13 +1516,14 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
         {Platform.OS === "web" ? <ExcluirConta key={usuario.id} usuarioId={usuario.id} email={usuario.email} exportar={exportarBackup} /> : null}
       </ScrollView>
     </KeyboardAvoidingView>
+    </ProvedorTema>
   );
 }
 
 const estilos = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
   },
   conteudo: {
     paddingHorizontal: 22,
@@ -1534,26 +1541,26 @@ const estilos = StyleSheet.create({
     fontWeight: "700",
   },
   marca: {
-    fontSize: 11,
-    fontWeight: "800",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 2,
     marginBottom: 8,
   },
   titulo: {
-    color: "#F0F3F1",
+    color: cores.texto,
     fontSize: 30,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   subtitulo: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     fontSize: 14,
     marginTop: 8,
     marginBottom: 24,
   },
   cartaoFoto: {
-    backgroundColor: "#191E1B",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
-    borderColor: "#2B332E",
+    borderColor: cores.borda,
     borderRadius: 20,
     alignItems: "center",
     padding: 24,
@@ -1579,7 +1586,7 @@ const estilos = StyleSheet.create({
   },
   letraAvatar: {
     fontSize: 44,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   botaoCamera: {
     position: "absolute",
@@ -1593,9 +1600,9 @@ const estilos = StyleSheet.create({
     borderWidth: 3,
   },
   iconeCamera: {
-    color: "#101312",
+    color: cores.fundo,
     fontSize: 20,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   linkFoto: {
     fontSize: 14,
@@ -1605,26 +1612,26 @@ const estilos = StyleSheet.create({
     marginVertical: 5,
   },
   email: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     fontSize: 13,
     marginTop: 12,
   },
   cartao: {
-    backgroundColor: "#191E1B",
+    backgroundColor: cores.superficie,
     borderWidth: 1,
-    borderColor: "#2B332E",
+    borderColor: cores.borda,
     borderRadius: 18,
     padding: 20,
     marginBottom: 18,
   },
   tituloSecao: {
-    color: "#F0F3F1",
+    color: cores.texto,
     fontSize: 18,
-    fontWeight: "800",
+    fontWeight: "700",
     marginBottom: 18,
   },
   descricaoSecao: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     fontSize: 13,
     marginTop: -10,
     marginBottom: 18,
@@ -1639,9 +1646,9 @@ const estilos = StyleSheet.create({
   opcaoTema: {
     width: "47%",
     minHeight: 94,
-    backgroundColor: "#101312",
+    backgroundColor: cores.fundo,
     borderWidth: 1,
-    borderColor: "#354039",
+    borderColor: cores.borda,
     borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
@@ -1657,12 +1664,12 @@ const estilos = StyleSheet.create({
     marginBottom: 8,
   },
   marcaSelecionado: {
-    color: "#101312",
+    color: cores.fundo,
     fontSize: 18,
-    fontWeight: "900",
+    fontWeight: "700",
   },
   nomeTema: {
-    color: "#E5EAE6",
+    color: cores.texto,
     fontSize: 13,
     fontWeight: "700",
   },
@@ -1679,25 +1686,25 @@ const estilos = StyleSheet.create({
     borderRadius: 5,
   },
   textoPrevia: {
-    color: "#A4ADA7",
+    color: cores.secundario,
     fontSize: 13,
   },
   rotulo: {
-    color: "#E5EAE6",
+    color: cores.texto,
     fontSize: 14,
     fontWeight: "600",
     marginBottom: 8,
     marginTop: 8,
   },
   input: {
-    backgroundColor: "#101512",
+    backgroundColor: cores.fundo,
     borderWidth: 1,
-    borderColor: "#354039",
+    borderColor: cores.borda,
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 14,
-    fontSize: 15,
-    color: "#F0F3F1",
+    fontSize: tipografia.campo,
+    color: cores.texto,
     marginBottom: 12,
   },
   botaoPrincipal: {
@@ -1730,13 +1737,13 @@ const estilos = StyleSheet.create({
     minWidth: 0,
     minHeight: 46,
     borderWidth: 1,
-    borderColor: "#354039",
+    borderColor: cores.borda,
     borderRadius: 10,
-    backgroundColor: "#101512",
+    backgroundColor: cores.fundo,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    color: "#E5EAE6",
-    fontSize: 14,
+    color: cores.texto,
+    fontSize: 16,
   },
   botaoSecundario: {
     paddingVertical: 14,
@@ -1745,15 +1752,15 @@ const estilos = StyleSheet.create({
     alignItems: "center",
     marginTop: 8,
     borderWidth: 1,
-    backgroundColor: "#101512",
+    backgroundColor: cores.fundo,
   },
   textoBotaoSecundario: {
-    fontWeight: "800",
+    fontWeight: "700",
     fontSize: 14,
   },
   textoBotaoPrincipal: {
-    color: "#101312",
-    fontWeight: "800",
-    fontSize: 15,
+    color: cores.fundo,
+    fontWeight: "700",
+    fontSize: tipografia.campo,
   },
 });

@@ -1,3 +1,5 @@
+import { TextoAcao } from "./ui/TextoAcao";
+import { cores } from "../servicos/tema";
 import React from "react";
 import { Modal, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import ResumoRegistroTreino from "./ResumoRegistroTreino";
@@ -122,7 +124,7 @@ export default function RevisaoConclusaoTreino({
                 style={[
                   estilos.botaoSecundario,
                   {
-                    borderColor: destinoModelo === modo ? corTema : "#45544A",
+                    borderColor: destinoModelo === modo ? corTema : cores.borda,
                   },
                 ]}
               >
@@ -136,7 +138,7 @@ export default function RevisaoConclusaoTreino({
               <TextInput
                 accessibilityLabel="Nome do novo treino"
                 placeholder="Ex.: Treino academia da viagem"
-                placeholderTextColor="#828A85"
+                placeholderTextColor={cores.discreto}
                 value={nomeNovoPlano}
                 onChangeText={setNomeNovoPlano}
                 maxLength={100}
@@ -146,7 +148,7 @@ export default function RevisaoConclusaoTreino({
                   borderColor: corTema,
                   borderRadius: 10,
                   padding: 12,
-                  color: "#F0F4F1",
+                  color: cores.texto,
                 }}
               />
             ) : null}
@@ -197,9 +199,9 @@ export default function RevisaoConclusaoTreino({
               onPress={() => void onConfirmar()}
               style={[estilos.botaoPrimario, { backgroundColor: corTema }]}
             >
-              <Text style={estilos.textoPrimario}>
+              <TextoAcao style={estilos.textoPrimario}>
                 {salvando ? "Guardando..." : "Confirmar conclusão do treino"}
-              </Text>
+              </TextoAcao>
             </TouchableOpacity>
             <TouchableOpacity
               accessibilityRole="button"

@@ -192,6 +192,7 @@ let browser, pages = [];
   // O mesmo componente de MeusTreinos, gravando na conta do aluno pela RPC.
   await button(coach, "Abrir Treinos do aluno").click();
   await coach.getByText("Treinos de Aluno teste", { exact: true }).waitFor();
+  await coach.getByRole("button", { name: "Novo treino", exact: true }).last().click();
   await coach.getByPlaceholder("Ex.: Peito e tríceps, Treino E...").last().fill("Temporário");
   await coach.getByText("+ Criar treino", { exact: true }).last().click();
   await button(coach, "Adicionar exercício ao treino Temporário").click();

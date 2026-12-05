@@ -1,3 +1,5 @@
+import { TextoAcao } from "../componentes/ui/TextoAcao";
+import { corDeTexto, tipografia, cores } from "../servicos/tema";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -198,7 +200,7 @@ export default function TreinoDoDia({
     >
       <View style={estilos.topo}>
         <View style={estilos.textos}>
-          <Text style={[estilos.rotulo, { color: corTema }]}>
+          <Text style={[estilos.rotulo, { color: corDeTexto(corTema) }]}>
             {continuar ? "SEU TREINO" : "TREINO DE HOJE"}
           </Text>
 
@@ -216,7 +218,7 @@ export default function TreinoDoDia({
             : `Seu treino está em andamento${continuar.total ? ` · ${continuar.concluidas} de ${continuar.total} séries concluídas` : ""}. Continue de onde parou.`}</Text>
           <TouchableOpacity accessibilityRole="button" accessibilityLabel={`${continuar.finalizacaoPendente ? "Conferir envio de" : "Continuar"} ${continuar.planName}`} style={[estilos.botaoPrincipal, { backgroundColor: corTema }]}
             onPress={() => onAbrirTreino({ planId: continuar.planId, planName: continuar.planName })} activeOpacity={0.8}>
-            <Text style={estilos.textoBotaoPrincipal}>{continuar.finalizacaoPendente ? "Conferir envio do treino" : "Continuar treino"}</Text>
+            <TextoAcao style={estilos.textoBotaoPrincipal}>{continuar.finalizacaoPendente ? "Conferir envio do treino" : "Continuar treino"}</TextoAcao>
           </TouchableOpacity>
         </>
       ) : carregando ? (
@@ -235,14 +237,14 @@ export default function TreinoDoDia({
             onPress={() => onAbrirTreino()}
             activeOpacity={0.8}
           >
-            <Text style={estilos.textoBotaoPrincipal}>Iniciar treino</Text>
+            <TextoAcao style={estilos.textoBotaoPrincipal}>Iniciar treino</TextoAcao>
           </TouchableOpacity>
         </>
       ) : (
         <>
           <Text style={estilos.titulo}>Pronto para treinar?</Text>
           <TouchableOpacity accessibilityRole="button" onPress={() => onAbrirTreino()} style={[estilos.botaoPrincipal, { backgroundColor: corTema }]}>
-            <Text style={estilos.textoBotaoPrincipal}>Iniciar treino</Text>
+            <TextoAcao style={estilos.textoBotaoPrincipal}>Iniciar treino</TextoAcao>
           </TouchableOpacity>
 
           <Text style={estilos.descricao}>
@@ -256,7 +258,7 @@ export default function TreinoDoDia({
         onPress={onAbrirFrequencia}
         activeOpacity={0.8}
       >
-        <Text style={[estilos.textoBotaoSecundario, { color: corTema }]}>
+        <Text style={[estilos.textoBotaoSecundario, { color: corDeTexto(corTema) }]}>
           {treino?.definido
             ? "Ver calendário ou alterar registro"
             : "Escolher treino de hoje"}
@@ -285,12 +287,12 @@ const estilos = StyleSheet.create({
     gap: 4,
   },
   rotulo: {
-    fontSize: 10,
-    fontWeight: "800",
+    fontSize: tipografia.legenda,
+    fontWeight: "700",
     letterSpacing: 1.5,
   },
   dia: {
-    color: "#A9B2AC",
+    color: cores.secundario,
     fontSize: 13,
     textTransform: "capitalize",
   },
@@ -303,7 +305,7 @@ const estilos = StyleSheet.create({
   titulo: {
     color: "#F4F6F4",
     fontSize: 22,
-    fontWeight: "800",
+    fontWeight: "700",
     marginBottom: 6,
   },
   descricao: {
@@ -322,7 +324,7 @@ const estilos = StyleSheet.create({
   textoBotaoPrincipal: {
     color: "#FFFFFF",
     fontSize: 14,
-    fontWeight: "800",
+    fontWeight: "700",
   },
   botaoSecundario: {
     alignSelf: "flex-start",

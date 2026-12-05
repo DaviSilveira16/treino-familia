@@ -447,6 +447,10 @@ function filtered(table, search) {
           headers,
         });
       if (url.pathname === "/auth/v1/user") {
+        if (request.method() === "PUT") {
+          const atualizacao = request.postDataJSON();
+          user.user_metadata = { ...user.user_metadata, ...(atualizacao.data ?? {}) };
+        }
         if (holdSync) {
           holdSync = false;
           await new Promise((resolve) => {
@@ -722,7 +726,7 @@ function filtered(table, search) {
             })
             .finally(() => signal?.removeEventListener("abort", report));
         };
-        localStorage.setItem(key, JSON.stringify(auth));
+        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(auth));
         if (!localStorage.getItem("@smoke:rascunho-inicial")) {
           localStorage.setItem(
             draftKey,
@@ -786,6 +790,12 @@ function filtered(table, search) {
       .getByText("Olá, Conta de!", { exact: true })
       .waitFor({ timeout: 15000 });
     if (process.env.SMOKE_MELHORIAS_ONLY) { await require("./cenarios-melhorias.cjs").executar({page,context,uid,draftKey,output}); assert.deepEqual(errors, []); return; }
+    if (process.env.SMOKE_VISUAL_ONLY) {
+      await require("./cenarios-visual.cjs").executar({ page, output });
+      assert.deepEqual(errors, []);
+      await context.close();
+      return;
+    }
     if (process.env.SMOKE_EVOLUCAO_ONLY) {
       await require("./cenarios-evolucao.cjs").executar({ page, output });
       assert.deepEqual(errors, []);
@@ -1518,7 +1528,7 @@ function filtered(table, search) {
         exact: true,
       })
       .click();
-    await page.getByText(/kcal ativas estimadas/).waitFor();
+    await page.getByText(/^≈ .*kcal ativas estimadas$/).waitFor();
     await page
       .getByText(
         "Ao confirmar, a conclusão será salva neste aparelho e enviada ao servidor. O tempo depende da conexão.",
@@ -2447,7 +2457,7 @@ function filtered(table, search) {
         exact: true,
       })
       .click();
-    await page.getByText(/kcal ativas estimadas/).waitFor();
+    await page.getByText(/^≈ .*kcal ativas estimadas$/).waitFor();
     await page
       .getByRole("button", {
         name: "Confirmar registro de musculação",

@@ -1,3 +1,4 @@
+import { cores } from "../servicos/tema";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { supabase } from "../supabase";
@@ -97,8 +98,8 @@ export default function InteracoesPublicacao({ familiaId, postId, propria = fals
 const estilos = StyleSheet.create({
   acoes: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 12 },
   acao: { minWidth: 44, minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 7, paddingHorizontal: 4, paddingVertical: 8 },
-  icone: { width: 26, height: 26, tintColor: "#F0F4F1" },
+  icone: { width: 26, height: 26, tintColor: cores.texto },
   curtido: { tintColor: "#FF4B5C" },
-  contador: { color: "#D2DAD5", fontSize: 14, fontWeight: "600" },
+  contador: { color: cores.secundario, fontSize: 14, fontWeight: "600" },
   desabilitado: { opacity: 0.5 },
 });
