@@ -52,10 +52,10 @@ Uma falha interrompe a bateria e bloqueia o envio. Os testes completos podem
 levar alguns minutos. Um `git push` manual usa o comportamento padrão do Git,
 sem executar os testes locais automaticamente.
 
-O mesmo comando é usado pelo GitHub Actions. A lista única fica em
+Os testes rodam localmente, sem repetição no GitHub Actions. A lista fica em
 `scripts/verificar-ci.cjs`: TypeScript, lint, testes unitários e SQL, build web,
 interface geral, fotos, nutrição, painel/CSV, rolagem, comunidade, avanço dos
-exercícios e offline, com os cenários Chromium/WebKit existentes na CI.
+exercícios, gráficos de evolução e offline, com cenários Chromium/WebKit.
 
 Para executar manualmente ou consultar as etapas:
 
@@ -70,7 +70,8 @@ site nem aplica migrações remotas. O `dist/` gerado usa configuração de test
 
 Os testes verificam os arquivos do checkout local. Faça o commit das alterações
 antes do push e mantenha a árvore limpa para testar a mesma revisão enviada.
-A CI continua verificando a revisão recebida pelo GitHub.
+O GitHub Actions apenas publica na Vercel após um push na `main`, ou por
+execução manual com a opção de publicação marcada. Não executa os testes.
 
 ## Verificações mobile e das funções
 
@@ -84,7 +85,7 @@ dos metadados. Os cenários de interface conferem campos com pelo menos 16px,
 foco sem alteração de escala e ausência de overflow em 320, 390 e 430px.
 O viewport e o controle de gestos evitam zoom acidental na versão web.
 
-A CI tem um job Deno independente; a publicação depende dele e da bateria web.
+A verificação Deno é local e separada da bateria do F5.
 Com Deno 2 instalado, execute `npm run check:edge`. O mapa de dependências e o
 lock ficam junto da função, para manter o mesmo ambiente no deploy Supabase.
 Os testes de autorização da função também rodam em `npm test`.

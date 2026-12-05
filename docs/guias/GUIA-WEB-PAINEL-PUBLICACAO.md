@@ -10,9 +10,9 @@
 
 ## Publicação e validação
 
-- Depois do push para `main`, o GitHub Actions publica automaticamente na Vercel se o job `verificar` passar e a revisão ainda for a mais recente da branch. O workflow também pode ser repetido manualmente em `main` com `publicar` ativado.
-- No ambiente `Production` do GitHub, adicione `VERCEL_TOKEN` em Secrets e os IDs `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID` em Variables. A integração Git direta da Vercel para `main` fica desativada em `vercel.json` para que a publicação passe pelos testes.
-- Em homologação, provoque uma falha de teste e confira que o trabalho de publicação fica bloqueado e que o alias não muda. Depois valide a revisão aprovada. Confira os cabeçalhos do HTML e de um asset versionado.
+- Depois do push para `main`, o GitHub Actions publica automaticamente na Vercel se a revisão ainda for a mais recente da branch. Os testes são executados localmente pelo F5 do VS Code, `publicar.bat` ou `npm run publicar`, antes do push; não são repetidos no GitHub. O workflow também pode ser repetido manualmente em `main` com `publicar` ativado.
+- No ambiente `Production` do GitHub, adicione `VERCEL_TOKEN` em Secrets e os IDs `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID` em Variables. A integração Git direta da Vercel para `main` fica desativada em `vercel.json` para manter a publicação centralizada no workflow.
+- Em homologação, provoque uma falha de teste no fluxo local e confira que ele bloqueia o push. Depois valide a revisão aprovada. Um push manual não executa essa bateria; o workflow de publicação não verifica o resultado dos testes locais. Confira os cabeçalhos do HTML e de um asset versionado.
 - Em Android e iPhone, reabra o app instalado após trocar a versão de homologação. Faça isso com treino ativo, atualização de Nutrição ainda pendente e foto em fila. Verifique retorno, rolagem, teclado e área segura com a barra do navegador expandida e recolhida.
 - Use `treinoFamiliaPerf.relatorio()` antes e depois, em sessão simples, criação de ficha e recuperação offline. Registre chamadas, mediana e p95 para abrir painel, abrir Meus treinos e finalizar. Compare amostras no mesmo dispositivo e condições de rede.
 
