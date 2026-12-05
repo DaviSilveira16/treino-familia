@@ -5,6 +5,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const { falhaNativaEsperada } = require("./falhas-fetch-smoke.cjs");
+const { clicarAposRolagem } = require("./interacoes-smoke.cjs");
 const root = path.join(__dirname, "..");
 const output = path.join(
   root,
@@ -1257,6 +1258,7 @@ function filtered(table, search) {
     await page
       .getByRole("button", { name: /Usar maiores cargas de Agachamento teste/ })
       .click();
+    await page.getByText("Maiores cargas de cada série copiadas para as séries abertas deste treino. Elas podem ter sido realizadas em dias diferentes; confira antes de concluir.", { exact: true }).waitFor();
     await page.waitForFunction(
       () =>
         document.querySelector(
@@ -2174,7 +2176,7 @@ function filtered(table, search) {
     await page
       .getByRole("button", { name: "Abrir comunidade da família" })
       .click();
-    await page.getByText("Ver mais publicações", { exact: true }).click();
+    await clicarAposRolagem(page.getByText("Ver mais publicações", { exact: true }));
     await page.waitForFunction(
       () =>
         !Array.from(document.querySelectorAll("div")).some(
@@ -2639,7 +2641,9 @@ function filtered(table, search) {
     );
     phase = "filtros da evolução física";
     await page.getByRole("button", { name: "Ir para treinos", exact: true }).click();
-    await page.getByText("Evolução física", { exact: true }).filter({ visible: true }).first().click();
+    await page.getByText("Olá, Conta de!", { exact: true }).waitFor();
+    const abrirEvolucao = page.getByText("Evolução física", { exact: true }).filter({ visible: true }).first();
+    await clicarAposRolagem(abrirEvolucao);
     await page.getByText("Peso · 1 medição", { exact: true }).waitFor();
     await page.getByRole("button", { name: "90 dias", exact: true }).click();
     await page.getByText("Peso · 2 medições · Variação: -2 kg", { exact: true }).waitFor();
