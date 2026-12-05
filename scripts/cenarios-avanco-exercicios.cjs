@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
 const path = require("node:path");
+const { clicarAposRolagem } = require("./interacoes-smoke.cjs");
 
 function instalarDiagnostico() {
   if (window.__smokeAvancoDiagnostico) return;
@@ -63,7 +64,7 @@ async function executar({ page, tables, uid, sid, draftKey, output }) {
     await page.getByText("Treino sincronizado.", { exact: true }).waitFor();
   }
   async function concluir(nome, numero) {
-    await botao(`Concluir ${nome}, série ${numero}`).click();
+    await clicarAposRolagem(botao(`Concluir ${nome}, série ${numero}`));
     await aguardarSerie(nome, numero, true);
   }
   const expandir = (nome) => botao(`Expandir ${nome}`);
@@ -123,11 +124,11 @@ async function executar({ page, tables, uid, sid, draftKey, output }) {
   }
 
   async function reabrirDesmarcarEAdicionar(nome, destino) {
-    await expandir(nome).click();
-    await botao(`Desmarcar ${nome}, série 1`).click();
+    await clicarAposRolagem(expandir(nome));
+    await clicarAposRolagem(botao(`Desmarcar ${nome}, série 1`));
     await aguardarSerie(nome, 1, false);
     assert.equal(await recolher(nome).count(), 1);
-    await botao(`Adicionar série em ${nome}`).click();
+    await clicarAposRolagem(botao(`Adicionar série em ${nome}`));
     await concluir(nome, 1);
     assert.equal(await recolher(nome).count(), 1, "Uma nova série pendente mantém o cartão aberto");
     await concluir(nome, 3);
@@ -136,7 +137,7 @@ async function executar({ page, tables, uid, sid, draftKey, output }) {
   }
 
   const sessoesAntes = tables.workout_sessions.length;
-  await page.getByRole("button", { name: /Continuar treino: Plano teste|^Continuar Plano teste$/ }).first().click();
+  await clicarAposRolagem(page.getByRole("button", { name: /Continuar treino: Plano teste|^Continuar Plano teste$/ }).first());
   await recolher(nomes[0]).waitFor();
   await concluirDuas(nomes[0], recolher(nomes[1]));
   await reabrirDesmarcarEAdicionar(nomes[0], recolher(nomes[1]));
@@ -154,14 +155,14 @@ async function executar({ page, tables, uid, sid, draftKey, output }) {
   await page.reload();
   treinoAtivo = false;
   await page.getByText("Olá, Conta de!", { exact: true }).waitFor();
-  await page.getByText("Frequência", { exact: true }).click();
+  await clicarAposRolagem(page.getByText("Frequência", { exact: true }));
   await page.getByText("Registrar cardio", { exact: true }).waitFor();
   // A past month without fixture sessions keeps the manual entry independent
   // from the active session and yesterday's completed workout.
-  await page.getByText("‹", { exact: true }).click();
-  await page.getByText("‹", { exact: true }).click();
-  await page.getByText("15", { exact: true }).click();
-  await page.getByText("Plano teste", { exact: true }).filter({ visible: true }).first().click();
+  await clicarAposRolagem(page.getByText("‹", { exact: true }));
+  await clicarAposRolagem(page.getByText("‹", { exact: true }));
+  await clicarAposRolagem(page.getByText("15", { exact: true }));
+  await clicarAposRolagem(page.getByText("Plano teste", { exact: true }).filter({ visible: true }).first());
   await recolher(nomes[0]).waitFor();
   assert.equal(await expandir(nomes[0]).count(), 0, "Um novo formulário começa com os exercícios abertos");
   const registrosAntes = {
@@ -176,13 +177,13 @@ async function executar({ page, tables, uid, sid, draftKey, output }) {
   // Completing manually collapsed cards does not resize those cards. The
   // mark-all action must still measure and reveal the summary after commit.
   for (const nome of nomes.slice(1)) {
-    await expandir(nome).click();
-    await botao(`Desmarcar ${nome}, série 2`).click();
+    await clicarAposRolagem(expandir(nome));
+    await clicarAposRolagem(botao(`Desmarcar ${nome}, série 2`));
     assert.equal(await recolher(nome).count(), 1);
-    await recolher(nome).click();
+    await clicarAposRolagem(recolher(nome));
     assert.equal(await expandir(nome).count(), 1);
   }
-  await botao("Marcar todas as séries deste registro").click();
+  await clicarAposRolagem(botao("Marcar todas as séries deste registro"));
   for (const nome of nomes) await expandir(nome).waitFor();
   await conferirDestino(resumo);
   assert.equal(tables.workout_sessions.length, sessoesAntes);
