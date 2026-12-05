@@ -749,13 +749,13 @@ export function novoIdSerie(): string {
 /** Combina servidor + rascunho. Operações locais pendentes prevalecem até confirmação. */
 export function mesclarSeries<T extends SerieRascunho>(
   padrao: T[],
-  remotas: Array<{
+  remotas: {
     id: string;
     exercise_id: string | null;
     set_number: number;
     reps: number;
     weight_kg: number;
-  }>,
+  }[],
   local?: TreinoRascunho | null,
 ): T[] {
   const doServidor = new Map(

@@ -77,6 +77,18 @@ function ambiente(storage = armazenamento(), contexto = {}) {
 }
 
 (async () => {
+  // Leituras continuam consultando o disco, mas sincronizar sem mudanças não o regrava.
+  const disco = armazenamento();
+  let gravacoes = 0;
+  const setItem = disco.default.setItem;
+  disco.default.setItem = async (...args) => { gravacoes++; return setItem(...args); };
+  const semMudancas = ambiente(disco);
+  await semMudancas.repo.sincronizarNutricao("u1");
+  const gravacoesIniciais = gravacoes;
+  await semMudancas.repo.sincronizarNutricao("u1");
+  assert.equal(gravacoes, gravacoesIniciais, "Uma sincronização sem alterações não regrava o banco");
+  await semMudancas.repo.salvarDiaNutricao(dia());
+  assert.ok(gravacoes > gravacoesIniciais, "Alterações reais continuam persistidas antes do envio");
   // A tentativa pertence à operação realmente selecionada, inclusive quando
   // autenticação/rede falham; consultas, offline e conflitos não mudam a data.
   let agora = "2026-11-23T12:00:00.000Z";

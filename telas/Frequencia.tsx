@@ -347,7 +347,7 @@ export default function Frequencia({
       if (consulta === consultaAtivaRef.current && !controlador.signal.aborted)
         setCarregando(false);
     }
-  }, [chaveMes]);
+  }, [chaveMes, mesAtual]);
   useFocusEffect(
     useCallback(() => {
       let esperaAtualizacao: ReturnType<typeof setTimeout> | undefined;
@@ -465,14 +465,8 @@ export default function Frequencia({
         })
       : null;
   const diasTreinados = indicePorDia.diasTreinados;
-  const frequenciaMensal = useMemo(() => {
-    const prefixo = `${ano}-${String(mes + 1).padStart(2, "0")}-`;
-    let quantidade = 0;
-    for (const dia of diasTreinados) {
-      if (dia.startsWith(prefixo)) quantidade++;
-    }
-    return quantidade;
-  }, [diasTreinados, ano, mes]);
+  const prefixoMes = `${ano}-${String(mes + 1).padStart(2, "0")}-`;
+  const frequenciaMensal = [...diasTreinados].filter((dia) => dia.startsWith(prefixoMes)).length;
   function mudarMes(direcao: number) {
     const novoMes = new Date(ano, mes + direcao, 1);
     setMesAtual(novoMes);
@@ -491,7 +485,7 @@ export default function Frequencia({
         : "Séries realizadas, duração, intensidade e estimativa calórica foram salvas no histórico.",
     );
   }
-  function selecionarCardio(modelo: CardioModelo) {
+  const selecionarCardio = useCallback((modelo: CardioModelo) => {
     const categoria = categoriaDoCardio(modelo.tipo);
     setCardioSelecionado(modelo.id);
     setDuracaoCardio(
@@ -506,7 +500,7 @@ export default function Frequencia({
     setIntensidadeCardio(null);
     setInclinacaoCardio(categoria === "esteira" ? "0" : "");
     setAndaresSubidos("");
-  }
+  }, []);
 
   const cardioInicialAplicado = useRef<string | undefined>(undefined);
   useEffect(() => {
@@ -514,12 +508,13 @@ export default function Frequencia({
       return;
     const modelo = modelosCardio.find((item) => item.id === cardioInicialId);
     if (!modelo) return;
-    cardioInicialAplicado.current = cardioInicialId;
-    selecionarCardio(modelo);
-    setMensagemStatus(
-      `Cardio selecionado: ${modelo.nome}. Confira os dados e confirme o registro abaixo.`,
-    );
-  }, [cardioInicialId, modelosCardio]);
+    const espera = setTimeout(() => {
+      cardioInicialAplicado.current = cardioInicialId;
+      selecionarCardio(modelo);
+      setMensagemStatus(`Cardio selecionado: ${modelo.nome}. Confira os dados e confirme o registro abaixo.`);
+    }, 0);
+    return () => clearTimeout(espera);
+  }, [cardioInicialId, modelosCardio, selecionarCardio]);
 
   async function registrarCardio() {
     if (!usuarioId || !cardioSelecionado || !dataSelecionada) {

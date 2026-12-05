@@ -28,6 +28,8 @@ const tabelas: Record<Tipo, string> = {
   preferences: "nutrition_preferences", food: "nutrition_foods",
 };
 const filas = new Map<string, Promise<unknown>>();
+// Snapshot limitado à operação serializada. Não mantém dados de contas em cache.
+const textosLidos = new Map<string, string | null>();
 const sincronizacoes = new Map<string, Promise<{ pendencias: number; erro: string | null }>>();
 const migracao = "Nutrição salva neste aparelho. Aplique a migração 202610280001_nutricao.sql no Supabase para habilitar o envio.";
 
@@ -48,12 +50,16 @@ function preferenciasVazias(): PreferenciasNutricao {
 }
 function copiar<T>(valor: T): T { return JSON.parse(JSON.stringify(valor)) as T; }
 function serializar<T>(usuarioId: string, tarefa: () => Promise<T>): Promise<T> {
-  const proxima = (filas.get(usuarioId) ?? Promise.resolve()).catch(() => {}).then(tarefa);
+  const proxima = (filas.get(usuarioId) ?? Promise.resolve()).catch(() => {}).then(async () => {
+    try { return await tarefa(); }
+    finally { textosLidos.delete(usuarioId); }
+  });
   filas.set(usuarioId, proxima.catch(() => {}));
   return proxima;
 }
 async function ler(usuarioId: string): Promise<BancoLocal> {
   const texto = await medir("nutricao.armazenamento.ler", () => AsyncStorage.getItem(chave(usuarioId)));
+  textosLidos.set(usuarioId, texto);
   if (!texto) return vazio(usuarioId);
   const banco = await medir("nutricao.armazenamento.interpretar", () =>
     Promise.resolve(JSON.parse(texto) as BancoLocal),
@@ -63,9 +69,12 @@ async function ler(usuarioId: string): Promise<BancoLocal> {
   return { ...banco, alimentos: banco.alimentos ?? {}, copias: banco.copias ?? [], sincronizadoAte: banco.sincronizadoAte ?? {} };
 }
 async function gravar(banco: BancoLocal) {
+  const texto = await medir("nutricao.armazenamento.serializar", () => Promise.resolve(JSON.stringify(banco)));
+  if (textosLidos.get(banco.usuarioId) === texto) return;
   await medir("nutricao.armazenamento.gravar", () =>
-    AsyncStorage.setItem(chave(banco.usuarioId), JSON.stringify(banco)),
+    AsyncStorage.setItem(chave(banco.usuarioId), texto),
   );
+  textosLidos.set(banco.usuarioId, texto);
 }
 function idRecurso(tipo: Tipo, documento: Documento, usuarioId: string): string {
   if (tipo === "preferences") return "preferences";

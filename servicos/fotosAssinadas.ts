@@ -26,7 +26,7 @@ supabase.auth.onAuthStateChange((evento, sessao) => {
  */
 export async function obterFotosAssinadas(
   bucket: "exercise-photos" | "community-photos",
-  caminhos: Array<string | null | undefined>,
+  caminhos: (string | null | undefined)[],
   validadeSegundos: number,
   usuarioId: string,
 ): Promise<Map<string, string>> {
@@ -44,7 +44,7 @@ export async function obterFotosAssinadas(
 
 async function assinarFotos(
   bucket: "exercise-photos" | "community-photos",
-  caminhos: Array<string | null | undefined>,
+  caminhos: (string | null | undefined)[],
   validadeSegundos: number,
   usuarioId: string,
 ): Promise<Map<string, string>> {

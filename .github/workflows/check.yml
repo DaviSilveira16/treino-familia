@@ -12,6 +12,19 @@ on:
 permissions:
   contents: read
 jobs:
+  funcoes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Verificar tipos da exclusão de conta
+        working-directory: supabase/functions
+        run: deno task check
+      - name: Verificar código da exclusão de conta
+        working-directory: supabase/functions
+        run: deno task lint
   verificar:
     runs-on: ubuntu-latest
     env:
@@ -28,7 +41,7 @@ jobs:
       - name: Verificar antes de publicar
         run: npm run check:ci
   publicar:
-    needs: verificar
+    needs: [verificar, funcoes]
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' ||

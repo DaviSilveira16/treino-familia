@@ -18,7 +18,7 @@ const estiloRolagemWeb =
     ? ({
         flex: 1,
         minHeight: 0,
-        touchAction: "pan-y pinch-zoom",
+        touchAction: "pan-y",
         WebkitOverflowScrolling: "touch",
       } as any)
     : { flex: 1, minHeight: 0 };

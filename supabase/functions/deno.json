@@ -1,0 +1,6 @@
+{
+  "tasks": {
+    "check": "deno check --config excluir-conta/deno.json excluir-conta/index.ts",
+    "lint": "deno lint --config excluir-conta/deno.json excluir-conta"
+  }
+}

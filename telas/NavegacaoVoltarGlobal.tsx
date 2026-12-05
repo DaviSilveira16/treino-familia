@@ -1,4 +1,4 @@
-import React, { ReactNode, useEffect, useRef } from "react";
+import React, { ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Animated,
   BackHandler,
@@ -24,10 +24,12 @@ export default function NavegacaoVoltarGlobal({
   const voltarRef = useRef(onVoltar);
   const ativoRef = useRef(ativo);
   const fechandoRef = useRef(false);
-  const deslocamento = useRef(new Animated.Value(0)).current;
+  const [deslocamento] = useState(() => new Animated.Value(0));
 
-  voltarRef.current = onVoltar;
-  ativoRef.current = ativo;
+  useLayoutEffect(() => {
+    voltarRef.current = onVoltar;
+    ativoRef.current = ativo;
+  }, [onVoltar, ativo]);
 
   const animarParaOrigem = () => {
     fechandoRef.current = false;
@@ -61,7 +63,9 @@ export default function NavegacaoVoltarGlobal({
     });
   };
 
-  const gestoDeVoltar = useRef(
+  // PanResponder apenas registra os callbacks; refs são lidos durante o gesto.
+  // eslint-disable-next-line react-hooks/refs
+  const [gestoDeVoltar] = useState(() =>
     PanResponder.create({
       onStartShouldSetPanResponder: () => false,
       onMoveShouldSetPanResponderCapture: (_, movimento) =>
@@ -99,7 +103,7 @@ export default function NavegacaoVoltarGlobal({
       },
       onPanResponderTerminate: animarParaOrigem,
     }),
-  ).current;
+  );
 
   useEffect(() => {
     if (

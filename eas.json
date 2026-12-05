@@ -1,0 +1,14 @@
+{
+  "build": {
+    "e2e-test": {
+      "environment": "preview",
+      "withoutCredentials": true,
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://native-test.invalid",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_native_test_placeholder"
+      },
+      "ios": { "simulator": true },
+      "android": { "buildType": "apk" }
+    }
+  }
+}

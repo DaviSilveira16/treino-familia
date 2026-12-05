@@ -29,7 +29,7 @@ const Deno = {
   serve: (fn) => { handler = fn; },
 };
 carregar("supabase/functions/excluir-conta/index.ts", {
-  "npm:@supabase/supabase-js@2.118.0": { createClient: criarCliente },
+  "@supabase/supabase-js": { createClient: criarCliente },
 }, { Deno, Request, Response });
 
 const invocar = (body, bearer = "sessao-teste") => handler(new Request("https://example.invalid", {

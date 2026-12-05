@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   ActivityIndicator,
   Image,
@@ -25,13 +25,14 @@ import Sincronizacao from "../componentes/Sincronizacao";
 import Acompanhamento from "../componentes/Acompanhamento";
 import ExcluirConta from "../componentes/ExcluirConta";
 import { baixarCsv, montarCsv } from "../servicos/exportarCsv";
+import { enviarFotoPerfil } from "../servicos/fotoPerfil";
 
 const estiloRolagemWeb =
   Platform.OS === "web"
     ? ({
         flex: 1,
         minHeight: 0,
-        touchAction: "pan-y pinch-zoom",
+        touchAction: "pan-y",
         WebkitOverflowScrolling: "touch",
       } as any)
     : { flex: 1, minHeight: 0 };
@@ -920,73 +921,18 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
     }
   }
 
+  const fotoEmEnvioRef = useRef(false);
   async function escolherFoto() {
-    const permissao = await ImagePicker.requestMediaLibraryPermissionsAsync();
-
-    if (!permissao.granted) {
-      Alert.alert(
-        "Permissão necessária",
-        "Permita o acesso à galeria para escolher sua foto de perfil.",
-      );
-      return;
-    }
-
-    const resultado = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ["images"],
-      allowsEditing: false,
-      aspect: [1, 1],
-      quality: 1,
-    });
-
-    if (resultado.canceled || !resultado.assets[0]) {
-      return;
-    }
-
-    const imagem = resultado.assets[0];
+    if (fotoEmEnvioRef.current) return;
+    fotoEmEnvioRef.current = true;
     setEnviandoFoto(true);
-
     try {
-      const resposta = await fetch(imagem.uri);
-      const arquivo = await resposta.blob();
-
-      const extensaoEncontrada = imagem.uri.match(/\.(jpg|jpeg|png|webp)$/i);
-      const extensao = extensaoEncontrada
-        ? extensaoEncontrada[1].toLowerCase()
-        : "jpg";
-
-      const tipoArquivo =
-        imagem.mimeType ||
-        (extensao === "png"
-          ? "image/png"
-          : extensao === "webp"
-            ? "image/webp"
-            : "image/jpeg");
-
-      const caminho = `${usuario.id}/avatar.${extensao}`;
-
-      const { error: erroUpload } = await supabase.storage
-        .from("avatars")
-        .upload(caminho, arquivo, {
-          upsert: true,
-          contentType: tipoArquivo,
-        });
-
-      if (erroUpload) {
-        throw erroUpload;
-      }
-
-      const { data } = supabase.storage.from("avatars").getPublicUrl(caminho);
-
-      const urlFoto = `${data.publicUrl}?v=${Date.now()}`;
-
-      const { error: erroPerfil } = await supabase.auth.updateUser({
-        data: await metadadosComPerfil({ foto_url: urlFoto }),
+      const resultado = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"], allowsEditing: true, aspect: [1, 1],
+        quality: 0.75, base64: Platform.OS !== "web",
       });
-
-      if (erroPerfil) {
-        throw erroPerfil;
-      }
-
+      if (resultado.canceled || !resultado.assets[0]) return;
+      const urlFoto = await enviarFotoPerfil(usuario.id, resultado.assets[0], metadadosComPerfil);
       setFotoUrl(urlFoto);
       Alert.alert("Sucesso", "Sua foto de perfil foi atualizada.");
     } catch (erro) {
@@ -997,6 +943,7 @@ export default function Perfil({ usuario, onVoltar, onTemaAlterado }: Props) {
 
       Alert.alert("Erro ao atualizar foto", mensagem);
     } finally {
+      fotoEmEnvioRef.current = false;
       setEnviandoFoto(false);
     }
   }

@@ -1,0 +1,5 @@
+{
+  "compilerOptions": { "strict": true },
+  "nodeModulesDir": "none",
+  "imports": { "@supabase/supabase-js": "npm:@supabase/supabase-js@2.118.0" }
+}

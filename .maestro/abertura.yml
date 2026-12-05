@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Treino Família"
+- assertVisible: "Entrar"
+- tapOn: "seuemail@exemplo.com"
+- inputText: "teste@example.invalid"
+- hideKeyboard
+- assertVisible: "Entrar"
+- takeScreenshot: "abertura-teclado"
+- stopApp
+- launchApp
+- assertVisible: "Entrar"

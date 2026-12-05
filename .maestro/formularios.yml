@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- tapOn: "Criar uma conta"
+- assertVisible: "Criar conta"
+- tapOn: "Seu nome"
+- inputText: "Pessoa de teste"
+- hideKeyboard
+- takeScreenshot: "cadastro"
+- tapOn: "Fazer login"
+- tapOn: "Esqueci minha senha"
+- assertVisible: "Recuperar senha"
+- takeScreenshot: "recuperar-senha"

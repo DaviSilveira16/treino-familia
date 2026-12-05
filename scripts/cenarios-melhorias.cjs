@@ -12,7 +12,7 @@ function interagir(p){
   return e;
 }
 async function executar({page,output,uid}){
-  assert.ok(!/user-scalable=no|maximum-scale=1/.test(await page.locator('meta[name="viewport"]').getAttribute('content')));
+  assert.match(await page.locator('meta[name="viewport"]').getAttribute('content'), /maximum-scale=1/);
   await page.getByRole('button',{name:'Abrir perfil',exact:true}).click();
   await page.getByRole('button',{name:'Copiar diagnóstico',exact:true}).click();
   const diag=page.getByRole('textbox',{name:'Texto do diagnóstico'});await diag.waitFor();
@@ -28,6 +28,14 @@ async function executar({page,output,uid}){
   await page.getByText('Resultado',{exact:true}).waitFor();
   for(const width of [320,390,430]){
     await page.setViewportSize({width,height:844});
+    const campos = page.locator('input:visible,textarea:visible');
+    for (let i=0;i<await campos.count();i++) assert.ok(await campos.nth(i).evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=16));
+    if(await campos.count()) {
+      const escala = await page.evaluate(()=>window.visualViewport?.scale ?? 1);
+      await campos.first().focus();
+      assert.equal(await page.evaluate(()=>window.visualViewport?.scale ?? 1),escala);
+      await campos.first().blur();
+    }
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert.equal(overflow,false);
     await page.getByText('Restaurar backup',{exact:true}).scrollIntoViewIfNeeded();
     await page.screenshot({path:path.join(output,`melhorias-perfil-${width}.png`)});

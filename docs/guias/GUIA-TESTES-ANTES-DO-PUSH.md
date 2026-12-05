@@ -72,7 +72,70 @@ Os testes verificam os arquivos do checkout local. Faça o commit das alteraçõ
 antes do push e mantenha a árvore limpa para testar a mesma revisão enviada.
 A CI continua verificando a revisão recebida pelo GitHub.
 
+## Verificações mobile e das funções
+
+O lint agora exige zero avisos e inclui `app.config.ts`. As exceções locais de
+`PanResponder.create` documentam callbacks que só leem refs durante o gesto.
+As refs de treino e navegação são atualizadas após o commit da interface.
+
+O fluxo de avatar usa o mesmo preparo de bytes, MIME e limites das fotos de
+exercícios. Testes cobrem troca de conta durante o preparo e antes da alteração
+dos metadados. Os cenários de interface conferem campos com pelo menos 16px,
+foco sem alteração de escala e ausência de overflow em 320, 390 e 430px.
+O viewport e o controle de gestos evitam zoom acidental na versão web.
+
+A CI tem um job Deno independente; a publicação depende dele e da bateria web.
+Com Deno 2 instalado, execute `npm run check:edge`. O mapa de dependências e o
+lock ficam junto da função, para manter o mesmo ambiente no deploy Supabase.
+Os testes de autorização da função também rodam em `npm test`.
+
+### Android e iOS na nuvem — configuração preparada
+
+Os workflows `.eas/workflows/e2e-test-android.yml` e `e2e-test-ios.yml` são
+manuais, sem gatilho automático. Usam builds de teste sem credenciais de lojas,
+backend fictício e Maestro. Os dois fluxos cobrem abertura, teclado, reinício,
+cadastro e recuperação de senha sem enviar credenciais ou criar contas.
+
+A vinculação foi deixada pendente por escolha do responsável pelo projeto.
+Após definir o projeto Expo e os identificadores:
+
+1. Entre no EAS com `npx eas-cli@latest login` e vincule o projeto. Com configuração
+   dinâmica, preserve o `extra.eas.projectId` no `app.json` ou `app.config.ts`.
+2. Defina `NATIVE_TEST_APP_ID` como variável de texto no ambiente `preview` do
+   EAS. Use o identificador Android/iOS aprovado para os builds de teste. O mesmo
+   valor é aplicado pelo `app.config.ts` somente no perfil `e2e-test` e enviado
+   ao Maestro como `APP_ID`.
+3. Execute `npx eas-cli@latest workflow:run .eas/workflows/e2e-test-android.yml`
+   e o comando equivalente para `e2e-test-ios.yml`.
+4. Consulte resultados e capturas no EAS. Após disponibilizar um backend de
+   homologação, amplie os fluxos autenticados para galeria, câmera, botão Voltar,
+   suspensão e retomada do treino. Esses comportamentos não são comprovados
+   pelos fluxos de abertura e formulários.
+
+### Medição da nutrição
+
+Execute `npm run benchmark:nutricao` para medir parse e serialização de 30, 365 e
+1.095 dias fictícios. O armazenamento é simulado em memória: os tempos medem CPU
+neste computador, não o disco ou a memória de um celular.
+
+O repositório evita gravações de conteúdo idêntico. O snapshot usado na comparação
+existe somente durante a operação serializada e é descartado ao terminar,
+inclusive em falhas. Leituras continuam consultando o disco para observar outras
+abas. Filas, recibos, conflitos e o formato já instalado permanecem compatíveis.
+O benchmark não deve ser interpretado como limite de latência em aparelhos reais;
+históricos longos ainda precisam de perfilamento mobile antes de uma migração
+para armazenamento particionado.
+
 ## Validação da automação
+
+Em 05/12/2026, após as melhorias mobile, `npm run check:ci` passou nas 17 etapas:
+TypeScript, lint sem erros nem avisos, 37 arquivos de testes, SQL, build web,
+interface Chromium/WebKit e abertura/atualização offline. Os cenários de
+responsividade incluíram fonte dos campos, foco sem zoom e larguras de 320,
+390 e 430px. O Deno também aprovou os tipos e o lint da função de exclusão.
+Os workflows nativos foram preparados, mas não executados no EAS.
+A exportação local de bundles Hermes para Android e iOS também passou; ela
+verifica o empacotamento, sem substituir testes em emuladores ou aparelhos.
 
 Os testes do fluxo de commit/push cobrem validação da mensagem, edição antes do
 envio, cancelamento, commits locais pendentes e preservação após falhas.

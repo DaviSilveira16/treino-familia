@@ -1,6 +1,7 @@
 import React, {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -107,7 +108,6 @@ export default function EvolucaoTreinos({
     Record<string, { x: number; width: number }>
   >({});
   const selecionadoRef = useRef(exercicioSelecionado);
-  selecionadoRef.current = exercicioSelecionado;
 
   const ultimaConsultaRef = useRef(0);
   const ultimaRevisaoRef = useRef(-1);
@@ -221,19 +221,11 @@ export default function EvolucaoTreinos({
       ),
     [nomes, pontosPorExercicio, buscaExercicio],
   );
-  nomesRef.current = nomesVisiveis;
-  selecionadoRef.current = exercicioSelecionado;
+  useLayoutEffect(() => { nomesRef.current = nomesVisiveis; }, [nomesVisiveis]);
 
-  useEffect(() => {
-    if (
-      nomesVisiveis.length > 0 &&
-      !nomesVisiveis.includes(exercicioSelecionado)
-    ) {
-      setExercicioSelecionado(nomesVisiveis[0]);
-    }
-  }, [nomesVisiveis, exercicioSelecionado]);
-
-  const indiceSelecionado = nomesVisiveis.indexOf(exercicioSelecionado);
+  const selecaoVisivel = nomesVisiveis.includes(exercicioSelecionado) ? exercicioSelecionado : (nomesVisiveis[0] ?? "");
+  useLayoutEffect(() => { selecionadoRef.current = selecaoVisivel; }, [selecaoVisivel]);
+  const indiceSelecionado = nomesVisiveis.indexOf(selecaoVisivel);
   const rolarParaExercicioSelecionado = useCallback(
     (chave: string) => {
       const posicao = posicoesExerciciosRef.current[chave];
@@ -246,10 +238,10 @@ export default function EvolucaoTreinos({
   );
 
   useEffect(() => {
-    if (!exercicioSelecionado) return;
-    rolarParaExercicioSelecionado(exercicioSelecionado);
+    if (!selecaoVisivel) return;
+    rolarParaExercicioSelecionado(selecaoVisivel);
   }, [
-    exercicioSelecionado,
+    selecaoVisivel,
     larguraSeletor,
     nomesVisiveis,
     rolarParaExercicioSelecionado,
@@ -269,6 +261,8 @@ export default function EvolucaoTreinos({
   }, [indiceSelecionado, nomesVisiveis]);
   const gestoExercicios = useMemo(
     () =>
+      // PanResponder apenas registra os callbacks; refs são lidos durante o gesto.
+      // eslint-disable-next-line react-hooks/refs
       PanResponder.create({
         onStartShouldSetPanResponder: () => false,
         onMoveShouldSetPanResponder: (_evento, gesto) =>
@@ -291,8 +285,8 @@ export default function EvolucaoTreinos({
     [],
   );
   const pontos = useMemo(
-    () => pontosPorExercicio[exercicioSelecionado]?.pontos ?? [],
-    [pontosPorExercicio, exercicioSelecionado],
+    () => pontosPorExercicio[selecaoVisivel]?.pontos ?? [],
+    [pontosPorExercicio, selecaoVisivel],
   );
   // Os gráficos não precisam recalcular máximos e sugestões a cada letra digitada na busca.
   const { sugestoes, maiorCarga, maiorVolume, maiorRepeticoes } =
@@ -311,7 +305,7 @@ export default function EvolucaoTreinos({
       }
       return {
         sugestoes: gerarSugestoes(
-          pontosPorExercicio[exercicioSelecionado]?.nome ?? "exercício",
+          pontosPorExercicio[selecaoVisivel]?.nome ?? "exercício",
           pontos,
           esforcoRecente,
         ),
@@ -319,14 +313,14 @@ export default function EvolucaoTreinos({
         maiorVolume: volume,
         maiorRepeticoes: repeticoes,
       };
-    }, [pontos, pontosPorExercicio, exercicioSelecionado, notasPorSessao]);
+    }, [pontos, pontosPorExercicio, selecaoVisivel, notasPorSessao]);
   const recordesExercicio = useMemo(
     () =>
       (analise?.recordes ?? [])
-        .filter((item) => item.chave === exercicioSelecionado)
+        .filter((item) => item.chave === selecaoVisivel)
         .slice(-8)
         .reverse(),
-    [analise, exercicioSelecionado],
+    [analise, selecaoVisivel],
   );
   const recordesRecentes = useMemo(
     () => (analise?.recordes ?? []).slice(-5).reverse(),
@@ -523,11 +517,11 @@ export default function EvolucaoTreinos({
                   }}
                   accessibilityRole="button"
                   accessibilityState={{
-                    selected: exercicioSelecionado === chave,
+                    selected: selecaoVisivel === chave,
                   }}
                   style={[
                     estilos.botaoExercicio,
-                    exercicioSelecionado === chave && {
+                    selecaoVisivel === chave && {
                       borderColor: corTema,
                       backgroundColor: `${corTema}20`,
                       borderWidth: 2,
@@ -537,7 +531,7 @@ export default function EvolucaoTreinos({
                   <Text
                     style={[
                       estilos.textoExercicio,
-                      exercicioSelecionado === chave && { color: corTema },
+                      selecaoVisivel === chave && { color: corTema },
                     ]}
                   >
                     {pontosPorExercicio[chave].nome}
@@ -555,7 +549,7 @@ export default function EvolucaoTreinos({
               {...gestoExercicios.panHandlers}
             >
               <Text style={[estilos.nomeExercicioAtual, { color: corTema }]}>
-                {pontosPorExercicio[exercicioSelecionado]?.nome ??
+                {pontosPorExercicio[selecaoVisivel]?.nome ??
                   "Selecione um exercício"}
               </Text>
               <Text style={estilos.dicaDeslize}>

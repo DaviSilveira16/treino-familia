@@ -1,10 +1,13 @@
 import React, {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
+import { useAvancoExercicio } from "../servicos/useAvancoExercicio";
+import { usePersistenciaTreino } from "../servicos/usePersistenciaTreino";
 import { useIsFocused } from "@react-navigation/native";
 
 import {
@@ -21,6 +24,7 @@ import {
 import { Alert } from "../servicos/alerta";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { supabase } from "../supabase";
+import { ResumoTreinoAtivo } from "../componentes/ResumoTreinoAtivo";
 import OrientacoesTreinador from "../componentes/OrientacoesTreinador";
 import {
   apagarRascunho,
@@ -54,7 +58,6 @@ import {
 } from "../servicos/caloriasTreino";
 
 import {
-  CronometroTreino,
   PainelDescanso,
   OPCOES_DESCANSO,
 } from "../componentes/ContadoresTreino";
@@ -203,7 +206,7 @@ export default function TreinoAtivo({
   >([]);
   const [mostrarCopias, setMostrarCopias] = useState(false);
   const [bloqueioSessao, setBloqueioSessao] = useState(false);
-  const [online, setOnline] = useState(true);
+  const [online, setOnline] = useState(() => Platform.OS !== "web" || typeof navigator === "undefined" || navigator.onLine !== false);
   const [editorId, setEditorId] = useState<string | null>(null);
   const [revisaoFim, setRevisaoFim] = useState<string | null>(null);
   const [duracaoFinal, setDuracaoFinal] = useState("");
@@ -254,89 +257,20 @@ export default function TreinoAtivo({
   const bloqueioRef = useRef(false);
   const salvandoRef = useRef(false);
   const chaveSalvandoRef = useRef<string | null>(null);
-  const rolagemRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const conteudoRef = useRef<React.ComponentRef<typeof View>>(null);
-  const cartoesExerciciosRef = useRef(new Map<string, React.ComponentRef<typeof View>>());
-  const avancoPendenteRef = useRef<{
-    exercicioId: string;
-    destino: string;
-    sessaoId: string;
-    layoutConfirmado: boolean;
-    ultimoY: number | null;
-  } | null>(null);
-  const quadroAvancoRef = useRef<number | null>(null);
-  const emFocoRef = useRef(estaEmFoco);
-  useEffect(() => {
-    emFocoRef.current = estaEmFoco;
-  }, [estaEmFoco]);
-  descansoRef.current = descanso;
-  finalizacaoRef.current = finalizacao;
-  bloqueioRef.current = bloqueioSessao;
-  salvandoRef.current = salvando;
-  chaveSalvandoRef.current = chaveEmSalvamento;
-  seriesRef.current = series;
-  sessaoRef.current = sessao;
-  exerciciosRef.current = exercicios;
-  usuarioRef.current = usuarioId;
-  intensidadeRef.current = intensidade;
-  esforcoRef.current = esforco;
-
-  const cancelarAvancoExercicio = useCallback(() => {
-    avancoPendenteRef.current = null;
-    if (quadroAvancoRef.current !== null) cancelAnimationFrame(quadroAvancoRef.current);
-    quadroAvancoRef.current = null;
-  }, []);
-
-  const agendarAvancoExercicio = useCallback(() => {
-    if (!avancoPendenteRef.current || quadroAvancoRef.current !== null) return;
-    quadroAvancoRef.current = requestAnimationFrame(() => {
-      quadroAvancoRef.current = null;
-      const pendente = avancoPendenteRef.current;
-      if (!pendente) return;
-      if (!emFocoRef.current || sessaoRef.current?.id !== pendente.sessaoId ||
-          finalizacaoRef.current || bloqueioRef.current) {
-        avancoPendenteRef.current = null;
-        return;
-      }
-      const destino = cartoesExerciciosRef.current.get(pendente.destino);
-      const conteudo = conteudoRef.current;
-      if (!pendente.layoutConfirmado || !destino || !conteudo) return;
-      // Na web, mover um cartão sem redimensioná-lo não dispara onLayout.
-      // Medimos novamente após o recolhimento, em relação ao conteúdo rolável.
-      destino.measureLayout(conteudo, (_x, y) => {
-        if (avancoPendenteRef.current !== pendente || !emFocoRef.current ||
-            sessaoRef.current?.id !== pendente.sessaoId || finalizacaoRef.current || bloqueioRef.current ||
-            !Number.isFinite(y) || !rolagemRef.current) return;
-        const posicao = Math.max(0, y - 12);
-        if (pendente.ultimoY !== null && Math.abs(pendente.ultimoY - posicao) < 1) return;
-        const primeiroAvanco = pendente.ultimoY === null;
-        pendente.ultimoY = posicao;
-        // A sincronização pode remover avisos acima do destino durante a animação.
-        // A correção imediata cancela a animação antiga e mantém o próximo título à vista.
-        rolagemRef.current.scrollTo({ y: posicao, animated: primeiroAvanco && Platform.OS !== "web" });
-      });
-    });
-  }, []);
-
-  const confirmarLayoutAvanco = useCallback(() => {
-    if (avancoPendenteRef.current) avancoPendenteRef.current.layoutConfirmado = true;
-    agendarAvancoExercicio();
-  }, [agendarAvancoExercicio]);
-
-  const aoRedimensionarExercicio = useCallback((id: string) => {
-    if (avancoPendenteRef.current?.exercicioId === id) confirmarLayoutAvanco();
-  }, [confirmarLayoutAvanco]);
-
-  const aoConcluirExercicio = useCallback((id: string) => {
-    if (avancoPendenteRef.current?.exercicioId === id) agendarAvancoExercicio();
-  }, [agendarAvancoExercicio]);
-
-  useEffect(() => {
-    agendarAvancoExercicio();
-  }, [sincronizando, agendarAvancoExercicio]);
-
-  useEffect(() => cancelarAvancoExercicio,
-    [estaEmFoco, sessao?.id, cancelarAvancoExercicio]);
+  useLayoutEffect(() => {
+    descansoRef.current = descanso;
+    finalizacaoRef.current = finalizacao;
+    bloqueioRef.current = bloqueioSessao;
+    salvandoRef.current = salvando;
+    chaveSalvandoRef.current = chaveEmSalvamento;
+    seriesRef.current = series;
+    sessaoRef.current = sessao;
+    exerciciosRef.current = exercicios;
+    usuarioRef.current = usuarioId;
+    intensidadeRef.current = intensidade;
+    esforcoRef.current = esforco;
+  }, [descanso, finalizacao, bloqueioSessao, salvando, chaveEmSalvamento, series, sessao, exercicios, usuarioId, intensidade, esforco]);
+  const { rolagemRef, conteudoRef, cartoesExerciciosRef, avancoPendenteRef, cancelarAvancoExercicio, confirmarLayoutAvanco, aoRedimensionarExercicio, aoConcluirExercicio } = useAvancoExercicio({ estaEmFoco, sessaoId: sessao?.id, sincronizando, sessaoRef, finalizacaoRef, bloqueioRef });
 
   const retirarSessaoDaTela = useCallback((sessaoId: string) => {
     if (sessaoRef.current?.id !== sessaoId) return;
@@ -362,7 +296,7 @@ export default function TreinoAtivo({
       "Treino concluído no servidor. Detalhes pendentes continuam protegidos no aparelho.",
     );
     setEncerramentoConfirmado(sessaoId);
-  }, []);
+  }, [setSessao, setFinalizacao, setEditorId, setRevisaoFim, setMostrarCopias, setMensagem]);
 
   // Fecha modais primeiro. Navega só se esta ainda for a tela que o usuário usa.
   // Respostas atrasadas de uma tela oculta nunca devem fazê-lo voltar de outra tela.
@@ -440,13 +374,7 @@ export default function TreinoAtivo({
     [planId, planName],
   );
 
-  const salvarLocal = useCallback(
-    async (novasSeries?: SerieAtiva[]) => {
-      const rascunho = montarRascunho(novasSeries);
-      if (rascunho) await gravarRascunho(rascunho);
-    },
-    [montarRascunho],
-  );
+  const salvarLocal = usePersistenciaTreino({ montarRascunho, series, sessao, exercicios, intensidade, esforco, descanso, finalizacao, onErro: setErroSincronizacao });
 
   const sincronizar = useCallback(
     async (permitirSobrescrever = false, recuperar?: "remota" | "local") => {
@@ -521,27 +449,8 @@ export default function TreinoAtivo({
         setRecuperacaoEmCurso(undefined);
       }
     },
-    [planId, retirarSessaoDaTela],
+    [planId, retirarSessaoDaTela, setSeries, setMensagem],
   );
-
-  // Grava também mudanças de carga/repetições ainda não concluídas.
-  useEffect(() => {
-    if (!prontoRef.current || !sessao) return;
-    salvarLocal().catch(() =>
-      setErroSincronizacao(
-        "Não foi possível salvar o rascunho no aparelho. Verifique o armazenamento.",
-      ),
-    );
-  }, [
-    series,
-    sessao,
-    exercicios,
-    intensidade,
-    esforco,
-    descanso,
-    finalizacao,
-    salvarLocal,
-  ]);
 
   useEffect(() => {
     if (Platform.OS !== "web" || typeof window === "undefined") return;
@@ -549,7 +458,6 @@ export default function TreinoAtivo({
       setOnline(navigator.onLine !== false);
       if (navigator.onLine !== false) void sincronizar();
     };
-    setOnline(navigator.onLine !== false);
     window.addEventListener("online", aoVoltar);
     window.addEventListener("offline", aoVoltar);
     window.addEventListener("focus", aoVoltar);
@@ -860,10 +768,11 @@ export default function TreinoAtivo({
     } finally {
       setCarregando(false);
     }
-  }, [planId]);
+  }, [planId, setMensagem, setSessao, setFinalizacao, setBloqueioSessao, setSeries, setIntensidade, setEsforco]);
 
   useEffect(() => {
-    carregar();
+    const espera = setTimeout(() => void carregar(), 0);
+    return () => clearTimeout(espera);
   }, [carregar]);
 
   useEffect(() => {
@@ -1190,7 +1099,7 @@ export default function TreinoAtivo({
       seriesRef.current = atualizadas;
       setSeries(atualizadas);
     },
-    [],
+    [setSeries],
   );
   const repetirCarga = useCallback(
     (
@@ -1209,7 +1118,7 @@ export default function TreinoAtivo({
       seriesRef.current = novas;
       setSeries(novas);
     },
-    [],
+    [setSeries],
   );
   const alterarDescanso = useCallback((valor: DescansoTreino) => {
     if (finalizacaoRef.current) return;
@@ -1263,7 +1172,7 @@ export default function TreinoAtivo({
         "Maiores cargas de cada série copiadas para as séries abertas deste treino. Elas podem ter sido realizadas em dias diferentes; confira antes de concluir.",
       );
     },
-    [maioresSeries],
+    [maioresSeries, setSeries, setMensagem],
   );
 
   const alternarSerie = useCallback(
@@ -1354,7 +1263,7 @@ export default function TreinoAtivo({
       }
       void sincronizar();
     },
-    [cancelarAvancoExercicio, iniciarDescanso, salvarLocal, sincronizar],
+    [cancelarAvancoExercicio, iniciarDescanso, salvarLocal, sincronizar, setSeries, setMensagem, avancoPendenteRef],
   );
 
   const podeAdaptar = () =>
@@ -2059,62 +1968,9 @@ export default function TreinoAtivo({
           </View>
         ) : (
           <>
-            <View style={[estilos.cartaoResumo, { borderColor: corTema }]}>
-              <Text style={estilos.rotulo}>TEMPO DE TREINO</Text>
-              <CronometroTreino
-                inicio={sessao.started_at}
-                fim={finalizacao?.finishedAt ?? revisaoFim ?? undefined}
-                ativo={estaEmFoco}
-                cor={corTema}
-              />
-              <Text style={estilos.progressoTexto}>
-                {totalSeriesConcluidas} de {series.length} séries ·{" "}
-                {progressoPercentual}% concluído
-              </Text>
-              <View
-                style={estilos.trilhaProgresso}
-                accessibilityRole="progressbar"
-                accessibilityValue={{
-                  min: 0,
-                  max: 100,
-                  now: progressoPercentual,
-                }}
-              >
-                <View
-                  style={[
-                    estilos.preenchimentoProgresso,
-                    {
-                      width: `${progressoPercentual}%`,
-                      backgroundColor: corTema,
-                    },
-                  ]}
-                />
-              </View>
-              {proximaSerie ? (
-                <Text style={estilos.proximaSerie}>
-                  Próxima: {proximaSerie.exercise_name} · série{" "}
-                  {proximaSerie.set_number}
-                </Text>
-              ) : (
-                <Text style={estilos.proximaSerie}>
-                  Todas as séries foram concluídas! 🎉
-                </Text>
-              )}
-              <View style={estilos.linhaIndicadores}>
-                <View style={estilos.indicador}>
-                  <Text style={estilos.indicadorNumero}>
-                    {totalSeriesConcluidas}
-                  </Text>
-                  <Text style={estilos.secundario}>séries</Text>
-                </View>
-                <View style={estilos.indicador}>
-                  <Text style={estilos.indicadorNumero}>
-                    {Math.round(volumeTotal).toLocaleString("pt-BR")}
-                  </Text>
-                  <Text style={estilos.secundario}>kg × reps</Text>
-                </View>
-              </View>
-            </View>
+            <ResumoTreinoAtivo inicio={sessao.started_at} fim={finalizacao?.finishedAt ?? revisaoFim ?? undefined}
+              estaEmFoco={estaEmFoco} corTema={corTema} totalSeriesConcluidas={totalSeriesConcluidas}
+              totalSeries={series.length} progressoPercentual={progressoPercentual} proximaSerie={proximaSerie} volumeTotal={volumeTotal} />
             <PainelDescanso
               descanso={descanso}
               ativo={estaEmFoco}

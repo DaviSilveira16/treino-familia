@@ -7,7 +7,7 @@ const MAX_PREVIEWS = 24;
 let geracao = 0;
 let contaAtual: string | null = null;
 let ativos = 0;
-const espera: Array<() => void> = [];
+const espera: (() => void)[] = [];
 
 function remover(chave: string, item: Preview) {
   if (cache.get(chave) !== item) return;

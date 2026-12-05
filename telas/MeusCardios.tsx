@@ -130,7 +130,8 @@ export default function MeusCardios({
   }, [temMaisCardios, usuarioId]);
 
   useEffect(() => {
-    void carregar(false);
+    const espera = setTimeout(() => void carregar(false), 0);
+    return () => clearTimeout(espera);
   }, [carregar]);
 
   function limparFormulario() {

@@ -1,0 +1,17 @@
+name: Verificar iOS
+jobs:
+  build_ios:
+    environment: preview
+    type: build
+    params:
+      platform: ios
+      profile: e2e-test
+  testar:
+    environment: preview
+    needs: [build_ios]
+    type: maestro
+    env:
+      APP_ID: ${{ env.NATIVE_TEST_APP_ID }}
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      flow_path: ['.maestro/abertura.yml', '.maestro/formularios.yml']
